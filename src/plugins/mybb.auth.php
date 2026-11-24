@@ -39,7 +39,7 @@ class MyBBAuthPlugin extends BMPlugin
 
 		$this->admin_pages			= true;
 		$this->admin_page_title		= 'MyBB-Auth';
-		$this->admin_page_icon		= 'mybb32.png';
+		$this->admin_page_icon		= 'ti-messages';
 	}
 
 	public function OnReadLang(&$lang_user, &$lang_client, &$lang_custom, &$lang_admin, $lang)

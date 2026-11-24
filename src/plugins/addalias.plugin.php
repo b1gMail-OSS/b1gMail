@@ -56,7 +56,7 @@ class addalias extends BMPlugin
 
 		$this->admin_pages			= true;
 		$this->admin_page_title		= self::PLUGIN_NAME;
-		$this->admin_page_icon		= "addalias_icon.png";
+		$this->admin_page_icon		= 'ti-at';
 	}
 
     /*

@@ -906,17 +906,6 @@ function AdminAcpIconHtml($file, $size = '', $imgBase = '')
 		'sms.png' => 'device-mobile-message',
 		'webdisk.png' => 'folder',
 		'prefs.png' => 'settings',
-
-		// pictures of the bundled plugins (admin_page_icon), they used to be coloured
-		'accountmirror_logo.png'	=> 'user-share',
-		'addalias_icon.png'			=> 'at',
-		'bms_logo.png'				=> 'server',
-		'modfax_logo.png'			=> 'printer',
-		'modsig_sig32.png'			=> 'signature',
-		'mybb32.png'				=> 'messages',
-		'news_icon.png'				=> 'news',
-		'openfire_icon.png'			=> 'message-2',
-		'pacc_logo16.png'			=> 'crown',
 	);
 	$file = basename(str_replace('\\', '/', (string)$file));
 	if(preg_match('/^ti-([a-z0-9-]+)$/', $file, $match))

@@ -36,7 +36,7 @@ class SignaturePlugin extends BMPlugin
 
         $this->admin_pages = true;
         $this->admin_page_title = 'Signaturen';
-        $this->admin_page_icon = 'modsig_sig32.png';
+        $this->admin_page_icon = 'ti-signature';
         $this->admin_route_slug = 'signature';
     }
 

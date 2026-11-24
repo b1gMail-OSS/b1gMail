@@ -82,7 +82,7 @@ class B1GMailServerAdmin extends BMPlugin
 		// admin pages
 		$this->admin_pages			= true;
 		$this->admin_page_title		= 'b1gMailServer';
-		$this->admin_page_icon		= 'bms_logo.png';
+		$this->admin_page_icon		= 'ti-server';
 		$this->admin_route_slug		= 'bms';
 
 		// group options
