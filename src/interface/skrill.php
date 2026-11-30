@@ -95,7 +95,7 @@ if($_POST['currency'] != $bm_prefs['currency'])
 //
 if($_POST['status'] == '2')
 {
-	if(BMPayment::ActivateOrder($_POST['transaction_id'], round($_POST['amount'], 2)*100))
+	if(BMPayment::ActivateOrder($_POST['transaction_id'], (int)round($_POST['amount'] * 100)))
 	{
 		PutLog(sprintf('Skrill payment (%d) accepted',
 					   $_POST['transaction_id']),
