@@ -178,7 +178,7 @@ class BMPlugin_Widget_Tasks extends BMPlugin
 		$tasks 		= $todoList->GetTodoList('faellig', 'desc', BASEWIDGET_ITEMCOUNT+1, 0, true);
 		$tpl->assign('bmwidget_tasks_haveMore', count($tasks) > BASEWIDGET_ITEMCOUNT);
 		if(count($tasks) > BASEWIDGET_ITEMCOUNT)
-			$tasks 	= array_slice($tasks, 0, BASEWIDGET_ITEMCOUNT);
+			$tasks 	= array_slice($tasks, 0, BASEWIDGET_ITEMCOUNT, true);
 		$tpl->assign('bmwidget_tasks_items', $tasks);
 		return(true);
 	}

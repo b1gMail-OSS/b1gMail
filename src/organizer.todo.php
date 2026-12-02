@@ -58,7 +58,7 @@ $todo = _new('BMTodo', array($userRow['id']));
 $sideTasks = $todo->GetTodoList('faellig', 'asc', 6, 0, true);
 $tpl->assign('tasks_haveMore', count($sideTasks) > 5);
 if(count($sideTasks) > 5)
-	$sideTasks = array_slice($sideTasks, 0, 5);
+	$sideTasks = array_slice($sideTasks, 0, 5, true);
 $tpl->assign('tasks', $sideTasks);
 $tpl->assign('pageMenuFile', 'li/organizer.sidebar.tpl');
 
