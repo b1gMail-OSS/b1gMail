@@ -123,7 +123,7 @@ else
 								$invoice);
 
 							// activate order
-							if(BMPayment::ActivateOrder($invoice, round($payment_amount, 2)*100))
+							if(BMPayment::ActivateOrder($invoice, (int)round($payment_amount * 100)))
 							{
 								PutLog(sprintf('PayPal payment (%d, %s) accepted',
 											   $invoice,

@@ -524,6 +524,16 @@ else if($_REQUEST['action'] == 'contact')
 			}
 		}
 
+		// no web addresses in names and other text fields
+		$webFields = webAddressFields($_POST,
+			array('vorname', 'nachname', 'company', 'taxid', 'strasse', 'hnr', 'plz', 'ort', 'tel', 'fax'),
+			array('vorname', 'nachname'));
+		if(count($webFields) > 0)
+		{
+			$invalidFields = array_merge($invalidFields, $webFields);
+			$errorInfo    .= ' ' . $lang_user['nowebaddress'];
+		}
+
 		// go on
 		if(count($invalidFields) > 0)
 		{
@@ -1928,7 +1938,7 @@ else if($_REQUEST['action'] == 'keyring'
 						$success = $thisUser->StorePrivateCertificate($outCerts['cert'],
 										$pKey,
 										$_REQUEST['pkeyPass'],
-										is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
+										isset($outCerts['extracerts']) && is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
 					}
 				}
 

@@ -1414,6 +1414,43 @@ function SyncDBStruct($databaseStructure)
 }
 
 /**
+ * Whether a form value contains a web address. Names end up in the salutation of system mails, where mail programs
+ * turn addresses into links.
+ *
+ * @param string $value Form value
+ * @param bool $domains Treat a bare domain (example.com) as an address too
+ * @return bool
+ */
+function containsWebAddress($value, $domains = false)
+{
+	if(preg_match('~(?:https?|ftp)\s*:|://|\bwww\.~i', (string)$value))
+		return(true);
+
+	return($domains && preg_match('~[a-z0-9-]{2,}\.(?:com|net|org|info|biz|de|ch|at|li|me|be|cc|ru|cn|io|xyz|top|online|site)(?![a-z0-9-])~i', (string)$value) === 1);
+}
+
+/**
+ * Form fields that contain a web address: the given text fields and the free profile fields (field_<id>).
+ *
+ * @param array $post Posted values
+ * @param array $fields Names of the text fields
+ * @param array $domainFields Fields in which a bare domain is refused too
+ * @return array Names of the refused fields
+ */
+function webAddressFields($post, $fields, $domainFields = array())
+{
+	$result = array();
+
+	foreach($post as $name=>$value)
+		if(is_string($value)
+			&& (in_array($name, $fields) || preg_match('/^field_[0-9]+$/', $name))
+			&& containsWebAddress($value, in_array($name, $domainFields)))
+			$result[] = $name;
+
+	return($result);
+}
+
+/**
  * send system mail
  *
  * @param string $from Sender

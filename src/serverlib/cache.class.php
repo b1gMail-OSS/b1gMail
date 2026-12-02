@@ -248,7 +248,7 @@ class BMCache_b1gMail extends BMCache
 		{
 			$db->Query('DELETE FROM {pre}file_cache WHERE `key`=?',
 				md5($key));
-			unlink($cacheFile);
+			@unlink($cacheFile);
 			return(true);
 		}
 

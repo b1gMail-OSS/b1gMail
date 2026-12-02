@@ -529,6 +529,7 @@ $lang_user['tosnaccept']		= 'Je refuse les conditions d\'utilisation';
 $lang_user['country']			= 'Pays';
 
 $lang_user['checkfields']		= 'Veuillez vérifier les champs marqués en rouge et réessayer..';
+$lang_user['nowebaddress']      = 'Les adresses web ne sont pas permises dans ces champs.';
 $lang_user['pwerror']			= 'Votre mot de passe est trop court (&lt; 4 caractères), est trop similaire à votre nom d\'utilisateur ou ne correspond pas à la répétition du mot de passe.';
 $lang_user['plzerror']			= 'Le code postal ne correspond pas à la ville.';
 $lang_user['toserror']			= 'Vous devez accepter les conditions d\'utilisation avant de pouvoir vous inscrire.';

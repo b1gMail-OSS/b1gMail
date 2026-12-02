@@ -175,7 +175,7 @@
 			<td class="listTableRight">
 				<select name="group" id="group">
 				{foreach from=$groups item=group key=groupID}
-					<option value="{$groupID}"{if (!$eDate&&$groupID==-1) || ($eDate.group==$groupID)} selected="selected"{/if}>{text value=$group.title}</option>
+					<option value="{$groupID}"{if (!$eDate&&$groupID==-1) || ($eDate&&$eDate.group==$groupID)} selected="selected"{/if}>{text value=$group.title}</option>
 				{/foreach}
 				</select>
 			</td>

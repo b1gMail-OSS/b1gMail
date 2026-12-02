@@ -73,7 +73,7 @@
 			<div class="col-sm-10">
 				<div class="input-group mb-2">
 					<span class="input-group-text">{lng p="pacc_every"}</span>
-					<input type="text" class="form-control" name="abrechnung_t" value="1" placeholder="{lng p="pacc_every"}">
+					<input type="text" class="form-control" name="abrechnung_t" value="{$package.abrechnung_t}" placeholder="{lng p="pacc_every"}">
 					<select name="abrechnung" class="form-select">
 						<option value="einmalig"{if $package.abrechnung=='einmalig'} selected="selected"{/if}>{lng p="pacc_once"}</option>
 						<option value="wochen"{if $package.abrechnung=='wochen'} selected="selected"{/if}>{lng p="pacc_period_wochen"}</option>
