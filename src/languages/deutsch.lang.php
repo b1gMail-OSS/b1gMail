@@ -422,6 +422,7 @@ $lang_user['tosaccept']         = 'Ich akzeptiere die AGB';
 $lang_user['tosnaccept']        = 'Ich akzeptiere die AGB nicht';
 $lang_user['country']           = 'Land';
 $lang_user['checkfields']       = 'Bitte prüfen Sie die rot markierten Felder und versuchen Sie es erneut.';
+$lang_user['nowebaddress']      = 'Webadressen sind in diesen Feldern nicht erlaubt.';
 $lang_user['pwerror']           = 'Ihr Passwort ist zu kurz (&lt; %d Zeichen), gleicht Ihrem Benutzernamen oder stimmt nicht mit der Wiederholung überein.';
 $lang_user['plzerror']          = 'Ihre PLZ stimmt nicht mit dem eingegebenen Ort überein.';
 $lang_user['toserror']          = 'Sie müssen unseren AGB zustimmen, um sich registrieren zu können.';

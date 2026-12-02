@@ -642,6 +642,7 @@ $lang_user['tosaccept']         = 'I accept the terms of use';
 $lang_user['tosnaccept']        = 'I do not accept the terms of use';
 $lang_user['country']           = 'Country';
 $lang_user['checkfields']       = 'Please check the fields marked red and try again.';
+$lang_user['nowebaddress']      = 'Web addresses are not allowed in these fields.';
 $lang_user['pwerror']           = 'Your password is too short (&lt; 4 characters), is too similar to your user name or does not match the password repeat.';
 $lang_user['plzerror']          = 'The postcode does not match the city.';
 $lang_user['toserror']          = 'You have to accept the terms of use before you can register.';

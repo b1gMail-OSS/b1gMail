@@ -622,6 +622,16 @@ else if($_REQUEST['action'] == 'signup')
 				$res->Free();
 				$tpl->assign('dateFields', $dateFields);
 
+				// no web addresses in names and other text fields
+				$webFields = webAddressFields($_POST,
+					array('firstname', 'surname', 'company', 'taxid', 'street', 'no', 'zip', 'city', 'phone', 'fax'),
+					array('firstname', 'surname'));
+				if(count($webFields) > 0)
+				{
+					$invalidFields = array_merge($invalidFields, $webFields);
+					$errorInfo    .= ' ' . $lang_user['nowebaddress'];
+				}
+
 				// go on
 				if(count($invalidFields) > 0)
 				{
