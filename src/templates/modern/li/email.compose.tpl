@@ -57,7 +57,7 @@
 			<tr>
 				<th>* <label for="to">{lng p="to"}:</label></th>
 				<td><input type="text" name="to" id="to" value="{if isset($mail.to)}{text allowEmpty=true value=$mail.to}{/if}" style="width:100%;" /></td>
-				{if !empty($showAddressbook)}
+				{if !empty($showOrganizer)}
 				<td>
 					<span id="addrDiv_to">
 						<button onclick="javascript:openAddressbook('{$sid}','email')" type="button">
