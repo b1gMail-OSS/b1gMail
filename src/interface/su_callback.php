@@ -121,7 +121,7 @@ if($_POST['currency_id'] != $bm_prefs['currency'])
 //
 // process payment
 //
-if(BMPayment::ActivateOrder($_POST['user_variable_0'], round($_POST['amount'], 2)*100))
+if(BMPayment::ActivateOrder($_POST['user_variable_0'], (int)round($_POST['amount'] * 100)))
 {
 	PutLog(sprintf('SU payment (%d) accepted',
 				   $_POST['user_variable_0']),
