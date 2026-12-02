@@ -87,8 +87,7 @@ class ProfileCheckPlugin extends BMPlugin
 								&& !($file == 'start.php' && $action == 'logout')
 								&& !($file == 'start.php' && $action == 'usersearch'))
 		{
-			header('Location: prefs.php?action=contact');
-			exit();
+			SessionRedirect('prefs.php?action=contact');
 		}
 
 		else if($file == 'start.php' && $action == 'usersearch')
