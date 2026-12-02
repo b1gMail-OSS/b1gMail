@@ -341,7 +341,7 @@ class BMSearchIndex
 		if(count($wordArray) < 0)
 			return;
 
-		$this->beginTx();
+		$this->beginTx(true);
 
 		$wordIDs = $this->getWordIDs($wordArray);
 
