@@ -2053,7 +2053,7 @@ else if($_REQUEST['action'] == 'keyring'
 						$success = $thisUser->StorePrivateCertificate($outCerts['cert'],
 										$pKey,
 										$_REQUEST['pkeyPass'],
-										is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
+										isset($outCerts['extracerts']) && is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
 					}
 				}
 
@@ -2125,7 +2125,7 @@ else if($_REQUEST['action'] == 'keyring'
 				}
 				else
 				{
-					echo 'parent.document.location.href=\'prefs.php?action=keyring' . '\';' . "\n";
+					echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring')) . '\';' . "\n";
 				}
 			}
 			else
@@ -2151,7 +2151,7 @@ else if($_REQUEST['action'] == 'keyring'
 		// page output
 		$tpl->assign('title', $lang_user['addcert']);
 		$tpl->assign('text', $lang_user['addcerttext']);
-		$tpl->assign('formAction', 'prefs.php?action=keyring&do=uploadPublicCertificate');
+		$tpl->assign('formAction', SessionUrl('prefs.php?action=keyring&do=uploadPublicCertificate'));
 		$tpl->assign('fieldName', 'certFile');
 		$tpl->display('li/dialog.openfile.tpl');
 	}
@@ -2180,7 +2180,7 @@ else if($_REQUEST['action'] == 'keyring'
 			}
 			else
 			{
-				echo 'parent.document.location.href=\'prefs.php?action=keyring' . '\';' . "\n";
+				echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring')) . '\';' . "\n";
 			}
 		}
 		else
@@ -2435,7 +2435,7 @@ else if($_REQUEST['action'] == 'keyring'
 				fwrite($fp, $pkcs12Data);
 				fclose($fp);
 
-				echo 'parent.document.location.href=\'prefs.php?action=keyring&do=getPrivateCertificate&id=' . $tempFileID . '&name=' . urlencode($hash) . '\';' . "\n";
+				echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring&do=getPrivateCertificate&id=' . $tempFileID . '&name=' . urlencode($hash))) . '\';' . "\n";
 				echo 'parent.hideOverlay();' . "\n";
 			}
 		}
