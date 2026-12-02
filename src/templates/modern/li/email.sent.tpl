@@ -11,7 +11,7 @@
 		</td>
 	</tr>
 	
-	{if $addrMails}
+	{if !empty$(addrMails)}
 	<tr>
 		<td valign="top" width="64" align="center"><i class="fa fa-address-book-o fa-4x" aria-hidden="true"></i></td>
 		<td valign="top">

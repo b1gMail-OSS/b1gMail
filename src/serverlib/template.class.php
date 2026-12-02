@@ -248,41 +248,45 @@ class Template extends Smarty\Smarty {
                     'link' => 'email.compose.php?sid=',
                     'text' => $lang_user['email'],
                     'order' => 100,
-                ],
-                [
-                    'sep' => true,
-                    'order' => 200,
-                ],
-                [
-                    'icon' => 'ico_calendar',
-                    'faIcon' => 'fa-calendar',
-                    'link' => 'organizer.calendar.php?action=addDate&sid=',
-                    'text' => $lang_user['date2'],
-                    'order' => 300,
-                ],
-                [
-                    'icon' => 'ico_todo',
-                    'faIcon' => 'fa-tasks',
-                    'link' => 'organizer.todo.php?action=addTask&sid=',
-                    'text' => $lang_user['task'],
-                    'order' => 400,
-                ],
-                [
-                    'icon' => 'ico_addressbook',
-                    'faIcon' => 'fa-address-book-o',
-                    'link' =>
-                        'organizer.addressbook.php?action=addContact&sid=',
-                    'text' => $lang_user['contact'],
-                    'order' => 500,
-                ],
-                [
-                    'icon' => 'ico_notes',
-                    'faIcon' => 'fa-sticky-note-o',
-                    'link' => 'organizer.notes.php?action=addNote&sid=',
-                    'text' => $lang_user['note'],
-                    'order' => 600,
-                ],
+                ]
             ];
+            if($groupRow['organizer']=='yes') {
+                $newMenu += [
+                    [
+                        'sep' => true,
+                        'order' => 200,
+                    ],
+                    [
+                        'icon' => 'ico_calendar',
+                        'faIcon' => 'fa-calendar',
+                        'link' => 'organizer.calendar.php?action=addDate&sid=',
+                        'text' => $lang_user['date2'],
+                        'order' => 300,
+                    ],
+                    [
+                        'icon' => 'ico_todo',
+                        'faIcon' => 'fa-tasks',
+                        'link' => 'organizer.todo.php?action=addTask&sid=',
+                        'text' => $lang_user['task'],
+                        'order' => 400,
+                    ],
+                    [
+                        'icon' => 'ico_addressbook',
+                        'faIcon' => 'fa-address-book-o',
+                        'link' =>
+                            'organizer.addressbook.php?action=addContact&sid=',
+                        'text' => $lang_user['contact'],
+                        'order' => 500,
+                    ],
+                    [
+                        'icon' => 'ico_notes',
+                        'faIcon' => 'fa-sticky-note-o',
+                        'link' => 'organizer.notes.php?action=addNote&sid=',
+                        'text' => $lang_user['note'],
+                        'order' => 600,
+                    ],
+                ];
+            }
 
             $pageTabs = [
                 'start' => [
@@ -423,6 +427,8 @@ class Template extends Smarty\Smarty {
                     'bmUnreadNotifications',
                     $thisUser->GetUnreadNotifications()
                 );
+                $this->assign('showOrganizer', 0);
+                if($groupRow['organizer']=='yes') $this->assign('showOrganizer', 1);
                 $this->assign('bmNotifyInterval', $bm_prefs['notify_interval']);
                 $this->assign(
                     'bmNotifySound',

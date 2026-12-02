@@ -38,7 +38,17 @@ ModuleFunction('FileHandler',
  */
 if($groupRow['organizer']=='no')
 {
-	header('Location: start.php?sid=' . session_id());
+	switch ($_REQUEST['action']) {
+		case 'addressPopup':
+		case 'lookupAddresses':
+			http_response_code(400);
+			exit('Organizer is disabled.');
+			break;
+		
+		default:
+			header('Location: start.php?sid=' . session_id());
+			break;
+	}
 	exit();
 }
 /**
