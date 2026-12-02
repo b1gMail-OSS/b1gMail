@@ -206,7 +206,7 @@
 						<label class="form-label" for="group">{lng p="group"}</label>
 						<select class="form-select" name="group" id="group">
 						{foreach from=$groups item=group key=groupID}
-							<option value="{$groupID}"{if (!$eDate&&$groupID==-1) || ($eDate.group==$groupID)} selected="selected"{/if} data-calendar="{if $groupID>0}{$group.calendar_id}{else}0{/if}">{text value=$group.title}</option>
+							<option value="{$groupID}"{if (!$eDate&&$groupID==-1) || ($eDate&&$eDate.group==$groupID)} selected="selected"{/if} data-calendar="{if $groupID>0}{$group.calendar_id}{else}0{/if}">{text value=$group.title}</option>
 						{/foreach}
 						</select>
 					</div>
