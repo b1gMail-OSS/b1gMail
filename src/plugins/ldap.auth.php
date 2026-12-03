@@ -39,7 +39,7 @@ class LDAPAuthPlugin extends BMPlugin
         $this->type                 = BMPLUGIN_DEFAULT;
         $this->name                 = 'LDAP Authentication PlugIn';
         $this->author               = 'Home of the Sebijk.com';
-        $this->version              = '1.0.0 Beta 1';
+        $this->version              = '1.0.0 Beta 2';
         $this->designedfor			= '7.5.0';
 
         // admin pages
@@ -258,14 +258,14 @@ class LDAPAuthPlugin extends BMPlugin
             $ldap_login = false;
         }
         if ($ldap_login==true) {
-            $uid = 'LDAP:'.$row['userid'];
+            $uid = 'LDAP:'.$ldap_user_attr['uidNumber'];
             $myUserName = sprintf('%s@%s', $userName, $userDomain);
 
             // create user in b1gMail?
             if (BMUser::GetID($myUserName) == 0) {
                 PutLog(sprintf('Creating b1gMail user for LDAP user <%s> (%d)',
                             $userName,
-                            $row['userid']),
+                            $ldap_user_attr['uidNumber']),
                             PRIO_PLUGIN,
                             __FILE__,
                             __LINE__);
