@@ -94,5 +94,11 @@ Gehen Sie zur Einrichtung bitte nach der folgenden Beschreibung vor. Je nach Sys
 12. Speichern Sie die Datei und schließen Sie den Editor.
 13. Aktivieren Sie die neue Konfiguration durch Eingabe von `postmap /etc/postfix/transport` und `service postfix restart`
 
+### Sendmail
+Gehen Sie in das Benutzerverzeichnis, dass b1gMail nutzen wird und erstellen Sie eine `.forward`-Datei mittels `vi .forward`.
+1. Geben Sie folgende Zeile in die Datei ein, wobei Sie den Pfad `/srv/www/htdocs/web2/html/b1gmail/` durch das Verzeichnis ersetzen, in welches Sie b1gMail hochgeladen haben; `/usr/bin/php` ersetzen Sie bitte durch den absoluten Pfad zum PHP-Interpreter: 
+`|“/usr/bin/php -q /srv/www/htdocs/web2/html/b1gmail/interface/pipe.php“`
+1. Speichern Sie die Datei und schließen Sie den Editor.
+
 
 **Hinweis**: Bearbeiten Sie Konfigurations-Dateien Ihres Linux-/Unix-Servers nie mit einem Windows-PC oder einem Mac mit anderen Zeilenumbrüchen als „\n“. Dies könnte sonst dazu führen, dass die Konfigurationsdateien nicht mehr korrekt erkannt werden.

@@ -94,6 +94,12 @@ Please follow the instructions below to set it up. Depending on your system conf
 1. make sure that no domain you want to use with b1gMail is in the `my_destination` line you can find in the file.
 1. save the file and close the editor.
 1. activate the new configuration by entering `postmap /etc/postfix/transport` and `service postfix restart`.
+### Sendmail
 
+Go to the user directory and create a new file with the name `.forward`.
+`vi .forward`
+1. type the following line into the file, replacing the path `/srv/www/htdocs/web2/html/b1gmail/` with the directory where you uploaded b1gMail; replace `/usr/bin/php` with the absolute path to the PHP interpreter: 
+`|"/usr/bin/php -q /srv/www/htdocs/web2/html/b1gmail/interface/pipe.php"`
+1. save the file and close the editor.
 
 **Note**: Never edit configuration files of your Linux/Unix server using a Windows PC or a Mac with line breaks other than "\n". This could otherwise cause the configuration files to no longer be recognized correctly.
