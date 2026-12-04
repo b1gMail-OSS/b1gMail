@@ -18,8 +18,7 @@ a root server is required), we recommend the use of another reception method.
 
 ## Pipe gateway
 
-The "Pipe-Gateway" reception method requires either root access on the server used or the ability to pipe incoming emails to a PHP script. As soon as an email arrives, it is passed directly to b1gMail, which immediately processes the email and delivers it to the target user. Compared to the POP3 gateway
-this method has the advantage that the server resources are used more evenly and thus a higher e-mail volume can be processed.
+The "Pipe-Gateway" reception method requires either root access on the server used or the ability to pipe incoming emails to a PHP script. As soon as an email arrives, it is passed directly to b1gMail, which immediately processes the email and delivers it to the target user. Compared to the POP3 gateway this method has the advantage that the server resources are used more evenly and thus a higher e-mail volume can be processed.
 
 ## Postfix transport map gateway
 
@@ -44,6 +43,7 @@ The following steps can usually be done in the administration interface of your 
 ## Pipe gateway
 
 Setting up the `pipe gateway` reception method requires root/shell access to your server and basic system knowledge, especially of the mail server you are using.
+If you use cPanel or Virtualmin: These can also forward emails to a program. To do so, set the forwarding destination to `pipe-x.php` in the interface folder.
 
 ### General
 The mail server must be configured to pass all incoming mail for the domain you want to use b1gMail with to b1gMail's `interface/pipe.php` script.

@@ -18,8 +18,7 @@ schon deswegen einen Root-Server voraussetzt) empfehlen wir daher die Nutzung ei
 
 ## Pipe-Gateway
 
-Die „Pipe-Gateway“-Empfangsmethode erfordert zur Einrichtung entweder Root-Zugriff auf dem verwendeten Server oder die Möglichkeit, eingehende E-Mails per Pipe an ein PHP-Script weiterleiten zu lassen. Sobald eine E-Mail eintrifft, wird diese direkt an b1gMail weitergegeben, welches die E-Mail umgehend verarbeitet und an den Ziel-Benutzer zustellt. Gegenüber dem POP3-Gateway
-hat diese Methode den Vorteil, dass die Server-Ressourcen gleichmäßiger ausgenutzt werden und somit ein höheres E-Mail-Aufkommen verarbeitet werden kann.
+Die „Pipe-Gateway“-Empfangsmethode erfordert zur Einrichtung entweder Root-Zugriff auf dem verwendeten Server oder die Möglichkeit, eingehende E-Mails per Pipe an ein PHP-Script weiterleiten zu lassen. Sobald eine E-Mail eintrifft, wird diese direkt an b1gMail weitergegeben, welches die E-Mail umgehend verarbeitet und an den Ziel-Benutzer zustellt. Gegenüber dem POP3-Gateway hat diese Methode den Vorteil, dass die Server-Ressourcen gleichmäßiger ausgenutzt werden und somit ein höheres E-Mail-Aufkommen verarbeitet werden kann.
 
 ## Postfix-Transport-Map-Gateway
 
@@ -44,6 +43,7 @@ Die folgenden Schritte können in der Regel in der Verwaltungs-Oberfläche Ihres
 ## Pipe-Gateway
 
 Die Einrichtung der „Pipe-Gateway“-Empfangsmethode erfordert Root-/Shell-Zugriff auf Ihren Server und grundlegende Systemkenntnisse, vor allem vom eingesetzten Mail-Server.
+Sofern Sie cPanel oder Virtualmin einsetzen: Diese können ebenfalls E-Mails an einem Programm weiterleiten. Nutzen Sie dafür als Weiterleitungsziel `pipe-x.php` im den Ordner interface.
 
 ### Allgemein
 Der Mail-Server muss so konfiguriert werden, dass dieser alle E-Mails, die für die Domain, mit der Sie b1gMail verwenden möchten, eingehen, an das Script „interface/pipe.php“ von b1gMail weitergibt.
