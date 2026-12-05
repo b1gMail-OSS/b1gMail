@@ -139,7 +139,7 @@ function pageHeader($update = false, $convert = false)
 				<div id="header">&nbsp;</div>
 				<div id="gradient"><i><?php echo($update ? $lang_setup['update'] : ($convert ? $lang_setup['utf8convert'] : $lang_setup['setup'])); ?></i>&nbsp;&nbsp;</div>
 
-				<form action="<?php echo($update ? 'update' : ($convert ? 'utf8convert' : 'index')); ?>.php" method="get"><?php if($step != STEP_SELECT_LANGUAGE) { ?><input type="hidden" name="lng" value="<?php echo($lang); ?>" /><?php } ?><div id="content">
+				<form action="<?php echo($update ? 'update' : ($convert ? 'utf8convert' : 'index')); ?>.php" method="post"><?php if($step != STEP_SELECT_LANGUAGE) { ?><input type="hidden" name="lng" value="<?php echo($lang); ?>" /><?php } ?><div id="content">
 	<?php
 }
 
