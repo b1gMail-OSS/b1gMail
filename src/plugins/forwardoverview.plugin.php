@@ -31,8 +31,8 @@ class forwardingoverviewPlugin extends BMPlugin
 	{
 		if (strpos($lang, 'deutsch') === 0)
 		{
-			$lang_user['forwardoverview'] = 'Weiterleitungsübersicht';
-			$lang_user['forwardoverview_desc'] = 'Übersicht über die eingerichteten Weiterleitungen und Weiterleitungen aus Filter-Regeln.';
+			$lang_user['forwardoverview'] = 'Weiterleitungs-Übersicht';
+			$lang_user['prefs_d_forwardoverview'] = 'Übersicht über die eingerichteten Weiterleitungen und Weiterleitungen aus Filter-Regeln.';
 			$lang_user['forwardoverview_regular'] = 'Normale Weiterleitung';
 			$lang_user['forwardoverview_filter'] = 'Weiterleitung aus Filter-Regel';
 			$lang_user['forwardoverview_target'] = 'Zieladresse';
@@ -49,7 +49,7 @@ class forwardingoverviewPlugin extends BMPlugin
 		else
 		{
 			$lang_user['forwardoverview'] = 'Forwarding overview';
-			$lang_user['forwardoverview_desc'] = 'Overview of configured forwarding addresses, including forwards created by filter rules.';
+			$lang_user['prefs_d_forwardoverview'] = 'Overview of configured forwarding addresses, including forwards created by filter rules.';
 			$lang_user['forwardoverview_regular'] = 'Regular forwarding';
 			$lang_user['forwardoverview_filter'] = 'Forwarding from filter rule';
 			$lang_user['forwardoverview_target'] = 'Destination address';
