@@ -23,6 +23,12 @@ define('INTERFACE_MODE', true);
 require '../serverlib/init.inc.php';
 include('../serverlib/payment.class.php');
 
+if(($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST')
+{
+	http_response_code(405);
+	die('Error: Method not allowed.');
+}
+
 PutLog(sprintf('IPN: <%s> Called',
 		$_SERVER['REMOTE_ADDR']),
 	PRIO_DEBUG,
@@ -66,15 +72,25 @@ $fp = fsockopen('ssl://www.paypal.com', 443, $errNo, $errStr, SOCKET_TIMEOUT);
 // import vars
 //
 $paypal_mail 		= $bm_prefs['paypal_mail'];
-$item_name 			= $_POST['item_name'];
-$item_number 		= $_POST['item_number'];
-$payment_status 	= $_POST['payment_status'];
-$payment_amount 	= $_POST['mc_gross'];
-$payment_currency 	= $_POST['mc_currency'];
-$txn_id 			= $_POST['txn_id'];
-$receiver_email 	= $_POST['receiver_email'];
-$payer_email 		= $_POST['payer_email'];
-$invoice 			= $_POST['invoice'];
+$item_name 			= trim($_POST['item_name'] ?? '');
+$item_number 		= trim($_POST['item_number'] ?? '');
+$payment_status 	= trim($_POST['payment_status'] ?? '');
+$payment_amount 	= (float)($_POST['mc_gross'] ?? 0);
+$payment_currency 	= trim($_POST['mc_currency'] ?? '');
+$txn_id 			= trim($_POST['txn_id'] ?? '');
+$invoice 			= (int)($_POST['invoice'] ?? 0);
+
+// Validate email addresses
+$receiver_email 	= filter_var($_POST['receiver_email'] ?? '', FILTER_VALIDATE_EMAIL);
+$payer_email 		= filter_var($_POST['payer_email'] ?? '', FILTER_VALIDATE_EMAIL);
+if(!$receiver_email || !$payer_email) {
+	PutLog(sprintf('IPN: <%s> Invalid email address(es) provided',
+			$_SERVER['REMOTE_ADDR']),
+		PRIO_WARNING,
+		__FILE__,
+		__LINE__);
+	die('Error: Invalid email address');
+}
 
 //
 // submit request
@@ -89,6 +105,8 @@ if(!$fp)
 		PRIO_ERROR,
 		__FILE__,
 		__LINE__);
+	http_response_code(503);
+	die('Error: PayPal validation unavailable.');
 }
 else
 {
@@ -123,7 +141,7 @@ else
 								$invoice);
 
 							// activate order
-							if(BMPayment::ActivateOrder($invoice, (int)round($payment_amount * 100)))
+							if(BMPayment::ActivateOrder($invoice, round($payment_amount, 2)*100))
 							{
 								PutLog(sprintf('PayPal payment (%d, %s) accepted',
 											   $invoice,

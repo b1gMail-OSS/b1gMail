@@ -211,7 +211,7 @@ class B1GMailSearchProvider extends BMPlugin
 		global $bm_prefs, $lang_user;
 
 		// prefs
-		$searchIn = @unserialize($bm_prefs['search_in']);
+		$searchIn = @unserialize($bm_prefs['search_in'], ['allowed_classes' => false]);
 		if(!is_array($searchIn))
 			$searchIn = array();
 
@@ -255,7 +255,7 @@ class B1GMailSearchProvider extends BMPlugin
 		$q = '\'%' . $db->Escape($query) . '%\'';
 
 		// prefs
-		$searchIn = @unserialize($bm_prefs['search_in']);
+		$searchIn = @unserialize($bm_prefs['search_in'], ['allowed_classes' => false]);
 		if(!is_array($searchIn))
 			$searchIn = array();
 
@@ -706,7 +706,7 @@ class B1GMailSearchProvider extends BMPlugin
 		}
 
 		// unserialize
-		$searchIn = @unserialize($bm_prefs['search_in']);
+		$searchIn = @unserialize($bm_prefs['search_in'], ['allowed_classes' => false]);
 		if(!is_array($searchIn))
 			$searchIn = array();
 

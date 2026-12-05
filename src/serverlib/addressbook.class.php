@@ -1,4 +1,6 @@
 <?php
+/* Modified 2026-12-03 by Familien Stiftung Steffens. This changed file remains under the GNU General Public License v2. */
+declare(strict_types=1);
 /*
  * b1gMail
  * Copyright (c) 2021 Patrick Schlangen et al
@@ -620,6 +622,7 @@ class BMAddressbook
     {
         global $db;
 
+        // Ensure a DAV UID so contacts created in webmail are visible to CardDAV clients.
         if($davUID === '')
             $davUID = bin2hex(random_bytes(16)) . '@b1gmail';
 
@@ -827,7 +830,7 @@ class BMAddressbook
     }
 
     /**
-     * get contact data for self complete invitation.
+     * Get contact data for self-complete invitation
      *
      * @param int    $contactID Contact ID
      * @param string $key       Invitation code

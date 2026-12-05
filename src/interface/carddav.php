@@ -565,7 +565,7 @@ class BMCardDAVBackend extends Sabre\CardDAV\Backend\AbstractBackend
 
 		if(!empty($row['picture']))
 		{
-			$picture = @unserialize($row['picture']);
+			$picture = @unserialize($row['picture'], ['allowed_classes' => false]);
 			if(is_array($picture))
 				$obj->add('PHOTO', $picture['data'], array('BASE64' => null));
 		}

@@ -119,7 +119,7 @@ class ProfileCheckPlugin extends BMPlugin
 			return(true);
 
 		// name
-		if(strlen(trim($userRow['vorname'])) < 2 || strlen(trim($userRow['nachname'])) < 2)
+		if(strlen(trim($userRow['vorname'] ?? '')) < 2 || strlen(trim($userRow['nachname'] ?? '')) < 2)
 		{
 			$invalidFields[] = 'vorname';
 			$invalidFields[] = 'nachname';
@@ -135,22 +135,22 @@ class ProfileCheckPlugin extends BMPlugin
 		// 'strasse' group
 		if($bm_prefs['f_strasse'] == 'p')
 		{
-			if(strlen(trim($userRow['strasse'])) < 3)
+			if(strlen(trim($userRow['strasse'] ?? '')) < 3)
 			{
 				$invalidFields[] = 'strasse';
 			}
 
-			if(strlen(trim($userRow['hnr'])) < 1)
+			if(strlen(trim($userRow['hnr'] ?? '')) < 1)
 			{
 				$invalidFields[] = 'hnr';
 			}
 
-			if(strlen(trim($userRow['plz'])) < 3)
+			if(strlen(trim($userRow['plz'] ?? '')) < 3)
 			{
 				$invalidFields[] = 'plz';
 			}
 
-			if(strlen(trim($userRow['ort'])) < 3)
+			if(strlen(trim($userRow['ort'] ?? '')) < 3)
 			{
 				$invalidFields[] = 'ort';
 			}
@@ -158,34 +158,34 @@ class ProfileCheckPlugin extends BMPlugin
 
 		// mail2sms_nummer
 		if($bm_prefs['f_mail2sms_nummer'] == 'p'
-		   && strlen(trim($userRow['mail2sms_nummer'])) < 6)
+		   && strlen(trim($userRow['mail2sms_nummer'] ?? '')) < 6)
 		{
 			$invalidFields[] = 'mail2sms_nummer';
 		}
 
 		// telefon
 		if($bm_prefs['f_telefon'] == 'p'
-		   && strlen(trim($userRow['tel'])) < 5)
+		   && strlen(trim($userRow['tel'] ?? '')) < 5)
 		{
 			$invalidFields[] = 'tel';
 		}
 
 		// fax
 		if($bm_prefs['f_fax'] == 'p'
-		   && strlen(trim($userRow['fax'])) < 5)
+		   && strlen(trim($userRow['fax'] ?? '')) < 5)
 		{
 			$invalidFields[] = 'fax';
 		}
 
 		// altmail
 		if($bm_prefs['f_alternativ'] == 'p'
-		   && strlen(trim($userRow['altmail'])) < 5)
+		   && strlen(trim($userRow['altmail'] ?? '')) < 5)
 		{
 			$invalidFields[] = 'altmail';
 		}
 
 		// profile fields
-		$profileFields = @unserialize($userRow['profilfelder']);
+		$profileFields = @unserialize((string)($userRow['profilfelder'] ?? ''), ['allowed_classes' => false]);
 
 		if(!is_array($profileFields))
 			$profileFields = array();
