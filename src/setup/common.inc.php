@@ -265,11 +265,11 @@ function EncodeSingleEMail($email)
  * @param string $pass
  * @return bool
  */
-function CheckPOP3Login($host, $user, $pass)
+function CheckPOP3Login($host, $user, $pass, $port = 110)
 {
 	$result = false;
 
-	$sock = @fsockopen($host, 110);
+	$sock = @fsockopen($host, $port);
 	if($sock)
 	{
 		if(($response = @fgets($sock, 255))

@@ -342,11 +342,21 @@ elseif ($step == STEP_CHECK_MYSQL) {
 					<label for="pop3_host"><?php echo $lang_setup['pop3_host']; ?></label><br />
 						<input id="pop3_host" name="pop3_host" type="text" value="" size="32" />
 					<br /><br />
+                    <label for="pop3_port"><?php echo $lang_setup['pop3_port']; ?></label><br />
+						<input id="pop3_port" name="pop3_port" type="number" value="110" size="32" />
+                    <br /><br />
 					<label for="pop3_user"><?php echo $lang_setup['pop3_user']; ?></label><br />
 						<input id="pop3_user" name="pop3_user" type="text" value="" size="32" />
 					<br /><br />
 					<label for="pop3_pass"><?php echo $lang_setup['pop3_pass']; ?></label><br />
 						<input id="pop3_pass" name="pop3_pass" type="text" value="" size="32" />
+                    <br /><br />
+					<label for="pop3_security"><?php echo $lang_setup['secure_connection']; ?></label><br />
+						<select name="pop3_security" class="form-select">
+					    <option value="none"><?php echo $lang_setup['no_encryption'];?></option>
+					    <option value="ssl"><?php echo $lang_setup['use_ssl'];?></option>
+					    <option value="tls"><?php echo $lang_setup['use_tls'];?></option>
+				</select>
 				</blockquote>
 
 				<input type="radio" id="receive_method_pipe" name="receive_method" value="pipe" />
@@ -394,8 +404,11 @@ elseif ($step == STEP_CHECK_MYSQL) {
  * check email config
  */
 elseif ($step == STEP_CHECK_EMAIL) {
+    $hostName = $_REQUEST['pop3_host'];
+    if($_REQUEST['pop3_security']=='ssl') $hostName = 'ssl://' . $hostName;
+    if($_REQUEST['pop3_security']=='tls') $hostName = 'tls://' . $hostName;
     if ($_REQUEST['receive_method'] != 'pop3'
-        || CheckPOP3Login($_REQUEST['pop3_host'], $_REQUEST['pop3_user'], $_REQUEST['pop3_pass'])) {
+        || CheckPOP3Login($hostName, $_REQUEST['pop3_user'], $_REQUEST['pop3_pass'], (int) $_REQUEST['pop3_port'])) {
         if ($_REQUEST['send_method'] != 'sendmail'
             || (file_exists($_REQUEST['sendmail_path']) && is_executable($_REQUEST['sendmail_path']))) {
             $nextStep = STEP_INSTALL; ?>
@@ -422,6 +435,8 @@ example.org</textarea>
 			<input type="hidden" name="pop3_host" value="<?php echo htmlentities($_REQUEST['pop3_host']); ?>" />
 			<input type="hidden" name="pop3_user" value="<?php echo htmlentities($_REQUEST['pop3_user']); ?>" />
 			<input type="hidden" name="pop3_pass" value="<?php echo htmlentities($_REQUEST['pop3_pass']); ?>" />
+            <input type="hidden" name="pop3_security" value="<?php echo htmlentities($_REQUEST['pop3_security']); ?>" />
+            <input type="hidden" name="pop3_port" value="<?php echo htmlentities($_REQUEST['pop3_port']); ?>" />
 			<input type="hidden" name="smtp_host" value="<?php echo htmlentities($_REQUEST['smtp_host']); ?>" />
 			<input type="hidden" name="sendmail_path" value="<?php echo htmlentities($_REQUEST['sendmail_path']); ?>" />
 			<?php
@@ -527,7 +542,7 @@ elseif ($step == STEP_INSTALL) {
             }
             $dataFolder = preg_replace('/\/setup\/index\.php(.*)/', '/data/', str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME']));
             $selfFolder = preg_replace('/\/setup\/index\.php(.*)/', '/', str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME']));
-            $prefsQuery = sprintf('INSERT INTO '.DB_INSTALL_PREFIX.'prefs(template,language,selfurl,mobile_url,send_method,smtp_host,sendmail_path,receive_method,pop3_host,pop3_user,pop3_pass,passmail_abs,titel,datafolder,selffolder,b1gmta_host,dnsbl,signup_dnsbl,smsreply_abs,widget_order_start,widget_order_organizer,structstorage,search_in,db_is_utf8,rgtemplate,pay_emailfrom,pay_emailfromemail,regenabled,contactform_to,ap_autolock_notify_to,blobstorage_provider,blobstorage_provider_webdisk,blobstorage_compress,blobstorage_webdisk_compress) '
+            $prefsQuery = sprintf('INSERT INTO '.DB_INSTALL_PREFIX.'prefs(template,language,selfurl,mobile_url,send_method,smtp_host,sendmail_path,receive_method,pop3_host,pop3_user,pop3_pass,pop3_security,passmail_abs,titel,datafolder,selffolder,b1gmta_host,dnsbl,signup_dnsbl,smsreply_abs,widget_order_start,widget_order_organizer,structstorage,search_in,db_is_utf8,rgtemplate,pay_emailfrom,pay_emailfromemail,regenabled,contactform_to,ap_autolock_notify_to,blobstorage_provider,blobstorage_provider_webdisk,blobstorage_compress,blobstorage_webdisk_compress) '
                             .'VALUES(\'modern\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',%d,\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',\'%s\',%d,%d,\'%s\',\'%s\')',
                             $_REQUEST['lng'] == 'deutsch' ? 'deutsch' : 'english',
                             SQLEscape($_REQUEST['url'], $connection),
@@ -539,6 +554,7 @@ elseif ($step == STEP_INSTALL) {
                             SQLEscape($_REQUEST['pop3_host'], $connection),
                             SQLEscape($_REQUEST['pop3_user'], $connection),
                             SQLEscape($_REQUEST['pop3_pass'], $connection),
+                            SQLEscape($_REQUEST['pop3_security'], $connection),
                             SQLEscape('"Postmaster '.$firstDomain.'" <postmaster@'.EncodeDomain($firstDomain).'>', $connection),
                             SQLEscape($firstDomain.' Mail', $connection),
                             SQLEscape($dataFolder, $connection),

@@ -141,10 +141,13 @@ class BMPOP3Gateway
         global $bm_prefs;
 
         // connect
-        $this->_pop3 = _new('BMPOP3', [$bm_prefs['pop3_host'], $bm_prefs['pop3_port']]);
+        $hostName = trim($bm_prefs['pop3_host']);
+        if($bm_prefs['pop3_security']=='ssl') $hostName = 'ssl://' . $hostName;
+        if($bm_prefs['pop3_security']=='tls') $hostName = 'tls://' . $hostName;
+        $this->_pop3 = _new('BMPOP3', [$hostName, $bm_prefs['pop3_port']]);
         if (!$this->_pop3->Connect()) {
             PutLog(sprintf('Connection to catchall POP3 server <%s:%d> failed',
-                $bm_prefs['pop3_host'],
+                $hostName,
                 $bm_prefs['pop3_port']),
                 PRIO_WARNING,
                 __FILE__,

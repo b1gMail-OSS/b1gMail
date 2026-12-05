@@ -43,6 +43,16 @@
 					</div>
 				</div>
 				<div class="mb-3 row">
+				<label class="col-sm-4 col-form-label">{lng p="secure_connection"}</label>
+				<div class="col-sm-8">
+				<select name="pop3_security" class="form-select">
+					<option value="none"{if $bm_prefs.pop3_security=='none'} selected="selected"{/if}>{lng p="no_encryption"}</option>
+					<option value="ssl"{if $bm_prefs.pop3_security=='use_ssl'} selected="selected"{/if}>{lng p="use_ssl"}</option>
+					<option value="tls"{if $bm_prefs.pop3_security=='use_tls'} selected="selected"{/if}>{lng p="use_tls"}</option>
+				</select>
+				</div>
+				</div>
+				<div class="mb-3 row">
 					<label class="col-sm-4 col-form-label">{lng p="fetchcount"}</label>
 					<div class="col-sm-8">
 						<input type="number" class="form-control" name="fetchcount" value="{$bm_prefs.fetchcount}" placeholder="{lng p="fetchcount"}">
