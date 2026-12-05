@@ -47,8 +47,8 @@
 				<div class="col-sm-8">
 				<select name="pop3_security" class="form-select">
 					<option value="none"{if $bm_prefs.pop3_security=='none'} selected="selected"{/if}>{lng p="no_encryption"}</option>
-					<option value="ssl"{if $bm_prefs.pop3_security=='use_ssl'} selected="selected"{/if}>{lng p="use_ssl"}</option>
-					<option value="tls"{if $bm_prefs.pop3_security=='use_tls'} selected="selected"{/if}>{lng p="use_tls"}</option>
+					<option value="ssl"{if $bm_prefs.pop3_security=='ssl'} selected="selected"{/if}>{lng p="use_ssl"}</option>
+					<option value="tls"{if $bm_prefs.pop3_security=='tls'} selected="selected"{/if}>{lng p="use_tls"}</option>
 				</select>
 				</div>
 				</div>
