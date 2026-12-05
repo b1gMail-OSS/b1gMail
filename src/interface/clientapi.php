@@ -22,6 +22,8 @@
 define('INTERFACE_MODE', true);
 if(!defined('B1GMAIL_INIT'))
 	require '../serverlib/init.inc.php';
+if(!class_exists('BMClientApi'))
+	require(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
 
 $exportedClasses = array(
 	'BMToolInterface'	=> array(
@@ -34,7 +36,7 @@ $exportedClasses = array(
 $response = array();
 
 // Prevent access, if TOOLBOX_SERVER is not set or empty or not enabled
-if (!defined('TOOLBOX_SERVER') OR empty(TOOLBOX_SERVER) OR !ClientApiEnabled()) {
+if (!defined('TOOLBOX_SERVER') OR empty(TOOLBOX_SERVER) OR !BMClientApi::isEnabled()) {
 	http_response_code(403);
 	$response['status'] = 'ACCESS_DENIED';
 	NormalArray2XML($response, 'response');
@@ -60,7 +62,7 @@ else
 	{
 		$response['status'] = 'ACCESS_DENIED';
 	}
-	else if($method === '' || !ClientApiMethodAllowed($method))
+	else if($method === '' || !BMClientApi::MethodAllowed($method))
 	{
 		$response['status'] = 'INVALID_METHOD';
 		if($method !== '')

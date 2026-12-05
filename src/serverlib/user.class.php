@@ -914,8 +914,9 @@ class BMUser
 						$company,
 						$taxid);
 			$uid = $db->InsertId();
-			if(function_exists('ClientApiRememberPassword'))
-				ClientApiRememberPassword((int)$uid, $password);
+			if(!class_exists('BMClientApi'))
+					include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+			BMClientApi::RememberPassword((int)$uid, $password);
 
 			// prefs
 			if($bm_prefs['hotkeys_default'] == 'yes')
@@ -3380,8 +3381,10 @@ class BMUser
 				// pw changed?
 				if($userID == 0 && ($this->_row['passwort'] != $userRow['passwort']))
 				{
-					if($passwordPlain !== false && function_exists('ClientApiRememberPassword'))
-						ClientApiRememberPassword((int)$this->_id, $passwordPlain);
+					if(!class_exists('BMClientApi'))
+						include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+					if($passwordPlain !== false)
+						BMClientApi::RememberPassword((int)$this->_id, $passwordPlain);
 					ModuleFunction('OnUserPasswordChange', array($this->_id, $this->_row['passwort'], $userRow['passwort'], $passwordPlain));
 
 					if(isset($_SESSION['bm_xorCryptKey']) && $passwordPlain !== false)
