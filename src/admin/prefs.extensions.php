@@ -116,7 +116,7 @@ if($_REQUEST['action'] == 'extensions')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			// modified ext?
 			if(isset($_REQUEST['ext']))

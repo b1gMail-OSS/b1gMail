@@ -190,7 +190,7 @@ if($_REQUEST['action'] == 'coupons')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			// params
 			$count = (int)$_REQUEST['anzahl'];

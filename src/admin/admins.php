@@ -149,7 +149,7 @@ if($_REQUEST['action'] == 'account')
 					__LINE__);
 				$tpl->assign('msg', isset($lang_admin['mfa_reset_admin_ok']) ? $lang_admin['mfa_reset_admin_ok'] : $lang_admin['mfa_reset_ok']);
 			}
-			else if(isset($_REQUEST['save']) && isset($_POST['username']))
+			else if(RequestSavePosted() && isset($_POST['username']))
 		{
 			$res = $db->Query('SELECT `adminid` FROM {pre}admins WHERE `username`=?',
 				$_POST['username']);

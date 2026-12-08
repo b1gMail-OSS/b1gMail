@@ -183,7 +183,7 @@ if($_REQUEST['action'] == 'recvrules')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}recvrules SET field=?, expression=?, action=?, value=?, type=? WHERE id=?',
 				$_REQUEST['field'],

@@ -129,7 +129,7 @@ if($_REQUEST['action'] == 'workgroups')
 			&& isset($_REQUEST['id']))
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}workgroups SET title=?,email=? WHERE id=?',
 				$_REQUEST['title'],
@@ -260,7 +260,7 @@ else if(EXTENDED_WORKGROUPS && $_REQUEST['action'] == 'folders')
 		$res->Free();
 
 		// save?
-		if(isset($_REQUEST['save']) && isset($_POST['titel']))
+		if(RequestSavePosted() && isset($_POST['titel']))
 		{
 			// save folder
 			$db->Query('UPDATE {pre}folders SET `titel`=?,`perpage`=? WHERE `userid`=? AND `id`=?',

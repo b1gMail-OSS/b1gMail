@@ -88,7 +88,7 @@ if($_REQUEST['action'] == 'common')
 	}
 
 	// save?
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$paypalSecret = isset($_REQUEST['paypal_client_secret']) ? trim($_REQUEST['paypal_client_secret']) : '';
 		if($paypalSecret === '')
@@ -332,7 +332,7 @@ else if($_REQUEST['action'] == 'paymethods')
 
 		uasort($fields, 'fieldSort');
 
-		if(isset($_REQUEST['save']) && isset($_POST['fields']) && is_array($_POST['fields']))
+		if(RequestSavePosted() && isset($_POST['fields']) && is_array($_POST['fields']))
 		{
 			$fields = array();
 
@@ -389,7 +389,7 @@ else if($_REQUEST['action'] == 'invoices')
 			SessionRedirect('prefs.payments.php?action=invoices&reset=ok');
 		}
 	}
-	else if(isset($_REQUEST['save']))
+	else if(RequestSavePosted())
 	{
 		if(!class_exists('BMPayment'))
 			include(B1GMAIL_DIR . 'serverlib/payment.class.php');

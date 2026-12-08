@@ -128,7 +128,7 @@ else if($_REQUEST['action'] == 'texts')
 	$res->Free();
 
 	// save?
-	if($selectedLang && isset($_REQUEST['save']))
+	if($selectedLang && RequestSavePosted())
 	{
 		foreach($_POST as $key=>$val)
 		{

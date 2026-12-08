@@ -52,7 +52,7 @@ if($_REQUEST['action'] == 'templates')
 	//
 	if($_REQUEST['do'] == 'list')
 	{
-		if((isset($_REQUEST['save']) || isset($_POST['save'])) && isset($_POST['template'])
+		if(RequestSavePosted() && isset($_POST['template'])
 			&& isset($templates[$_POST['template']]))
 		{
 			$db->Query('UPDATE {pre}prefs SET `template`=?',

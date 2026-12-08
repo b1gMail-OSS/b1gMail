@@ -61,22 +61,27 @@ if ($_REQUEST['action'] == 'plugins'
     || $_REQUEST['action'] == 'widgets') {
     if (isset($_REQUEST['do']) && $_REQUEST['do'] == 'activatePlugin'
         && isset($_REQUEST['plugin']) && isset($plugins->_inactivePlugins[$_REQUEST['plugin']])) {
+        RequirePOSTRequest();
         $plugins->activatePlugin($_REQUEST['plugin']);
         $tpl->assign('reloadMenu', true);
     } elseif (isset($_REQUEST['do']) && $_REQUEST['do'] == 'deactivatePlugin'
         && isset($_REQUEST['plugin']) && isset($plugins->_plugins[$_REQUEST['plugin']])) {
+        RequirePOSTRequest();
         $plugins->deactivatePlugin($_REQUEST['plugin']);
         $tpl->assign('reloadMenu', true);
     } elseif (isset($_REQUEST['do']) && $_REQUEST['do'] == 'pausePlugin'
         && isset($_REQUEST['plugin']) && isset($plugins->_plugins[$_REQUEST['plugin']])) {
+        RequirePOSTRequest();
         $plugins->pausePlugin($_REQUEST['plugin']);
         $tpl->assign('reloadMenu', true);
     } elseif (isset($_REQUEST['do']) && $_REQUEST['do'] == 'unpausePlugin'
         && isset($_REQUEST['plugin']) && isset($plugins->_inactivePlugins[$_REQUEST['plugin']])) {
+        RequirePOSTRequest();
         $plugins->unpausePlugin($_REQUEST['plugin']);
         $tpl->assign('reloadMenu', true);
     } elseif (isset($_REQUEST['do']) && $_REQUEST['do'] == 'deletePackage'
         && isset($_REQUEST['package']) && strlen($_REQUEST['package']) == 32) {
+        RequirePOSTRequest();
         BMPluginPackage::staticUninstall($_REQUEST['package']);
         $tpl->assign('reloadMenu', true);
     }
