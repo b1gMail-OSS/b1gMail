@@ -71,7 +71,7 @@ $tabs = array(
  */
 if($_REQUEST['action'] == 'common')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$db->Query('UPDATE {pre}prefs SET blobstorage_provider=?, blobstorage_compress=?, fts_bg_indexing=?, exturl_warning=?',
 			$_REQUEST['blobstorage_provider'],
@@ -91,7 +91,7 @@ if($_REQUEST['action'] == 'common')
  */
 else if($_REQUEST['action'] == 'receive')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$db->Query('UPDATE {pre}prefs SET receive_method=?,pop3_host=?,pop3_port=?,pop3_user=?,pop3_pass=?,fetchcount=?,errormail=?,failure_forward=?,mailmax=?,recipient_detection=?,detect_duplicates=?,returnpath_check=?',
 			$_REQUEST['receive_method'],
@@ -118,7 +118,7 @@ else if($_REQUEST['action'] == 'receive')
  */
 else if($_REQUEST['action'] == 'send')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$blockedArray = explode("\n", $_REQUEST['blocked']);
 		foreach($blockedArray as $key=>$val)
@@ -154,7 +154,7 @@ else if($_REQUEST['action'] == 'send')
  */
 else if($_REQUEST['action'] == 'antispam')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$dnsblArray = explode("\n", $_REQUEST['dnsbl']);
 		foreach($dnsblArray as $key=>$val)
@@ -198,7 +198,7 @@ else if($_REQUEST['action'] == 'antivirus')
 {
 	$defaultSocket = '/var/run/clamav/clamd.ctl';
 
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$mode = isset($_REQUEST['clamd_mode']) ? trim((string)$_REQUEST['clamd_mode']) : 'off';
 		if(!in_array($mode, array('off', 'socket', 'tcp'), true))

@@ -160,7 +160,7 @@ if($_REQUEST['action'] == 'countries')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$vatInput = isset($_POST['vat']) ? (string)$_POST['vat'] : '0';
 			$db->Query('UPDATE {pre}staaten SET land=?,is_eu=?,vat=? WHERE id=?',

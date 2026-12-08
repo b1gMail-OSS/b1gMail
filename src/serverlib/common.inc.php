@@ -1892,8 +1892,49 @@ function formatComposeText($text, $textMode, $action, &$mail, $insertQuote = tru
  */
 function IsPOSTRequest()
 {
-	return(!isset($_SERVER['REQUEST_METHOD'])
-			|| $_SERVER['REQUEST_METHOD'] == 'POST');
+	return isset($_SERVER['REQUEST_METHOD'])
+		&& $_SERVER['REQUEST_METHOD'] === 'POST';
+}
+
+/**
+ * Abort unless the current request is POST.
+ * CSRF is already enforced for authenticated POST requests.
+ */
+function RequirePOSTRequest()
+{
+	if(IsPOSTRequest())
+		return;
+
+	if(function_exists('DisplayError'))
+	{
+		DisplayError(0x15, 'Method Not Allowed',
+			'This action requires an HTTP POST request.',
+			false,
+			__FILE__,
+			__LINE__,
+			405);
+	}
+
+	if(!headers_sent())
+		http_response_code(405);
+	echo 'Method Not Allowed';
+	exit();
+}
+
+/**
+ * True when a save/submit key is present and the request is POST.
+ * Rejects CSRF-bypass attempts that use GET with $_REQUEST['save'].
+ *
+ * @param string $key
+ * @return bool
+ */
+function RequestSavePosted($key = 'save')
+{
+	if(!isset($_REQUEST[$key]) && !isset($_POST[$key]))
+		return false;
+
+	RequirePOSTRequest();
+	return true;
 }
 
 /**

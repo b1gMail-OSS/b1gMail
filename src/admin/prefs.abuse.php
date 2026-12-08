@@ -40,9 +40,10 @@ $tabs = array(
  */
 if($_REQUEST['action'] == 'prefs')
 {
+
 	$groups = BMGroup::GetSimpleGroupList();
 
-	if(isset($_REQUEST['save']) && isset($_POST['types']) && is_array($_POST['types']))
+	if(RequestSavePosted() && isset($_POST['types']) && is_array($_POST['types']))
 	{
 		// reaction to abuse: nothing, lock or move to the target group, never more than one of them.
 		// A disabled field is not posted, then the saved value stays.

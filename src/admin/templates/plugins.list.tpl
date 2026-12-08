@@ -22,7 +22,12 @@
 						{if $pluginPackage.name}<b>{lng p="package"}:</b> {text value=$pluginPackage.name}{else}{lng p="withoutpackage"}{/if}
 					</td>
 					<td class="text-end">
-						{if $packageSignature}<a href="{sessionurl file='plugins.php' params="action={$action}&do=deletePackage&package={$packageSignature}"}" onclick="return confirm('{lng p="realpackage"}');" class="btn btn-sm"><i class="fa-regular fa-trash-can"></i></a>{else}&nbsp;{/if}
+						{if $packageSignature}
+						<form method="post" action="{sessionurl file='plugins.php' params="action={$action}&do=deletePackage&package={$packageSignature}"}" style="display:inline;" onsubmit="return confirm('{lng p="realpackage"}');">
+							{csrffield}
+							<button type="submit" class="btn btn-sm" title="{lng p="delete"}"><i class="fa-regular fa-trash-can"></i></button>
+						</form>
+						{else}&nbsp;{/if}
 					</td>
 				</tr>
 				</thead>
@@ -41,8 +46,16 @@
 							{if $plugin.paused}<small>{lng p="paused"}</small>{/if}</td>
 						<td class="text-nowrap text-end">
 							<div class="btn-group btn-group-sm">
-								<a href="{sessionurl file='plugins.php' params="action={$action}&do={if $plugin.installed}de{/if}activatePlugin&plugin={$plugin.name}"}" title="{lng p="acdeactivate"}" onclick="return confirm('{lng p="reallyplugin"}');" class="btn btn-sm"><i class="fa-solid fa-toggle-off"></i></a>
-								{if $plugin.installed}<a href="{sessionurl file='plugins.php' params="action={$action}&do={if $plugin.paused}un{/if}pausePlugin&plugin={$plugin.name}"}" title="{if $plugin.paused}{lng p="continue"}{else}{lng p="pause"}{/if}" class="btn btn-sm">{if $plugin.paused}error{else}<i class="fa-regular fa-circle-check"></i>{/if}</a>{/if}
+								<form method="post" action="{sessionurl file='plugins.php' params="action={$action}&do={if $plugin.installed}de{/if}activatePlugin&plugin={$plugin.name}"}" style="display:inline;" onsubmit="return confirm('{lng p="reallyplugin"}');">
+									{csrffield}
+									<button type="submit" class="btn btn-sm" title="{lng p="acdeactivate"}"><i class="fa-solid fa-toggle-off"></i></button>
+								</form>
+								{if $plugin.installed}
+								<form method="post" action="{sessionurl file='plugins.php' params="action={$action}&do={if $plugin.paused}un{/if}pausePlugin&plugin={$plugin.name}"}" style="display:inline;">
+									{csrffield}
+									<button type="submit" class="btn btn-sm" title="{if $plugin.paused}{lng p="continue"}{else}{lng p="pause"}{/if}">{if $plugin.paused}error{else}<i class="fa-regular fa-circle-check"></i>{/if}</button>
+								</form>
+								{/if}
 							</div>
 						</td>
 					</tr>

@@ -139,7 +139,7 @@ if($_REQUEST['action'] == 'banners')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}ads SET code=?, weight=?, paused=?, category=?, `comments`=? WHERE id=?',
 				$_REQUEST['code'],

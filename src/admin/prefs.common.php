@@ -208,7 +208,7 @@ if($_REQUEST['action'] == 'common')
 		$_SESSION['bm_sessionToken'] = SessionToken();
 	}
 
-	if(isset($_REQUEST['save'])
+	if(RequestSavePosted()
 		&& isset($_POST['titel'])
 		&& isset($_POST['language']))
 	{
@@ -311,7 +311,7 @@ if($_REQUEST['action'] == 'common')
  */
 else if($_REQUEST['action'] == 'session')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 		PrefsCommonSaveSessionLoginPrefs();
 
 	$tpl->assign('adminwhitelist', implode(', ', AdminIpWhitelistEntries()));
@@ -325,7 +325,7 @@ else if($_REQUEST['action'] == 'session')
  */
 else if($_REQUEST['action'] == 'caching')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$serversArray = explode("\n", $_REQUEST['memcache_servers']);
 		foreach($serversArray as $key=>$val)
@@ -360,7 +360,7 @@ else if($_REQUEST['action'] == 'captcha')
 
 	$providers = BMCaptcha::getAvailableProviders();
 
-	if(isset($_REQUEST['save']) && isset($_POST['captcha_provider']))
+	if(RequestSavePosted() && isset($_POST['captcha_provider']))
 	{
 		$postPrefs = isset($_POST['prefs']) && is_array($_POST['prefs']) ? $_POST['prefs'] : array();
 		$config = array();
@@ -420,7 +420,7 @@ else if($_REQUEST['action'] == 'captcha')
  */
 else if($_REQUEST['action'] == 'signup')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$lamArray = explode("\n", $_POST['locked_altmail']);
 		foreach($lamArray as $key=>$val)
@@ -669,7 +669,7 @@ else if($_REQUEST['action'] == 'taborder')
 		$tabOrder = array();
 
 	// save?
-	if(isset($_REQUEST['save']) && isset($_REQUEST['order']) && is_array($_REQUEST['order']))
+	if(RequestSavePosted() && isset($_REQUEST['order']) && is_array($_REQUEST['order']))
 	{
 		foreach($_REQUEST['order'] as $key=>$order)
 			$tabOrder[$key] = $order;

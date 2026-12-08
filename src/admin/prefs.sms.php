@@ -53,7 +53,7 @@ $tabs = array(
 if($_REQUEST['action'] == 'common')
 {
 	// save?
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$db->Query('UPDATE {pre}prefs SET sms_gateway=?, clndr_sms_abs=?, mail2sms_abs=?, smsreply_abs=?, charge_min_amount=?, clndr_sms_type=?, mail2sms_type=?, smsvalidation_type=?, sms_enable_charge=?',
 			$_REQUEST['sms_gateway'],
@@ -165,7 +165,7 @@ else if($_REQUEST['action'] == 'gateways')
 			&& isset($_REQUEST['id']))
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}smsgateways SET titel=?, getstring=?, success=?, `user`=?, `pass`=? WHERE id=?',
 				$_REQUEST['titel'] ?? '',
@@ -281,7 +281,7 @@ else if($_REQUEST['action'] == 'types')
 			&& isset($_REQUEST['id']))
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}smstypen SET titel=?, typ=?, price=?, gateway=?, flags=?, maxlength=? WHERE id=?',
 				$_REQUEST['titel'],

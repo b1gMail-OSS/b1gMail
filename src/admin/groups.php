@@ -125,7 +125,7 @@ if($_REQUEST['action'] == 'groups')
 			&& isset($_REQUEST['id']))
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			// prepare arrays
 			$saliaseArray = explode("\n", $_REQUEST['saliase']);
@@ -271,6 +271,7 @@ if($_REQUEST['action'] == 'groups')
 			&& isset($_REQUEST['groups'])
 			&& is_array($_REQUEST['groups']))
 	{
+		RequirePOSTRequest();
 		foreach($_REQUEST['groups'] as $groupID=>$newGroupID)
 		{
 			$groupNames = array();
