@@ -111,7 +111,7 @@ else if($_REQUEST['do'] == 'addremove')
 	$widgetOrder = $bm_prefs[$orderKey];
 
 	// save?
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$widgetOrder = $dashboard->generateOrderStringFromPostForm($widgetOrder);
 		$db->Query('UPDATE {pre}prefs SET ' . $orderKey . '=?',

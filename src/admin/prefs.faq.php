@@ -113,7 +113,7 @@ if($_REQUEST['action'] == 'faq')
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			$db->Query('UPDATE {pre}faq SET frage=?,typ=?,lang=?,required=?,antwort=? WHERE id=?',
 				HTMLFormat($_REQUEST['frage']),

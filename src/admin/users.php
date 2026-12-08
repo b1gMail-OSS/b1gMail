@@ -398,7 +398,7 @@ if($_REQUEST['action'] == 'users')
 		}
 
 		// save?
-		else if(isset($_REQUEST['save']) && isset($_POST['email']))
+		else if(RequestSavePosted() && isset($_POST['email']))
 		{
 			// prepare aliases
 			$saliaseRaw = isset($_REQUEST['saliase']) ? (string)$_REQUEST['saliase'] : '';
@@ -847,7 +847,7 @@ if($_REQUEST['action'] == 'users')
 		$res->Free();
 
 		// save?
-		if(isset($_REQUEST['save']) && isset($_POST['amount']))
+		if(RequestSavePosted() && isset($_POST['amount']))
 		{
 			$db->Query('UPDATE {pre}transactions SET `description`=?,`amount`=?,`status`=? WHERE `transactionid`=?',
 				$_POST['description'],

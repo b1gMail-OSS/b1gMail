@@ -433,7 +433,7 @@ else if($_REQUEST['action'] == 'templates')
 	//
 	else if($_REQUEST['do'] == 'edit' && isset($_REQUEST['templateID']))
 	{
-		if(isset($_REQUEST['save']) && isset($_POST['priority']))
+		if(RequestSavePosted() && isset($_POST['priority']))
 		{
 			$db->Query('UPDATE {pre}newsletter_templates SET `title`=?,`mode`=?,`from`=?,`subject`=?,`priority`=?,`body`=? WHERE `templateid`=?',
 				$_REQUEST['title'],

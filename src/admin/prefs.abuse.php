@@ -40,7 +40,7 @@ $tabs = array(
  */
 if($_REQUEST['action'] == 'prefs')
 {
-	if(isset($_REQUEST['save']) && isset($_POST['types']) && is_array($_POST['types']))
+	if(RequestSavePosted() && isset($_POST['types']) && is_array($_POST['types']))
 	{
 		$db->Query('UPDATE {pre}prefs SET `ap_medium_limit`=?,`ap_hard_limit`=?,`ap_expire_time`=?,`ap_expire_mode`=?,`ap_autolock`=?,`ap_autolock_notify`=?,`ap_autolock_notify_to`=?',
 			max(1, $_POST['ap_medium_limit']),

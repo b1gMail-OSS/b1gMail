@@ -81,7 +81,7 @@ if(LEGACY_WEBDISCICONS===true) {
  */
 if($_REQUEST['action'] == 'common')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$db->Query('UPDATE {pre}prefs SET blobstorage_provider_webdisk=?, blobstorage_webdisk_compress=?, wd_share_pw_required=?, wd_share_expiry_required=?, wd_share_max_days=?',
 			$_REQUEST['blobstorage_provider_webdisk'],
@@ -102,7 +102,7 @@ if($_REQUEST['action'] == 'common')
  */
 else if($_REQUEST['action'] == 'limits')
 {
-	if(isset($_REQUEST['save']))
+	if(RequestSavePosted())
 	{
 		$forbiddenExtensionsArray = explode("\n", $_REQUEST['forbidden_extensions']);
 		foreach($forbiddenExtensionsArray as $key=>$val)
@@ -212,7 +212,7 @@ else if($_REQUEST['action'] == 'extensions' AND LEGACY_WEBDISCICONS===true)
 	else if($_REQUEST['do'] == 'edit')
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(RequestSavePosted())
 		{
 			// modified ext?
 			if(isset($_REQUEST['ext']))

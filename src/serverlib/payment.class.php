@@ -1348,6 +1348,34 @@ class BMPayment
 	}
 
 	/**
+	 * Restrictive Smarty security for admin-editable invoice templates.
+	 * Blocks {fetch}/includes/PHP/static calls that could leak server files.
+	 *
+	 * @param Template $tpl
+	 */
+	static function EnableInvoiceTemplateSecurity($tpl)
+	{
+		if(!is_object($tpl) || !method_exists($tpl, 'enableSecurity'))
+			return;
+
+		$policy = new \Smarty\Security($tpl);
+		$policy->allow_constants = false;
+		$policy->allow_super_globals = false;
+		$policy->static_classes = null;
+		$policy->trusted_static_methods = null;
+		$policy->trusted_static_properties = null;
+		$policy->streams = null;
+		$policy->disabled_tags = array(
+			'fetch', 'include', 'include_php', 'insert', 'php', 'eval',
+			'extends', 'block', 'function', 'literal', 'debug',
+		);
+		$policy->disabled_special_smarty_vars = array(
+			'get', 'post', 'cookies', 'server', 'env', 'session', 'request', 'template', 'current_dir',
+		);
+		$tpl->enableSecurity($policy);
+	}
+
+	/**
 	 * Generate invoice for order
 	 *
 	 * @param int $orderID Order ID
@@ -1492,6 +1520,7 @@ class BMPayment
 
 		// create invoice template
 		$rgTpl = new Template();
+		BMPayment::EnableInvoiceTemplateSecurity($rgTpl);
 
 		// payment info
 		$rgTpl->assign('currency', 	$bm_prefs['currency']);
