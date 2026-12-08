@@ -67,6 +67,7 @@
 	<script src="{$selfurl}clientlib/bm-errors.js?{fileDateSig file="../../clientlib/bm-errors.js"}" type="text/javascript"></script>
 	<script src="{$tpldir}js/avatar.js?{fileDateSig file="js/avatar.js"}"></script>
 	<script src="{$tpldir}js/session-monitor.js?{fileDateSig file="js/session-monitor.js"}"></script>
+	<script src="{$selfurl}/clientlib/jquery/jquery-3.7.1.min.js"></script>
 	{if $bmPushEnabled}
 	<script type="text/javascript">
 	<!--
@@ -127,7 +128,7 @@
 	<header class="navbar navbar-expand-md navbar-light d-print-none bg-dark text-white">
 		<div class="container-xl">
 			<!-- BEGIN NAVBAR TOGGLER -->
-			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="{lng p="navtoggle"}">
 				<span class="navbar-toggler-icon"></span>
 			</button>
 			<!-- END NAVBAR TOGGLER -->
@@ -140,15 +141,15 @@
 			<!-- END NAVBAR LOGO -->
 			<div class="navbar-nav flex-row order-md-last">
 				<div class="nav-item d-flex">
-					<a href="#" class="nav-link px-2 hide-theme-dark" onclick="bmAcpSetTheme('dark'); return false;" title="Dunkelmodus" aria-label="Dunkelmodus aktivieren">
+					<a href="#" class="nav-link px-2 hide-theme-dark" onclick="bmAcpSetTheme('dark'); return false;" title="{lng p="darkmode"}" aria-label="{lng p="darkmode_on"}">
 						<i class="icon ti ti-moon"></i>
 					</a>
-					<a href="#" class="nav-link px-2 hide-theme-light" onclick="bmAcpSetTheme('light'); return false;" title="Hellmodus" aria-label="Hellmodus aktivieren">
+					<a href="#" class="nav-link px-2 hide-theme-light" onclick="bmAcpSetTheme('light'); return false;" title="{lng p="lightmode"}" aria-label="{lng p="lightmode_on"}">
 						<i class="icon ti ti-sun"></i>
 					</a>
 				</div>
 				<div class="nav-item dropdown">
-					<a href="#" class="nav-link dropdown-toggle d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Open user menu">
+					<a href="#" class="nav-link dropdown-toggle d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="{lng p="usermenu"}">
 						{include file="user-avatar.tpl" avatarSize="sm"}
 						<div class="d-none d-xl-block ps-2">
 							<div>{text value=$adminRow.firstname} {text value=$adminRow.lastname}</div>
@@ -382,7 +383,7 @@
 						<ul class="list-inline list-inline-dots mb-0">
 							<li class="list-inline-item"><a href="https://www.b1gmail.eu/" target="_blank" class="link-secondary"><i class="ti ti-users-group"></i> Community</a></li>
 							<li class="list-inline-item">Source code: <a href="https://github.com/b1gMail-OSS/b1gMail" target="_blank" class="link-secondary" rel="noopener noreferrer"><i class="ti ti-brand-github"></i> GitHub</a> | <a href="https://codeberg.org/b1gMail/b1gMail" target="_blank" class="link-secondary" rel="noopener noreferrer">Codeberg</a></li>
-							<li class="list-inline-item"><a href="https://github.com/b1gMail-OSS/b1gMail/wiki" target="_blank" class="link-secondary" rel="noopener noreferrerr"><i class="ti ti-brand-github"></i> Wiki</a></li>
+							<li class="list-inline-item"><a href="https://docs.b1gmail.org" target="_blank" class="link-secondary" rel="noopener noreferrerr"><i class="ti ti-book"></i> Documentation</a></li>
 							<li class="list-inline-item"><a href="https://fosstodon.org/@b1gmail" target="_blank" class="link-secondary" rel="noopener noreferrerr"><i class="ti ti-brand-mastodon"></i> {lng p="follow_mastodon"}</a></li>
 						</ul>
 					</div>
@@ -404,7 +405,7 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">{lng p="about"}</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{lng p="close"}"></button>
 			</div>
 			<div class="modal-body">
 				{include file="about.tpl"}
@@ -424,7 +425,7 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<h5 class="modal-title">{lng p="phpinfo"}</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{lng p="close"}"></button>
 			</div>
 			<div class="modal-body p-0">
 				<iframe id="bmPhpinfoFrame" title="{lng p="phpinfo"}" data-src="{sessionurl file='welcome.php' params='action=phpinfo&do=phpinfo'}" style="width:100%;height:70vh;border:0;background:var(--tblr-bg-surface);"></iframe>
@@ -438,6 +439,15 @@
 {/if}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+	// no browser autofill in the admin area: saved entries must not end up in the data
+	document.querySelectorAll('form:not([autocomplete])').forEach(function (form) {
+		form.setAttribute('autocomplete', 'off');
+	});
+	// the password manager fills the field in front of a password field with the saved login name
+	document.querySelectorAll('input[type="password"]:not([autocomplete])').forEach(function (input) {
+		input.setAttribute('autocomplete', 'new-password');
+	});
+
 	var phpinfoModal = document.getElementById('bmPhpinfoModal');
 	if (phpinfoModal) {
 		phpinfoModal.addEventListener('shown.bs.modal', function () {

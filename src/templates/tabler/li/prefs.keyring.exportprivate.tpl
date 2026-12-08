@@ -26,7 +26,7 @@
 
 		{lng p="exportprivcerttext"}
 		
-		<form action="{sessionurl file='prefs.php' params='action=keyring&do=downloadPrivateCertificate&hash={text value=$hash}'}" method="post" autocomplete="off">
+		<form action="{sessionurl file='prefs.php' params="action=keyring&do=downloadPrivateCertificate&hash=`$hash|escape:'url'`"}" method="post" autocomplete="off">
 			{csrffield}
 			<br /><br />
 			<table width="100%" cellspacing="0" cellpadding="2">

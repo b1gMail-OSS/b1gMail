@@ -162,11 +162,13 @@ class BMCache_b1gMail extends BMCache
 
 			if($cacheFP)
 			{
-				$cacheData = fread($cacheFP, filesize($cacheFile));
+				// an empty file (e.g. caught while another request is writing it) must not reach fread(): PHP 8 throws a ValueError for length 0
+				$cacheSize = filesize($cacheFile);
+				$cacheData = $cacheSize > 0 ? fread($cacheFP, $cacheSize) : false;
 				fclose($cacheFP);
 
-				// unserialize
-				$cacheObject = @unserialize($cacheData);
+				// unserialize (empty or unreadable file = cache miss)
+				$cacheObject = is_string($cacheData) ? @unserialize($cacheData) : false;
 				unset($cacheData);
 				if($cacheObject !== false)
 				{
@@ -246,7 +248,7 @@ class BMCache_b1gMail extends BMCache
 		{
 			$db->Query('DELETE FROM {pre}file_cache WHERE `key`=?',
 				md5($key));
-			unlink($cacheFile);
+			@unlink($cacheFile);
 			return(true);
 		}
 
@@ -353,13 +355,7 @@ class BMCache_memcache extends BMCache
 		$memcacheServers = explode(';', $bm_prefs['memcache_servers']);
 		if(class_exists('Memcache') || class_exists('Memcached'))
 		{
-			if((int)str_replace('.', '', phpversion()) >= 800) { // In PHP 8 we will disable memcached
-				PutLog('PHP 8 or higher detected. memcache is disabled. Please choose an other cache method or contribute your code changes to the community.',
-						PRIO_WARNING,
-						__FILE__,
-						__LINE__);
-			}
-			else if(count($memcacheServers) > 0 && trim($memcacheServers[0]) != '')
+			if(count($memcacheServers) > 0 && trim($memcacheServers[0]) != '')
 			{
 				if(class_exists('Memcache'))
 				{

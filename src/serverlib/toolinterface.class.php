@@ -30,6 +30,8 @@ if(!class_exists('BMMailBuilder'))
 	include(B1GMAIL_DIR . 'serverlib/mailbuilder.class.php');
 if(!class_exists('BMWebdisk'))
 	include(B1GMAIL_DIR . 'serverlib/webdisk.class.php');
+if(!class_exists('BMClientApi'))
+	require(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
 
 /**
  * interface for b1gMail tools (like mailchecker)
@@ -60,7 +62,7 @@ class BMToolInterface
 	{
 		$result = array();
 
-		if(!ClientApiRateLimitAllow())
+		if(!BMClientApi::RateLimitAllow())
 		{
 			$result['status'] = 'Invalid login';
 			return($result);
@@ -74,14 +76,14 @@ class BMToolInterface
 			$_SESSION['bm_timezone'] = $timezoneOffset;
 			$_SESSION['bm_loginFromClientAPI'] = true;
 			if(isset($_SESSION['bm_userID']))
-				ClientApiRememberPassword((int)$_SESSION['bm_userID'], $passwordPlain);
+				BMClientApi::RememberPassword((int)$_SESSION['bm_userID'], $passwordPlain);
 			$result['status'] = 'OK';
 			$result['sessionID'] = session_id();
 			$result['sessionSecret'] = $_COOKIE['sessionSecret_'.substr(session_id(), 0, 16)];
 		}
 		else
 		{
-			ClientApiRateLimitFail();
+			BMClientApi::ApiRateLimitFail();
 			$result['status'] = 'Invalid login';
 		}
 
@@ -733,7 +735,7 @@ class BMToolInterface
 	{
 		global $db, $bm_prefs, $plugins;
 
-		if(!ClientApiRateLimitAllow())
+		if(!BMClientApi::RateLimitAllow())
 			return(array('loginOK' => 0));
 
 		$userName = EncodeEMail($userName);
@@ -758,7 +760,7 @@ class BMToolInterface
 				{
 					$storedTbx = isset($row['tbx_pass']) ? (string)$row['tbx_pass'] : '';
 					if($storedTbx !== ''
-						&& hash_equals($storedTbx, ClientApiVerifierFromMd5($passwordHash)))
+						&& hash_equals($storedTbx, BMClientApi::VerifierFromMd5($passwordHash)))
 						$passwordOK = true;
 					else if(!BMUser::PasswordIsModern($row['passwort'])
 						&& hash_equals(strtolower((string)$row['passwort']),
@@ -831,7 +833,7 @@ class BMToolInterface
 
 					if((int)$row['last_login_attempt'] != 0)
 						$db->Query('UPDATE {pre}users SET last_login_attempt=0 WHERE id=?', $userID);
-					ClientApiRememberMd5($userID, $passwordHash);
+					BMClientApi::RememberMd5($userID, $passwordHash);
 					$this->_user = $user;
 					return($result);
 				}
@@ -851,7 +853,7 @@ class BMToolInterface
 					$userID);
 			}
 		}
-		ClientApiRateLimitFail();
+		BMClientApi::RateLimitFail();
 		return(array('loginOK' => 0));
 	}
 

@@ -1,4 +1,4 @@
-<form method="post" action="{sessionurl file='users.php' params="do=edit&id={$user.id}&save=true"}" onsubmit="spin(this)">
+<form method="post" action="{sessionurl file='users.php' params="do=edit&id={$user.id}&save=true"}" onsubmit="spin(this)" autocomplete="off">
 	{csrffield}
 
 	{if isset($msg)}
@@ -108,7 +108,7 @@
 						<label class="col-sm-4 col-form-label">{$profileField.title}</label>
 						<div class="col-sm-8">
 							{if $profileField.type==1}
-								<input type="text" class="form-control" name="field_{$profileField.id}" value="{if isset($profileField.value)}{text value=$profileField.value allowEmpty=true}{/if}" style="width:85%;" />
+								<input type="text" class="form-control" name="field_{$profileField.id}" value="{if isset($profileField.value)}{text value=$profileField.value allowEmpty=true}{/if}" />
 							{elseif $profileField.type==2}
 								<div class="form-check">
 									<input type="checkbox" class="form-check-input" name="field_{$profileField.id}"{if $profileField.value} checked="checked"{/if} />
@@ -306,7 +306,7 @@
 				<div class="mb-3 row">
 					<label class="col-sm-4 col-form-label">{lng p="newpassword"}</label>
 					<div class="col-sm-8">
-						<input type="password" class="form-control" name="passwort" value="" placeholder="{lng p="newpassword"}">
+						<input type="password" class="form-control" name="passwort" value="" placeholder="{lng p="newpassword"}" autocomplete="new-password">
 					</div>
 				</div>
 				{if $mfaLiEnabled}
@@ -562,7 +562,7 @@
 							{/if}
 							<option value="mailto:{email value=$user.email}">{lng p="sendmail"}</option>
 							{if $user.altmail!=''}<option value="mailto:{email value=$user.altmail}">{lng p="sendmail"} ({lng p="altmail"})</option>{/if}
-							<option value="popup;users.php?do=login&id={$user.id}{$sessionUrlSuffix}">{lng p="login"}</option>
+							{if $adminauth_button}<option value="popup;users.php?do=login&id={$user.id}{$sessionUrlSuffix}">{lng p="login"}</option>{/if}
 							<option value="users.php?singleAction=emptyTrash&singleID={$user.id}{$sessionUrlSuffix}">{lng p="emptytrash"}</option>
 							<option value="users.php?singleAction={if $user.gesperrt=='no'}lock{elseif $user.gesperrt=='yes'}unlock{elseif $user.gesperrt=='locked'}activate{elseif $user.gesperrt=='delete'}recover{/if}&singleID={$user.id}{$sessionUrlSuffix}">{if $user.gesperrt=='no'}{lng p="lock"}{elseif $user.gesperrt=='yes'}{lng p="unlock"}{elseif $user.gesperrt=='locked'}{lng p="activate"}{elseif $user.gesperrt=='delete'}{lng p="restore"}{/if}</option>
 							<option value="users.php?singleAction=delete&singleID={$user.id}{$sessionUrlSuffix}">{lng p="delete"}</option>

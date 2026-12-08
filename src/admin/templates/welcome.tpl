@@ -201,6 +201,17 @@
 						<div class="bm-welcome-meta-value">{text value=$version}</div>
 					</div>
 					<div class="bm-welcome-meta-item">
+						<div class="subheader">{lng p="newest_version"}</div>
+						<div class="bm-welcome-meta-value" id="versioncheck"></div>
+					</div>
+					<script>
+					$(document).ready(function(){
+					$.get('{sessionurl file='welcome.php' params="action=versionCheck"}', function (version) {
+						$('#versioncheck').text(version);
+					}, 'text');
+					}); 
+					</script>
+					<div class="bm-welcome-meta-item">
 						<div class="subheader">{lng p="phpversion"}</div>
 						<div class="bm-welcome-meta-value">{text value=$phpVersion}</div>
 					</div>
@@ -268,7 +279,7 @@
 			{csrffield}
 			<div class="modal-header">
 				<h5 class="modal-title">{lng p="notes"}</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{lng p="close"}"></button>
 			</div>
 			<div class="modal-body p-0">
 				<textarea class="form-control bm-notes-field" rows="8" name="notes" placeholder="{lng p="notes"}">{text value=$notes allowEmpty=true}</textarea>

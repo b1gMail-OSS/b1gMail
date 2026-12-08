@@ -256,8 +256,9 @@ function PasswordHashUpgradeUser($userID, $passwordPlain, $row)
 	if(!PasswordHashWriteAndVerify('users', 'id', $userID, 'passwort', 'passwort_salt', $newHash, $row['passwort'], $oldSalt))
 		return;
 
-	if(function_exists('ClientApiRememberPassword'))
-		ClientApiRememberPassword((int)$userID, $passwordPlain);
+	if(!class_exists('BMClientApi'))
+		include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+	BMClientApi::RememberPassword((int)$userID, $passwordPlain);
 }
 
 /**
@@ -305,8 +306,9 @@ function PasswordHashSetUserPassword($userID, $passwordPlain)
 	if(!PasswordHashWriteAndVerify('users', 'id', $userID, 'passwort', 'passwort_salt', $newHash, $oldHash, $oldSalt))
 		return;
 
-	if(function_exists('ClientApiRememberPassword'))
-		ClientApiRememberPassword((int)$userID, $passwordPlain);
+	if(!class_exists('BMClientApi'))
+		include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+	BMClientApi:RememberPassword((int)$userID, $passwordPlain);
 }
 
 /**

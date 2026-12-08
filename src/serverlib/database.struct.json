@@ -5022,7 +5022,7 @@
 				"varchar(255)",
 				"NO",
 				"",
-				"https://leta.mullvad.net/search?q=%s",
+				"https://www.startpage.com/search?q=%s",
 				""
 			],
 			[
@@ -6162,6 +6162,30 @@
 				""
 			],
 			[
+				"ap_automove",
+				"enum('yes','no')",
+				"NO",
+				"",
+				"no",
+				""
+			],
+			[
+				"ap_automove_group",
+				"int(11)",
+				"NO",
+				"",
+				"0",
+				""
+			],
+			[
+				"ap_clearqueue",
+				"enum('yes','no')",
+				"NO",
+				"",
+				"no",
+				""
+			],
+			[
 				"safecode_provider",
 				"enum('builtin','recaptcha')",
 				"NO",
@@ -6631,6 +6655,30 @@
 				"NO",
 				"",
 				"no",
+				""
+			],
+			[
+				"wd_share_pw_required",
+				"varchar(10)",
+				"NO",
+				"",
+				"no",
+				""
+			],
+			[
+				"wd_share_expiry_required",
+				"varchar(10)",
+				"NO",
+				"",
+				"no",
+				""
+			],
+			[
+				"wd_share_max_days",
+				"int(11)",
+				"NO",
+				"",
+				"0",
 				""
 			]
 		],

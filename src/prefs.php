@@ -174,6 +174,7 @@ else if($_REQUEST['action'] == 'common')
 		$composeDefaults	= array();
 	if(!array_key_exists('savecopy', $composeDefaults)) $composeDefaults['savecopy']	= '';
 	if(!array_key_exists('priority', $composeDefaults)) $composeDefaults['priority']	= '';
+	if(!array_key_exists('signature', $composeDefaults)) $composeDefaults['signature']	= '';
 	$loginNotifyAllowed = isset($bm_prefs['login_notify_li']) && $bm_prefs['login_notify_li'] == 'yes'
 		&& MfaGroupOption((int)$groupRow['id'], 'login_notify', 'no') == 'yes';
 	// save?
@@ -568,6 +569,23 @@ else if($_REQUEST['action'] == 'contact')
 							$invalidFields[] = 'mail2sms_nummer_no';
 						}
 					}
+
+					// a number that was just typed must be one that can exist (unchanged old numbers are left alone)
+					if($userRow['mail2sms_nummer'] != ''
+						&& trim($userRow['mail2sms_nummer']) != trim($oldNo)
+						&& !CellphoneNoPlausible($userRow['mail2sms_nummer']))
+					{
+						if(trim($groupRow['sms_pre']) != '')
+						{
+							$invalidFields[] = 'mail2sms_nummer_pre';
+							$invalidFields[] = 'mail2sms_nummer_no';
+						}
+						else
+						{
+							$invalidFields[] = 'mail2sms_nummer';
+						}
+						$errorInfo .= ' ' . $lang_user['invalidcellphone'];
+					}
 				}
 			}
 
@@ -592,6 +610,16 @@ else if($_REQUEST['action'] == 'contact')
 					$errorInfo .= ' ' . $lang_user['val24error'];
 				}
 			}
+		}
+
+		// no web addresses in names and other text fields
+		$webFields = webAddressFields($_POST,
+			array('vorname', 'nachname', 'company', 'taxid', 'strasse', 'hnr', 'plz', 'ort', 'tel', 'fax'),
+			array('vorname', 'nachname'));
+		if(count($webFields) > 0)
+		{
+			$invalidFields = array_merge($invalidFields, $webFields);
+			$errorInfo    .= ' ' . $lang_user['nowebaddress'];
 		}
 
 		// go on
@@ -2025,7 +2053,7 @@ else if($_REQUEST['action'] == 'keyring'
 						$success = $thisUser->StorePrivateCertificate($outCerts['cert'],
 										$pKey,
 										$_REQUEST['pkeyPass'],
-										is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
+										isset($outCerts['extracerts']) && is_array($outCerts['extracerts']) ? $outCerts['extracerts'] : false);
 					}
 				}
 
@@ -2097,7 +2125,7 @@ else if($_REQUEST['action'] == 'keyring'
 				}
 				else
 				{
-					echo 'parent.document.location.href=\'prefs.php?action=keyring' . '\';' . "\n";
+					echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring')) . '\';' . "\n";
 				}
 			}
 			else
@@ -2123,7 +2151,7 @@ else if($_REQUEST['action'] == 'keyring'
 		// page output
 		$tpl->assign('title', $lang_user['addcert']);
 		$tpl->assign('text', $lang_user['addcerttext']);
-		$tpl->assign('formAction', 'prefs.php?action=keyring&do=uploadPublicCertificate');
+		$tpl->assign('formAction', SessionUrl('prefs.php?action=keyring&do=uploadPublicCertificate'));
 		$tpl->assign('fieldName', 'certFile');
 		$tpl->display('li/dialog.openfile.tpl');
 	}
@@ -2152,7 +2180,7 @@ else if($_REQUEST['action'] == 'keyring'
 			}
 			else
 			{
-				echo 'parent.document.location.href=\'prefs.php?action=keyring' . '\';' . "\n";
+				echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring')) . '\';' . "\n";
 			}
 		}
 		else
@@ -2288,10 +2316,6 @@ else if($_REQUEST['action'] == 'keyring'
 						$tpl->assign('pageContent', 'li/msg.tpl');
 						$tpl->display('li/index.tpl');
 					}
-
-					// free
-					@openssl_x509_free($caCert);
-					@openssl_x509_free($cert);
 				}
 			}
 		}
@@ -2314,7 +2338,6 @@ else if($_REQUEST['action'] == 'keyring'
 			if($cert)
 			{
 				$certInfo = openssl_x509_parse($cert);
-				openssl_x509_free($cert);
 			}
 
 			$pkey = @openssl_pkey_get_public($certRow['pemdata']);
@@ -2335,8 +2358,6 @@ else if($_REQUEST['action'] == 'keyring'
 					else
 						$publicKeyInfo['typeText'] = $lang_user['unknown'];
 				}
-
-				openssl_free_key($pkey);
 			}
 
 			$tpl->assign('isValid', $certInfo['validFrom_time_t'] <= time() && $certInfo['validTo_time_t'] >= time());
@@ -2414,7 +2435,7 @@ else if($_REQUEST['action'] == 'keyring'
 				fwrite($fp, $pkcs12Data);
 				fclose($fp);
 
-				echo 'parent.document.location.href=\'prefs.php?action=keyring&do=getPrivateCertificate&id=' . $tempFileID . '&name=' . urlencode($hash) . '\';' . "\n";
+				echo 'parent.document.location.href=\'' . addslashes(SessionUrl('prefs.php?action=keyring&do=getPrivateCertificate&id=' . $tempFileID . '&name=' . urlencode($hash))) . '\';' . "\n";
 				echo 'parent.hideOverlay();' . "\n";
 			}
 		}

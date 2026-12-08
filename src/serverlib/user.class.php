@@ -914,8 +914,9 @@ class BMUser
 						$company,
 						$taxid);
 			$uid = $db->InsertId();
-			if(function_exists('ClientApiRememberPassword'))
-				ClientApiRememberPassword((int)$uid, $password);
+			if(!class_exists('BMClientApi'))
+					include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+			BMClientApi::RememberPassword((int)$uid, $password);
 
 			// prefs
 			if($bm_prefs['hotkeys_default'] == 'yes')
@@ -1436,7 +1437,7 @@ class BMUser
 				list($aliaslogin) = $res->FetchArray(MYSQLI_NUM);
 				if($aliaslogin=='no') $userID=0; // Set userID to empty
 			}
-			$res = $db->Query('SELECT id,gesperrt,passwort,passwort_salt,email,last_login_attempt,sms_validation_code,ip,lastlogin,preferred_language,last_timezone FROM {pre}users WHERE id=? LIMIT 1',
+			$res = $db->Query('SELECT id,gesperrt,gruppe,passwort,passwort_salt,email,last_login_attempt,sms_validation_code,ip,lastlogin,preferred_language,last_timezone FROM {pre}users WHERE id=? LIMIT 1',
 				$userID);
 			$row = $res->FetchArray();
 			$res->Free();
@@ -1446,7 +1447,7 @@ class BMUser
 		else
 		{
 			// find user
-			$res = $db->Query('SELECT id,gesperrt,passwort,passwort_salt,email,last_login_attempt,sms_validation_code,ip,lastlogin,preferred_language,last_timezone FROM {pre}users WHERE uid=? LIMIT 1',
+			$res = $db->Query('SELECT id,gesperrt,gruppe,passwort,passwort_salt,email,last_login_attempt,sms_validation_code,ip,lastlogin,preferred_language,last_timezone FROM {pre}users WHERE uid=? LIMIT 1',
 				$pluginAuth['uid']);
 			if($res->RowCount() == 1)
 			{
@@ -3380,8 +3381,10 @@ class BMUser
 				// pw changed?
 				if($userID == 0 && ($this->_row['passwort'] != $userRow['passwort']))
 				{
-					if($passwordPlain !== false && function_exists('ClientApiRememberPassword'))
-						ClientApiRememberPassword((int)$this->_id, $passwordPlain);
+					if(!class_exists('BMClientApi'))
+						include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
+					if($passwordPlain !== false)
+						BMClientApi::RememberPassword((int)$this->_id, $passwordPlain);
 					ModuleFunction('OnUserPasswordChange', array($this->_id, $this->_row['passwort'], $userRow['passwort'], $passwordPlain));
 
 					if(isset($_SESSION['bm_xorCryptKey']) && $passwordPlain !== false)
@@ -3395,11 +3398,13 @@ class BMUser
 					}
 				}
 
-				// mobile no changed?
+				// mobile no changed? (a password change saves the contact data as well, but must not send a code)
 				if($userID == 0
+					&& !$noHistory
 					&&
 						((trim($userRow['mail2sms_nummer']) != trim($this->_row['mail2sms_nummer']) || ($this->_row['sms_validation'] == 0 && $this->_row['sms_validation_time']  == 0))
-						&& trim($userRow['mail2sms_nummer']) != ''))
+						&& trim($userRow['mail2sms_nummer']) != ''
+						&& CellphoneNoPlausible(trim($userRow['mail2sms_nummer']))))
 				{
 					$userGroupRow = $this->GetGroup();
 
@@ -3547,7 +3552,6 @@ class BMUser
 		if(!$cert)
 			return(false);
 		$certInfo = openssl_x509_parse($cert);
-		openssl_x509_free($cert);
 
 		// check purpose
 		$smimeSign = $smimeEncrypt = false;

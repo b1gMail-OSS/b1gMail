@@ -157,6 +157,11 @@ if($_REQUEST['action'] == 'users')
 				else if(substr($_REQUEST['massAction'], 0, 7) == 'moveto_')
 				{
 					$groupID = (int)substr($_REQUEST['massAction'], 7);
+
+					// out of the abuse group: the points expire, otherwise the abuse protection moves the user back
+					foreach($userIDs as $moveUserID)
+						BMAbuseProtect::releaseUser($moveUserID, $groupID, $adminRow['username']);
+
 					$db->Query('UPDATE {pre}users SET gruppe=? WHERE id IN(' . implode(',', $userIDs) . ')',
 						$groupID);
 				}
@@ -166,7 +171,7 @@ if($_REQUEST['action'] == 'users')
 		// sort options
 		$sortBy = AdminSanitizeSortColumn(
 			isset($_REQUEST['sortBy']) ? $_REQUEST['sortBy'] : 'email',
-			array('id', 'email', 'nachname', 'gesperrt'),
+			array('id', 'email', 'nachname', 'gesperrt', 'reg_date', 'lastlogin'),
 			'email');
 		$sortOrder = AdminSanitizeSortOrder(
 			isset($_REQUEST['sortOrder']) ? $_REQUEST['sortOrder'] : 'asc',
@@ -297,7 +302,7 @@ if($_REQUEST['action'] == 'users')
 
 		// do the query!
 		$users = array();
-		$res = $db->Query('SELECT id,email,vorname,nachname,strasse,hnr,plz,ort,gruppe,gesperrt,lastlogin,profilfelder,absendername ' . $theQuery . ' '
+		$res = $db->Query('SELECT id,email,vorname,nachname,strasse,hnr,plz,ort,gruppe,gesperrt,lastlogin,reg_date,profilfelder,absendername ' . $theQuery . ' '
 					. 'ORDER BY ' . $sortBy . ' '
 					. $sortOrder . ' '
 					. 'LIMIT ' . $startPos . ',' . $perPage);
@@ -434,6 +439,9 @@ if($_REQUEST['action'] == 'users')
 			$res->Free();
 
 			// update common stuff
+			// out of the abuse group: the points expire, otherwise the abuse protection moves the user back
+			BMAbuseProtect::releaseUser((int)$_REQUEST['id'], (int)$_REQUEST['gruppe'], $adminRow['username']);
+
 			$db->Query('UPDATE {pre}users SET profilfelder=?, email=?, vorname=?, nachname=?, company=?, strasse=?, hnr=?, plz=?, ort=?, land=?, tel=?, fax=?, taxid=?, mail2sms_nummer=?, altmail=?, gruppe=?, gesperrt=?, notes=?, re=?, fwd=?, mail2sms=?, forward=?, forward_to=?, `newsletter_optin`=?, datumsformat=?, absendername=?, anrede=?, saliase=?, mailspace_add=?, diskspace_add=?, traffic_add=? WHERE id=?',
 				serialize($profileData),
 				EncodeEMail($_REQUEST['email']),
@@ -478,6 +486,7 @@ if($_REQUEST['action'] == 'users')
 		// move?
 		if(isset($_REQUEST['moveToGroup']))
 		{
+			BMAbuseProtect::releaseUser((int)$_REQUEST['id'], (int)$_REQUEST['moveToGroup'], $adminRow['username']);
 			$db->Query('UPDATE {pre}users SET gruppe=? WHERE id=?',
 				(int)$_REQUEST['moveToGroup'],
 				(int)$_REQUEST['id']);
@@ -910,7 +919,7 @@ if($_REQUEST['action'] == 'users')
 	//
 	else if($_REQUEST['do'] == 'login')
 	{
-		if(!AdminRequestIsPost())
+		if(!$is_admin_auth_enabled || !AdminRequestIsPost())
 		{
 			header('Location: users.php?');
 			exit();
@@ -1107,7 +1116,8 @@ else if($_REQUEST['action'] == 'create')
 				'id'		=> $row['id'],
 				'title'		=> $row['feld'],
 				'type'		=> $row['typ'],
-				'extra'		=> explode(',', $row['extra'])
+				'extra'		=> explode(',', $row['extra']),
+				'value'		=> false
 			);
 		$res->Free();
 

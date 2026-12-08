@@ -38,6 +38,7 @@
 							<th>{lng p="recipient"}</th>
 							<th>{lng p="status"}</th>
 						</tr>
+						{if $deliveryStatus}
 						{foreach from=$deliveryStatus.recipients item=recp}
 						<tr>
 							<td>
@@ -55,6 +56,7 @@
 							</td>
 						</tr>
 						{/foreach}
+						{/if}
 					</table>
 				</div>
 			</td>

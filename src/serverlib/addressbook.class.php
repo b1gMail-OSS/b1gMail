@@ -1015,6 +1015,9 @@ class BMAddressbook
         $book = $this->GetAccessibleAddressbook($addressbookID);
         $ownerId = $book !== false ? (int) $book['user'] : $this->_userID;
 
+        if($davUID === '')
+            $davUID = bin2hex(random_bytes(16)) . '@b1gmail';
+
         // add contact
         $db->Query('INSERT INTO {pre}adressen(user,firma,vorname,nachname,strassenr,plz,ort,land,tel,fax,handy,email,work_strassenr,work_plz,work_ort,work_land,work_tel,work_fax,work_handy,work_email,web,kommentar,default_address,anrede,position,geburtsdatum,dav_uri,dav_uid,addressbook_id) VALUES '
                             .'(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -1328,9 +1331,9 @@ class BMAddressbook
      * @param int    $contactID Contact ID
      * @param string $key       Invitation code
      *
-     * @return array
+     * @return array|false
      */
-    public function GetContactForSelfCompleteInvitation($contactID, $key)
+    public static function GetContactForSelfCompleteInvitation($contactID, $key)
     {
         global $db;
 

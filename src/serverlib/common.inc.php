@@ -383,115 +383,24 @@ function CheckDateValidity($date, $ruleExpression)
 }
 
 /**
- * Get config for an abuse type
+ * Pick the singular or the plural form of a phrase and fill in the number
  *
- * @param int $type Abuse type ID
- * @return array Config
- */
-function GetAbuseTypePrefs($type)
-{
-	global $db;
-
-	$apTypes = GetAbuseTypes();
-	$result = array();
-
-	if(!isset($apTypes[$type]) || !isset($apTypes[$type]['prefs']))
-		return $result;
-
-	foreach($apTypes[$type]['prefs'] as $key=>$info)
-		$result[$key] = $info['default'];
-
-	$res = $db->Query('SELECT `prefs` FROM {pre}abuse_points_config WHERE `type`=?',
-		$type);
-	while($row = $res->FetchArray(MYSQLI_ASSOC))
-	{
-		$prefsItems = ExplodeOutsideOfQuotation($row['prefs'], ';');
-
-		foreach($prefsItems as $item)
-		{
-			$eqPos = strpos($item, '=');
-			if($eqPos === false)
-				continue;
-			$key = trim(substr($item, 0, $eqPos));
-			$value = trim(substr($item, $eqPos+1));
-
-			$result[$key] = $value;
-		}
-	}
-	$res->Free();
-
-	return $result;
-}
-
-/**
- * Get abuse protect point types
+ * The phrase holds both forms, separated by a pipe: 'One user locked.|%d users locked.'. The first form is
+ * used for 1, the second one for every other number. The form is filled with vsprintf(): the number is the
+ * first argument (%1$d), further arguments follow (%2$s, ...).
  *
- * @return array
+ * @param string $phrase Phrase with both forms
+ * @param int $count Number
+ * @param mixed ... Further arguments for the phrase
+ * @return string
  */
-function GetAbuseTypes()
+function pluralize($phrase, $count)
 {
-	global $apTypes, $lang_admin, $lang_user;
+	$args  = array_slice(func_get_args(), 1);
+	$forms = explode('|', $phrase, 2);
+	$form  = ($count == 1 || count($forms) == 1) ? $forms[0] : $forms[1];
 
-	if(!isset($apTypes))
-		include(B1GMAIL_DIR . 'serverlib/abuseprotect.config.php');
-
-	return($apTypes);
-}
-
-/**
- * Add abuse point
- *
- * @param int $userID User ID
- * @param int $type Abuse point type
- * @param string $comment Comment (reason)
- * @return int ID of added point
- */
-function AddAbusePoint($userID, $type, $comment)
-{
-	global $db, $apConfigCache, $thisUser, $groupRow;
-
-	// activated for group?
-	if(isset($thisUser) && is_object($thisUser) && $thisUser->_id == $userID)
-		$userGroup = $thisUser->_row['gruppe'];
-	else
-	{
-		$user = _new('BMUser', array($userID));
-		$userGroup = $user->_row['gruppe'];
-	}
-	if(isset($groupRow) && is_array($groupRow) && $groupRow['id'] == $userGroup)
-		$apEnabled = $groupRow['abuseprotect'] == 'yes';
-	else
-	{
-		$group = _new('BMGroup', $userGroup);
-		$apEnabled = $group->_row['abuseprotect'] == 'yes';
-	}
-	if(!$apEnabled)
-		return(false);
-
-	// how many points?
-	if(!isset($apConfigCache))
-	{
-		$apConfigCache = array();
-		$res = $db->Query('SELECT `type`,`points` FROM {pre}abuse_points_config');
-		while($row = $res->FetchArray(MYSQLI_ASSOC))
-		{
-			$apConfigCache[$row['type']] = $row['points'];
-		}
-		$res->Free();
-	}
-	if(!isset($apConfigCache[$type]))
-		$points = 0;
-	else
-		$points = $apConfigCache[$type];
-
-	// add entry
-	$db->Query('INSERT INTO {pre}abuse_points(`userid`,`date`,`type`,`points`,`comment`) VALUES(?,?,?,?,?)',
-		$userID,
-		time(),
-		$type,
-		$points,
-		$comment);
-	return($db->InsertId());
+	return(vsprintf($form, $args));
 }
 
 /**
@@ -1296,6 +1205,9 @@ function SyncDBStruct($databaseStructure)
 	{
 		$tableFields = $tableInfo['fields'];
 		$tableIndexes = $tableInfo['indexes'];
+		// replace {pre} with prefix
+    	if(!empty($tableName)) 
+			$tableName = str_replace('{pre}', $db->GetPrefix(), $tableName);
 
 		//
 		// table exists => compare fields and indexes
@@ -1509,6 +1421,43 @@ function SystemMailSmtpUserID($from)
 		return (int)$uid;
 
 	return USERID_SYSTEM;
+}
+
+/**
+ * Whether a form value contains a web address. Names end up in the salutation of system mails, where mail programs
+ * turn addresses into links.
+ *
+ * @param string $value Form value
+ * @param bool $domains Treat a bare domain (example.com) as an address too
+ * @return bool
+ */
+function containsWebAddress($value, $domains = false)
+{
+	if(preg_match('~(?:https?|ftp)\s*:|://|\bwww\.~i', (string)$value))
+		return(true);
+
+	return($domains && preg_match('~[a-z0-9-]{2,}\.(?:com|net|org|info|biz|de|ch|at|li|me|be|cc|ru|cn|io|xyz|top|online|site)(?![a-z0-9-])~i', (string)$value) === 1);
+}
+
+/**
+ * Form fields that contain a web address: the given text fields and the free profile fields (field_<id>).
+ *
+ * @param array $post Posted values
+ * @param array $fields Names of the text fields
+ * @param array $domainFields Fields in which a bare domain is refused too
+ * @return array Names of the refused fields
+ */
+function webAddressFields($post, $fields, $domainFields = array())
+{
+	$result = array();
+
+	foreach($post as $name=>$value)
+		if(is_string($value)
+			&& (in_array($name, $fields) || preg_match('/^field_[0-9]+$/', $name))
+			&& containsWebAddress($value, in_array($name, $domainFields)))
+			$result[] = $name;
+
+	return($result);
 }
 
 /**
@@ -2263,6 +2212,36 @@ function PHPNumVersion()
 	return((int)str_replace('.', '', $ver));
 }
 
+
+/**
+ * parse Version Number from String
+ */
+
+function parseVersion(string $text): ?array
+{
+    $text = trim($text);
+
+    if (!preg_match(
+        '/\A(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(beta|rc)(0|[1-9]\d*))?\z/i',
+        $text,
+        $m
+    )) {
+        return null;
+    }
+
+    return [
+        'major'      => (int) $m[1],
+        'minor'      => (int) $m[2],
+        'patch'      => (int) $m[3],
+        'stage'      => isset($m[4]) && $m[4] !== ''
+            ? strtolower($m[4])
+            : 'stable',
+        'prerelease' => isset($m[5]) && $m[5] !== ''
+            ? (int) $m[5]
+            : null,
+    ];
+}
+
 /**
  * get full file contents
  *
@@ -2363,8 +2342,8 @@ function getUploadedFiles($fieldName, $lifeTime = 28800)
 		return(array());
 
 	// get file vars
-	$localFile = $_FILES['localFile_' . $fieldName];
-	$webdiskFile = (int)$_REQUEST['webdiskFile_' . $fieldName . '_id'];
+	$localFile = isset($_FILES['localFile_' . $fieldName]) ? $_FILES['localFile_' . $fieldName] : null;
+	$webdiskFile = isset($_REQUEST['webdiskFile_' . $fieldName . '_id']) ? (int)$_REQUEST['webdiskFile_' . $fieldName . '_id'] : 0;
 
 	// file uploaded
 	if(isset($localFile) && is_array($localFile) && ((is_array($localFile['error']) && in_array(UPLOAD_ERR_OK, $localFile['error'])) || (!is_array($localFile['error']) && $localFile['error'] == UPLOAD_ERR_OK)))
@@ -2458,8 +2437,8 @@ function getUploadedFile($fieldName, $destinationFile)
 		return(false);
 
 	// get file vars
-	$localFile = $_FILES['localFile_' . $fieldName];
-	$webdiskFile = (int)$_REQUEST['webdiskFile_' . $fieldName . '_id'];
+	$localFile = isset($_FILES['localFile_' . $fieldName]) ? $_FILES['localFile_' . $fieldName] : null;
+	$webdiskFile = isset($_REQUEST['webdiskFile_' . $fieldName . '_id']) ? (int)$_REQUEST['webdiskFile_' . $fieldName . '_id'] : 0;
 
 	// file uploaded
 	if(isset($localFile) && is_array($localFile) && $localFile['error'] == UPLOAD_ERR_OK)
@@ -2525,6 +2504,55 @@ function PrepareInputVars()
 }
 
 /**
+ * join the country prefix of the select box and the number typed behind it
+ *
+ * The typed part is meant without the country code, but it is often typed with the national zero
+ * (0174...), which would end up as 00490174... and can not be delivered, or with the country code
+ * (+49 174... or 0049 174...), which is taken as it is.
+ *
+ * @param string $pre Prefix of the select box, for example 0049
+ * @param string $typed Number typed by the user
+ * @return string
+ */
+function CellphoneNoJoin($pre, $typed)
+{
+	$typed = str_replace('+', '00', preg_replace('/\(0\)/', '', $typed));
+	$typed = preg_replace('/[^0-9]/', '', $typed);
+
+	if(substr($typed, 0, 2) == '00')
+		return($typed);
+
+	return($pre . ltrim($typed, '0'));
+}
+
+/**
+ * check if a cellphone number (0049...) can be a real one: international form, no zero behind the
+ * country code, and for Germany, Austria, Switzerland and Liechtenstein a length of the national part
+ * (without the zero) that exists for mobile numbers (data of libphonenumber)
+ *
+ * @param string $no Number as returned by SmartyCellphoneNo()
+ * @return bool
+ */
+function CellphoneNoPlausible($no)
+{
+	if(!preg_match('/^00([1-9][0-9]{7,14})$/', $no, $m))
+		return(false);
+
+	$lengths = array('49' => array(10, 11), '43' => range(7, 13), '41' => array(9), '423' => array(7, 9));
+	foreach($lengths as $code => $allowed)
+	{
+		if(strncmp($m[1], $code, strlen($code)) == 0)
+		{
+			$national = substr($m[1], strlen($code));
+			return($national != '' && $national[0] != '0'
+				&& in_array(strlen($national), $allowed));
+		}
+	}
+
+	return(true);
+}
+
+/**
  * get cellphone number from smarty cellphone number control
  *
  * @param string $field Field name (prefix)
@@ -2537,8 +2565,7 @@ function SmartyCellphoneNo($field)
 		if(trim($_REQUEST[$field.'_no']) == '')
 			$no = '';
 		else
-			$no = trim($_REQUEST[$field.'_pre'])
-					. trim($_REQUEST[$field.'_no']);
+			$no = CellphoneNoJoin(trim($_REQUEST[$field.'_pre']), trim($_REQUEST[$field.'_no']));
 	}
 	else
 	{
@@ -4962,190 +4989,6 @@ function EnsureCronSecretFilled()
 	}
 	if(is_array($bm_prefs))
 		$bm_prefs['cron_secret'] = $current;
-}
-
-/**
- * @return bool
- */
-function ClientApiEnabled()
-{
-	global $bm_prefs;
-
-	if(defined('B1GMAIL_CLIENTAPI'))
-	{
-		$v = B1GMAIL_CLIENTAPI;
-		if($v === true || $v === 1 || $v === '1' || $v === 'yes')
-			return true;
-		return false;
-	}
-
-	return is_array($bm_prefs)
-		&& isset($bm_prefs['clientapi_enable'])
-		&& $bm_prefs['clientapi_enable'] === 'yes';
-}
-
-/**
- * Methods the official BMToolbox (and Fax plugin) actually call.
- *
- * @return array
- */
-function ClientApiAllowedMethods()
-{
-	return array(
-		'CheckLogin',
-		'CheckForMails',
-		'CreateWebSession',
-		'SendSMS',
-		'GetSMSOutbox',
-		'GetSMSAddressbook',
-		'GetWebdiskFolder',
-		'CreateWebdiskFolder',
-		'DeleteWebdiskFile',
-		'DeleteWebdiskFolder',
-		'GetWebdiskFileInfo',
-		'CreateWebdiskFile',
-		'GetWebdiskFile',
-		'CreateDraft',
-		'DownloadCurrentVersion',
-		'GetFaxPrice',
-		'SendFax',
-	);
-}
-
-/**
- * @param string $method
- * @return bool
- */
-function ClientApiMethodAllowed($method)
-{
-	return in_array((string)$method, ClientApiAllowedMethods(), true);
-}
-
-/**
- * @return string
- */
-function ClientApiPepper()
-{
-	return defined('B1GMAIL_SIGNKEY') ? (string)B1GMAIL_SIGNKEY : '';
-}
-
-/**
- * HMAC of the MD5 the Toolbox sends (md5 of UTF-8 password).
- *
- * @param string $passwordMd5
- * @return string
- */
-function ClientApiVerifierFromMd5($passwordMd5)
-{
-	return hash_hmac('sha256', strtolower(trim((string)$passwordMd5)), ClientApiPepper());
-}
-
-/**
- * Store Toolbox verifier after a plaintext password is known.
- *
- * @param int    $userID
- * @param string $passwordPlain
- */
-function ClientApiRememberPassword($userID, $passwordPlain)
-{
-	global $db;
-
-	$userID = (int)$userID;
-	$passwordPlain = (string)$passwordPlain;
-	if($userID <= 0 || $passwordPlain === '')
-		return;
-
-	$hashes = array(md5($passwordPlain));
-	$decoded = CharsetDecode($passwordPlain, false, 'ISO-8859-15');
-	if($decoded !== '' && $decoded !== $passwordPlain)
-		$hashes[] = md5($decoded);
-
-	$verifier = ClientApiVerifierFromMd5($hashes[0]);
-	$db->Query('UPDATE {pre}users SET tbx_pass=? WHERE id=?',
-		$verifier,
-		$userID);
-}
-
-/**
- * @param int    $userID
- * @param string $passwordMd5
- */
-function ClientApiRememberMd5($userID, $passwordMd5)
-{
-	global $db;
-
-	$userID = (int)$userID;
-	$passwordMd5 = strtolower(trim((string)$passwordMd5));
-	if($userID <= 0 || !preg_match('/^[a-f0-9]{32}$/', $passwordMd5))
-		return;
-
-	$db->Query('UPDATE {pre}users SET tbx_pass=? WHERE id=?',
-		ClientApiVerifierFromMd5($passwordMd5),
-		$userID);
-}
-
-/**
- * IP fail window for Toolbox CheckLogin / CreateWebSession.
- *
- * @return bool
- */
-function ClientApiRateLimitAllow()
-{
-	$ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
-	$dir = B1GMAIL_DIR . 'temp/';
-	if(!is_dir($dir) || !is_writable($dir))
-		return true;
-
-	$file = $dir . 'clientapi_rl_' . hash('sha256', $ip) . '.tmp';
-	$now = time();
-	$window = 15 * TIME_ONE_MINUTE;
-	$max = 20;
-
-	$times = array();
-	if(is_file($file))
-	{
-		$decoded = json_decode((string)@file_get_contents($file), true);
-		if(is_array($decoded))
-			$times = $decoded;
-	}
-
-	$fresh = array();
-	foreach($times as $stamp)
-	{
-		if((int)$stamp > $now - $window)
-			$fresh[] = (int)$stamp;
-	}
-
-	return count($fresh) < $max;
-}
-
-function ClientApiRateLimitFail()
-{
-	$ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
-	$dir = B1GMAIL_DIR . 'temp/';
-	if(!is_dir($dir) || !is_writable($dir))
-		return;
-
-	$file = $dir . 'clientapi_rl_' . hash('sha256', $ip) . '.tmp';
-	$now = time();
-	$window = 15 * TIME_ONE_MINUTE;
-
-	$times = array();
-	if(is_file($file))
-	{
-		$decoded = json_decode((string)@file_get_contents($file), true);
-		if(is_array($decoded))
-			$times = $decoded;
-	}
-
-	$fresh = array();
-	foreach($times as $stamp)
-	{
-		if((int)$stamp > $now - $window)
-			$fresh[] = (int)$stamp;
-	}
-	$fresh[] = $now;
-	@file_put_contents($file, json_encode($fresh), LOCK_EX);
 }
 
 /**
