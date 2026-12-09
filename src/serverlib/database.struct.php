@@ -20,8 +20,8 @@
  */
 
 // extract version
-$databaseStructureVersion = '1.91';
-define('DATABASE_STRUCT_HASH', '7f3ce58e8c82836c563428286aff67cee9e632c33e0f88b9ac397e7f447e64bc');
+$databaseStructureVersion = '1.92';
+define('DATABASE_STRUCT_HASH', 'e3efbb31313a7d77210553264aa939a29f0e01590a05909ba09b78c7e94aa5d1');
 
 // structure
 $databaseStructure = file_get_contents(__DIR__.'/database.struct.json');

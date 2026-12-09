@@ -93,12 +93,13 @@ else if($_REQUEST['action'] == 'receive')
 {
 	if(RequestSavePosted())
 	{
-		$db->Query('UPDATE {pre}prefs SET receive_method=?,pop3_host=?,pop3_port=?,pop3_user=?,pop3_pass=?,fetchcount=?,errormail=?,failure_forward=?,mailmax=?,recipient_detection=?,detect_duplicates=?,returnpath_check=?',
+		$db->Query('UPDATE {pre}prefs SET receive_method=?,pop3_host=?,pop3_port=?,pop3_user=?,pop3_pass=?,pop3_security=?,fetchcount=?,errormail=?,failure_forward=?,mailmax=?,recipient_detection=?,detect_duplicates=?,returnpath_check=?',
 			$_REQUEST['receive_method'],
-			$_REQUEST['pop3_host'],
+			trim($_REQUEST['pop3_host']),
 			(int)$_REQUEST['pop3_port'],
 			$_REQUEST['pop3_user'],
 			$_REQUEST['pop3_pass'],
+			$_REQUEST['pop3_security'],
 			(int)$_REQUEST['fetchcount'],
 			$_REQUEST['errormail'],
 			isset($_REQUEST['failure_forward']) ? 'yes' : 'no',

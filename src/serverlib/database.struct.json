@@ -4562,6 +4562,14 @@
 				""
 			],
 			[
+                "pop3_security",
+                "enum('none','ssl','tls')",
+                "NO",
+                "",
+                "none",
+                ""
+            ],
+			[
 				"template",
 				"varchar(255)",
 				"NO",
