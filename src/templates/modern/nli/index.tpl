@@ -29,7 +29,7 @@
 
 	<script src="{sessionurl file='clientlang.php'}" type="text/javascript"></script>
 	<script src="{$selfurl}clientlib/bm-errors.js?{fileDateSig file="../../clientlib/bm-errors.js"}" type="text/javascript"></script>
-	<script src="{$selfurl}clientlib/jquery/jquery-3.7.1.min.js"></script>
+	<script src="{$selfurl}clientlib/jquery/jquery-4.1.0.min.js"></script>
 	<script src="{$tpldir}bootstrap/js/bootstrap.min.js?{fileDateSig file="bootstrap/js/bootstrap.min.js"}"></script>
 	<script src="{$tpldir}js/nli.main.js?{fileDateSig file="js/nli.main.js"}"></script>
 	{hook id="nli:index.tpl:head"}
