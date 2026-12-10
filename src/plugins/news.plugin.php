@@ -321,7 +321,7 @@ class NewsPlugin extends BMPlugin
             $tpl->display('nli/index.tpl');
 
             exit();
-        } elseif ($file == 'start.php' && $action == 'newsPlugin') {
+        } elseif ($file == 'start.php' && strtolower($action) == 'newsplugin') {
             if (isset($_REQUEST['do']) && $_REQUEST['do'] == 'showNews' && isset($_REQUEST['id'])) {
                 $news = $this->_getNews(true, $groupRow['id']);
 
