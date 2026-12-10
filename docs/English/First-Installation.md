@@ -8,8 +8,8 @@ Upload all files and folders contained in the folder "upload" of this package to
 
 Provide the following files and folders at your webspace with writing permissions (normally chmod 666 for files and chmod 777 for folders):
 
-* serverlib/config.inc.php
-* serverlib/version.inc.php
+* config/config.inc.php
+* config/version.inc.php
 * admin/templates/cache/
 * languages/
 * logs/

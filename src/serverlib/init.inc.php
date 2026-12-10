@@ -351,7 +351,8 @@ define('BM_UPDATE_AVAILABLE', 2);
 /**
  * include config and set error reporting based on debug setting.
  */
-require B1GMAIL_DIR.'serverlib/config.inc.php';
+if(file_exists(B1GMAIL_DIR.'serverlib/config.inc.php')) exit('Please move the config.inc.php file in the new config directory');
+require B1GMAIL_DIR.'config/config.inc.php';
 
 if(!defined('B1GMAIL_SIGNKEY'))
 {
@@ -428,7 +429,7 @@ if (DEBUG) {
 /**
  * required files.
  */
-require B1GMAIL_DIR.'serverlib/version.inc.php';
+require B1GMAIL_DIR.'config/version.inc.php';
 require B1GMAIL_DIR.'serverlib/common.inc.php';
 require B1GMAIL_DIR.'serverlib/session.inc.php';
 require_once B1GMAIL_DIR.'serverlib/route.inc.php';

@@ -35,8 +35,8 @@ $setupCardBodyOpen = false;
 
 // files and folders that should have write permissions
 $writeableFiles = array(
-	'serverlib/config.inc.php',
-	'serverlib/version.inc.php',
+	'config/config.inc.php',
+	'config/version.inc.php',
 	'admin/templates/cache/',
 	'logs/',
 	'temp/',
@@ -316,7 +316,7 @@ function SetupMysqlIdent($name)
  */
 function SetupConfigLooksInstalled()
 {
-	$path = dirname(__DIR__).'/serverlib/config.inc.php';
+	$path = dirname(__DIR__).'/config/config.inc.php';
 	if(!is_readable($path))
 		return false;
 	$src = (string)@file_get_contents($path);

@@ -19,7 +19,7 @@ Wird diese Regel eingehalten, ist der Umzug so gut wie risikofrei (abgesehen von
 * Den kompletten b1gMail-Ordner inklusive 'data'-Ordner und jeglichem Inhalt auf den neuen Server übertragen.
 * Die gesamte b1gMail-MySQL-Datenbank auf den neuen Server übetragen.
 * Die Zugriffsrechte sowie Inhaber und Gruppen aller Dateien und Ordner des b1gMail-Ordners kontrollieren und ggf. korrigieren.
-* Falls sich die MySQL-Zugangsdaten geändert haben, diese in der Datei <tt>serverlib/config.inc.php</tt> an die neue Umgebung anpassen (siehe [Installationsanleitung](Installation.md)).
+* Falls sich die MySQL-Zugangsdaten geändert haben, diese in der Datei <tt>config/config.inc.php</tt> an die neue Umgebung anpassen (siehe [Installationsanleitung](Installation.md)).
 * Der Administrationsbereich der neuen b1gMail-Installation sollte nun aufrufbar sein. In den Administrationsbereich einloggen und unter 'Einstellungen' -> 'Allgemein' alle Pfade und URLs kontrollieren und ggf. korrigieren, insbesondere URL zu b1gMail, Pfad zu b1gMail und Pfad zum 'data'-Verzeichnis.
 * Alle anderen Einstellungen, die sich durch den Umzug geändert haben könnten, kontrollieren und korrigieren. Insbesondere Empfangs- und Versandeinstellungen müssen oft angepasst werden.
 * Die Willkommens-Seite des Adminbereichs auf eventuelle Warnungen/Fehlermeldungen überprüfen.

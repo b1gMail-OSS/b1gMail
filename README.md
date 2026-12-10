@@ -48,7 +48,7 @@ Alternatively delete in serverlib the file `version.inc.php` and rename `version
 call `db_sync.php` (maybe you have to change the require path before). In both cases the setup folder must be deleted afterwards.
 
 Open the `serverlib/init.inc.php`, which you backed up. Copy the this value `define('B1GMAIL_SIGNKEY', ''); //Here add signkey from serverlib/init.inc.php` 
-to your `serverlib/config.inc.php`. 
+to your `config/config.inc.php`. 
 
 Upgrade older than b1gMail 7.4.0 is not supported. Please update first to b1gMail 7.4.1, if you don't have access to b1gMail 7.4.0. If you use b1gMail 6.x, first upgrade to b1gMail 7.0-7.2 and then to 7.4.1.
 

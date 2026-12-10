@@ -6,8 +6,8 @@ Laden Sie alle Dateien und Ordner aus dem Ordner "upload" dieses Paketes auf Ihr
 
 Versehen Sie die folgenden Dateien und Ordner auf Ihrem Webspace mit Schreibrechten (i.d.R. chmod 666 für Dateien und chmod 777 für Ordner):
 
-* serverlib/config.inc.php
-* serverlib/version.inc.php
+* config/config.inc.php
+* config/version.inc.php
 * admin/templates/cache/
 * languages/
 * logs/

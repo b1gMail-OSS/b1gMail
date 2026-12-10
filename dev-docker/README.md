@@ -24,6 +24,6 @@ Important when recreating the containers: We don't only store data in the databa
 - `/src/temp/index.html`
 - `/src/temp/cache/dummy`
 - `/src/temp/session/dummy`
-- `/src/serverlib/config.inc.php`
+- `/src/config/config.inc.php`
 
 A script for automation is included. If you want to use a "hacky" approach for now: Simply delete these `/src/data/` and `/src/temp/` directories and then use git to revert the changes.

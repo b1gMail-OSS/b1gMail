@@ -7,8 +7,8 @@ Wenn Sie bereits eine ältere b1gMail7-Version einsetzen, verwenden Sie unbeding
 1. Aktivieren Sie den Wartungsmodus (im Admin-Bereich unter _Einstellungen_ » _Allgemein_).
 1. Laden Sie alle Dateien und Ordner aus dem Ordner "src" des passenden Update-Pakets auf Ihren Webspace hoch (z.B. mittels eines FTP-Programms). Lassen Sie dabei bereits existierende Dateien überschreiben.
 1. Versehen Sie die folgenden Dateien und Ordner auf Ihrem Webspace mit Schreibrechten (i.d.R. chmod 666 für Dateien und chmod 777 für Ordner):
-    * serverlib/config.inc.php
-    * serverlib/version.inc.php
+    * config/config.inc.php
+    * config/version.inc.php
     * admin/templates/cache/
     * languages/
     * logs/

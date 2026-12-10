@@ -21,7 +21,7 @@
 
 // init
 require './common.inc.php';
-require '../serverlib/config.inc.php';
+require '../config/config.inc.php';
 
 // steps
 define('STEP_SELECT_LANGUAGE', 0);

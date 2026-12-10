@@ -629,7 +629,7 @@ elseif ($step == STEP_INSTALL) {
                 }
 
                 $signKey = SetupCreateSignKey();
-                $fp = fopen('../serverlib/version.inc.php', 'w');
+                $fp = fopen('../config/version.inc.php', 'w');
                 fwrite($fp, sprintf('<?php define(\'B1GMAIL_VERSION\', $b1gmail_version = \'%s\'); ?>', $target_version));
                 fclose($fp);
 
@@ -641,7 +641,7 @@ elseif ($step == STEP_INSTALL) {
                     ."\t'db'\t\t=> ".var_export(SetupInput('mysql_db'), true).",\n"
                     ."\t'prefix'\t=> ".var_export(DB_INSTALL_PREFIX, true)."\n"
                     .");\ndefine('B1GMAIL_SIGNKEY', ".var_export($signKey, true).");\ndefine('DB_CHARSET', 'utf8mb4');\n";
-                $fp = fopen('../serverlib/config.inc.php', 'w');
+                $fp = fopen('../config/config.inc.php', 'w');
                 if ($fp) {
                     fwrite($fp, $configFile);
                     fclose($fp);

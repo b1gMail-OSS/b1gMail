@@ -20,9 +20,10 @@
  */
 
 // init
+if(file_exists('../serverlib/config.inc.php')) exit('Please move your config.inc.php and version.inc.php from serverlib to the folder config (if empty create a new)');
 require './common.inc.php';
-require '../serverlib/config.inc.php';
-require '../serverlib/version.inc.php';
+require '../config/config.inc.php';
+require '../config/version.inc.php';
 
 // lock is checked after language load
 
@@ -646,9 +647,12 @@ elseif ($step == STEP_UPDATE_STEP) {
     elseif ($do == 'complete') {
         mysqli_query($connection, 'UPDATE '.$mysql['prefix'].'prefs SET wartung=\'no\',patchlevel=0');
 
-        ConfigEnsureSignKeyInFile('../serverlib/config.inc.php');
+        ConfigEnsureSignKeyInFile('../config/config.inc.php');
 
-        $fp = fopen('../serverlib/version.inc.php', 'w');
+        if(file_exists('../serverlib/version.inc.php')) 
+            @unlink('../serverlib/version.inc.php');
+
+        $fp = fopen('../config/version.inc.php', 'w');
         fwrite($fp, sprintf('<?php define(\'B1GMAIL_VERSION\', $b1gmail_version = \'%s\'); ?>', $target_version));
         fclose($fp);
 
