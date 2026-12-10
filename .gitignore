@@ -1,7 +1,7 @@
 src/admin/templates/cache/
 src/data/
-src/serverlib/config.inc.php
-src/serverlib/version.inc.php
+src/config/config.inc.php
+src/config/version.inc.php
 src/temp/*.tmp
 src/temp/route-admin-map.cache.php
 src/temp/cache/
