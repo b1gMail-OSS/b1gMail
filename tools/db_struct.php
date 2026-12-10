@@ -4,7 +4,7 @@
  * Exports the current database structure to an array
  */
 error_reporting(E_ALL);
-include('../src/serverlib/config.inc.php');
+include('../src/config/config.inc.php');
 
 // result array
 $structure = array();

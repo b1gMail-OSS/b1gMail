@@ -5,7 +5,7 @@
  */
 
 error_reporting(E_ALL);
-include('../src/serverlib/config.inc.php');
+include('../src/config/config.inc.php');
 
 // tables
 $tables = array('bm60_faq', 'bm60_extensions', 'bm60_staaten', 'bm60_mods');
