@@ -238,7 +238,7 @@
 								<i class="ti ti-upload icon" aria-hidden="true"></i>
 								{lng p="importvcf"}
 							</a>
-							<a class="btn btn-sm btn-ghost-secondary" href="email.read.php?id={$mailID}&action=downloadAttachment&attachment={$key}{$sessionUrlSuffix}">
+							<a class="btn btn-sm btn-ghost-secondary" href="{sessionurl file='email.read.php' params="id={$mailID}&action=downloadAttachment&attachment={$key}"}">
 								<i class="ti ti-download icon" aria-hidden="true"></i>
 								{lng p="download"}
 							</a>

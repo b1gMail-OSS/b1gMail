@@ -50,7 +50,7 @@
 		</tr>
 		<tr>
 			<td align="left">
-				<input type="button" onclick="document.location.href='email.read.php?id={$id}&action=downloadAttachment&attachment={$attachment}{$sessionUrlSuffix}';" value="{lng p="download"}" />
+				<input type="button" onclick="document.location.href='{sessionurl file='email.read.php' params="id={$id}&action=downloadAttachment&attachment={$attachment}"}';" value="{lng p="download"}" />
 			</td>
 			<td align="right">
 				<input type="button" onclick="parent.hideOverlay()" value="{lng p="close"}" />
