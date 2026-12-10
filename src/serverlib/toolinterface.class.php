@@ -83,7 +83,7 @@ class BMToolInterface
 		}
 		else
 		{
-			BMClientApi::ApiRateLimitFail();
+			BMClientApi::RateLimitFail();
 			$result['status'] = 'Invalid login';
 		}
 

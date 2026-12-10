@@ -308,7 +308,7 @@ function PasswordHashSetUserPassword($userID, $passwordPlain)
 
 	if(!class_exists('BMClientApi'))
 		include(B1GMAIL_DIR . 'serverlib/clientapi.class.php');
-	BMClientApi:RememberPassword((int)$userID, $passwordPlain);
+	BMClientApi::RememberPassword((int)$userID, $passwordPlain);
 }
 
 /**
