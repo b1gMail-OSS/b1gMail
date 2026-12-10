@@ -1,6 +1,7 @@
 src/admin/templates/cache/
 src/data/
 src/serverlib/config.inc.php
+src/config/version.inc.php
 src/temp/*.tmp
 src/temp/cache/
 src/temp/session/
@@ -9,3 +10,4 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+.idea/
