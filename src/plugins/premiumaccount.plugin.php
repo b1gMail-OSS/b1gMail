@@ -3603,7 +3603,7 @@ class PremiumAccountPlugin extends BMPlugin
 		return(in_array($this->_activeThemeName(), array('tabler', 'km_v6', 'km_v7', 'mt_v2'), true));
 	}
 
-	private function _smartyPaccFormatField($params, &$smarty)
+	public function _smartyPaccFormatField($params, &$smarty)
 	{
 		global $lang_user, $bm_prefs, $plugins, $userRow, $tpl;
 		$isTabler = $this->_usesTablerUi();
