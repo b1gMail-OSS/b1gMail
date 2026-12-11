@@ -2,7 +2,7 @@
 {include file="li/dialog.head.tpl" dialogTitle=$dialogTitleText dialogBodyClass="bm-dialog-viewoptions" dialogOnLoad="documentLoader();bmViewOptionsDialogInit();"}
 
 <div class="bm-dialog-page">
-	<form action="email.php?folder={$folderID}&do=setViewOptions&overlay=true{$sessionUrlSuffix}" method="post" class="bm-dialog-form">
+	<form action="{$selfurl}email.php?folder={$folderID}&do=setViewOptions&overlay=true{$sessionUrlSuffix}" method="post" class="bm-dialog-form">
 		{csrffield}
 		<div class="row g-3">
 			<div class="col-12 col-sm-6">

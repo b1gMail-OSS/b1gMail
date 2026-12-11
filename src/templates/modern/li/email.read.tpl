@@ -301,7 +301,7 @@
 		</div>
 	</div>
 
-	<form name="attachmentsForm" method="get" action="email.read.php">
+	<form name="attachmentsForm" method="get" action="{$selfurl}email.read.php">
 	<input type="hidden" name="id" value="{$mailID}" />
 	<input type="hidden" name="sid" value="{$sid}" />
 

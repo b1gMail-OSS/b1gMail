@@ -1004,7 +1004,7 @@ function webdiskPreviewSaveText()
 		return;
 	}
 
-	xhr.open('POST', 'webdisk.php?action=saveFileText&id=' + encodeURIComponent(file.id) + '&sid=' + currentSID, true);
+	xhr.open('POST', bmAppendSession('webdisk.php?action=saveFileText&id=' + encodeURIComponent(file.id) + '&sid=' + currentSID), true);
 	xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
 	xhr.onreadystatechange = function()
 	{

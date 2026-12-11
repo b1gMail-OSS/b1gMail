@@ -412,7 +412,7 @@ function searchFieldKeyPress(event, details)
 			EBID('searchSpinner').style.display = '';
 
 			if(details)
-				document.location.href = 'search.php?q=' + escape(q) + '&sid=' + currentSID;
+				document.location.href = bmAppendSession('search.php?q=' + escape(q) + '&sid=' + currentSID);
 			else
 				MakeXMLRequest('search.php?action=quickSearch&q=' + escape(q) + '&sid=' + currentSID, _performSearch);
 		}
@@ -582,7 +582,7 @@ function searchSelectedText(sid)
 		sText = parent.frames.textArea.document.selection.createRange().text
 
 	if(sText.replace(/\s/g, "").length > 0)
-		window.open('start.php?sid='+sid+'&action=search&q=' + escape(sText));
+		window.open(bmAppendSession('start.php?sid='+sid+'&action=search&q=' + escape(sText)));
 	else
 		alert(lang['selecttext']);
 }

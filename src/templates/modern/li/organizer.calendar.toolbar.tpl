@@ -49,7 +49,7 @@
 		<td>{html_select_date prefix="date_" time=$date start_year="-5" end_year="+5" field_order="DMY"}</td>
 		<td><input type="submit" class="smallInput" value=" {lng p="today"} " name="jumpToday" /></td>
 		<td><input type="submit" class="smallInput" value=" {lng p="ok"} " /></td>
-		<td>&nbsp;<a href="organizer.calendar.php?date={$date+86400}"><i class="fa fa-forward"></i></a>&nbsp;</td>
+		<td>&nbsp;<a href="{$selfurl}organizer.calendar.php?date={$date+86400}"><i class="fa fa-forward"></i></a>&nbsp;</td>
 		
 		{elseif $viewMode=='week'}
 		<td>&nbsp;<a href="{sessionurl file='organizer.calendar.php' params="date={$prevWeek}"}"><i class="fa fa-backward"></i></a>&nbsp;</td>

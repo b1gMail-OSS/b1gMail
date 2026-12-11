@@ -134,8 +134,8 @@
 		{else}
 		<input type="hidden" name="textMode" value="html" />
 		{/if}
-		<script src="./clientlib/wysiwyg.js?{fileDateSig file="../../clientlib/wysiwyg.js"}"></script>
-		<script type="text/javascript" src="./clientlib/ckeditor/ckeditor.js?{fileDateSig file="../../clientlib/ckeditor/ckeditor.js"}"></script>
+		<script src="{$selfurl}clientlib/wysiwyg.js?{fileDateSig file="../../clientlib/wysiwyg.js"}"></script>
+		<script type="text/javascript" src="{$selfurl}clientlib/ckeditor/ckeditor.js?{fileDateSig file="../../clientlib/ckeditor/ckeditor.js"}"></script>
 		<script>
 		<!--
 			var autoSaveDrafts = {if $autoSaveDrafts}true{else}false{/if};

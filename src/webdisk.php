@@ -1825,7 +1825,7 @@ else if($_REQUEST['action'] == 'webdiskDialogContent')
  */
 else if($_REQUEST['action'] == 'importFromMail')
 {
-	$tpl->assign('params', 'webdisk.php?action=doImportFromMail' . '&id=' . (int)$_REQUEST['id'] . '&attachment=' . preg_replace('/[^\.0-9]/', '', $_REQUEST['attachment']));
+	$tpl->assign('params', BMMailInstallRootUrl() . 'webdisk.php?action=doImportFromMail' . '&id=' . (int)$_REQUEST['id'] . '&attachment=' . preg_replace('/[^\.0-9]/', '', $_REQUEST['attachment']));
 	$tpl->assign('filename', _unescape($_REQUEST['filename']));
 	$tpl->assign('type', 'save');
 	$tpl->display('li/webdisk.dialog.tpl');

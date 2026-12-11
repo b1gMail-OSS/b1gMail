@@ -23,7 +23,7 @@
 				{/foreach}
 			</table>
 			
-			<br /><input type="button" value="&laquo; {lng p="back"}" onclick="document.location.href='webdisk.php?folder={$folderID}{$sessionUrlSuffix}';" />
+			<br /><input type="button" value="&laquo; {lng p="back"}" onclick="document.location.href='{$selfurl}webdisk.php?folder={$folderID}{$sessionUrlSuffix}';" />
 		</td>
 	</tr>
 </table>

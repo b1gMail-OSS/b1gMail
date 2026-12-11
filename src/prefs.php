@@ -718,7 +718,7 @@ else if($_REQUEST['action'] == 'coupons'
 			// success
 			$tpl->assign('title', $lang_user['redeemcoupon']);
 			$tpl->assign('msg', $lang_user['couponok']);
-			$tpl->assign('backLink', 'prefs.php');
+			$tpl->assign('backLink', SessionUrl('prefs.php'));
 			$tpl->assign('pageContent', 'li/msg.tpl');
 		}
 		else
@@ -1274,7 +1274,7 @@ else if($_REQUEST['action'] == 'aliases'
 						$thisUser->AddAlias($emailAddress, ALIAS_SENDER,strip_tags($_REQUEST['typ_1_email_name']));
 						$tpl->assign('title', $lang_user['addalias']);
 						$tpl->assign('msg', sprintf($lang_user['confirmalias'], DecodeEMail($emailAddress)));
-						$tpl->assign('backLink', 'prefs.php?action=aliases');
+						$tpl->assign('backLink', SessionUrl('prefs.php?action=aliases'));
 						$tpl->assign('pageContent', 'li/msg.tpl');
 					}
 				}
