@@ -3,7 +3,7 @@
 		<div class="d-flex align-items-start gap-3">
 			<i class="ti ti-circle-check icon icon-lg text-success flex-shrink-0 mt-1" aria-hidden="true"></i>
 			<div class="flex-fill min-w-0">
-				<h3 class="alert-title mb-2">{lng p="sendmail"}</h3>
+				<h3 class="alert-title mb-2">{lng p="mailsenttitle"}</h3>
 				<div class="text-secondary">{lng p="mailsent"}</div>
 				<div class="mt-3">
 					<a href="{sessionurl file='email.php'}" class="btn btn-sm btn-ghost-secondary">
