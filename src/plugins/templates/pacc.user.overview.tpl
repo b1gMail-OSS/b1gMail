@@ -17,7 +17,7 @@
 <dl class="row mb-0">
 	<dt class="col-sm-4 col-lg-3 text-secondary">{lng p="pacc_package"}</dt>
 	<dd class="col-sm-8 col-lg-9 mb-2">
-		<a href="javascript:void(0);" onclick="openOverlay('index.php?action=paccPackageDetails&id={$activeSubscription.package.id}','{lng p="pacc_packagedetails"}: {text value=$activeSubscription.package.titel escape=true}',450,{$poHeight});">
+		<a href="javascript:void(0);" onclick="openOverlay('{$selfurl}index.php?action=paccPackageDetails&id={$activeSubscription.package.id}','{lng p="pacc_packagedetails"}: {text value=$activeSubscription.package.titel escape=true}',450,{$poHeight});">
 			<i class="ti ti-package icon icon-sm text-secondary me-1" aria-hidden="true"></i>
 			{text value=$activeSubscription.package.titel}
 		</a>

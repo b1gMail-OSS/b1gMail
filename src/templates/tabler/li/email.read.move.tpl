@@ -5,7 +5,7 @@
 	<div class="bm-move-mail-list-wrap">
 		<div class="list-group list-group-flush bm-move-mail-list" role="listbox" aria-label="{lng p="movemailto"}">
 		{foreach from=$moveFolderList item=folder}
-			<a href="email.read.php?action=move&id={$mailID}&dest={$folder.id}{$sessionUrlSuffix}" class="list-group-item list-group-item-action d-flex align-items-center gap-2 bm-move-mail-item" style="--bm-depth: {$folder.depth};" role="option">
+			<a href="{$selfurl}email.read.php?action=move&id={$mailID}&dest={$folder.id}{$sessionUrlSuffix}" class="list-group-item list-group-item-action d-flex align-items-center gap-2 bm-move-mail-item" style="--bm-depth: {$folder.depth};" role="option">
 				<i class="ti {if $folder.icon == 'inbox'}ti-inbox{elseif $folder.icon == 'outbox'}ti-send{elseif $folder.icon == 'drafts'}ti-file-pencil{elseif $folder.icon == 'spam'}ti-ban{elseif $folder.icon == 'trash'}ti-trash{elseif $folder.icon == 'intellifolder'}ti-folder{else}ti-folder{/if} icon text-secondary flex-shrink-0" aria-hidden="true"></i>
 				<span class="bm-move-mail-label text-truncate">{text value=$folder.text}</span>
 			</a>

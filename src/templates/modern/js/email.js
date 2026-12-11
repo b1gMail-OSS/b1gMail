@@ -1360,7 +1360,7 @@ function generateAttachmentList()
 			var link = document.createElement('a');
 			link.title = attName;
 			link.target = '_blank';
-			link.href = 'email.compose.php?action=getAttachment&id=' + attID + '&type=' + escape(attType) + '&name=' + escape(attName) + '&sid=' + currentSID;
+			link.href = bmAppendSession('email.compose.php?action=getAttachment&id=' + attID + '&type=' + escape(attType) + '&name=' + escape(attName) + '&sid=' + currentSID);
 			link.appendChild(document.createTextNode(attName));
 
 			var div = document.createElement('div');
@@ -1547,6 +1547,6 @@ function bmEnableExternalContent(mailID, textMode)
 	if(typeof bmAppendSession === 'function')
 		document.location.href = bmAppendSession('email.read.php?id=' + mailID + '&enableExternal=true');
 	else
-		document.location.href = 'email.read.php?id=' + mailID + '&enableExternal=true&sid=' + (typeof currentSID !== 'undefined' ? currentSID : '');
+		document.location.href = bmAppendSession('email.read.php?id=' + mailID + '&enableExternal=true&sid=' + (typeof currentSID !== 'undefined' ? currentSID : ''));
 	return false;
 }

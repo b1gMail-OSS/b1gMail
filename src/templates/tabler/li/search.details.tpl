@@ -10,7 +10,7 @@
 		</div>
 	</div>
 
-	<form class="bm-search-form" name="f1" method="post" action="search.php?q={text value=$encodedQ|default:''}{$sessionUrlSuffix}">
+	<form class="bm-search-form" name="f1" method="post" action="{$selfurl}search.php?q={text value=$encodedQ|default:''}{$sessionUrlSuffix}">
 		{csrffield}
 		<input type="hidden" name="do" value="massAction" />
 

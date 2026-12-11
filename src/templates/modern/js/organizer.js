@@ -1074,7 +1074,7 @@ function _calendarBuildAddDateUrl(date, time, durationHours, durationMinutes, wh
 		params += '&wholeDay=1';
 	if(typeof currentSID !== 'undefined' && currentSID)
 		params += '&sid=' + encodeURIComponent(currentSID);
-	return 'organizer.calendar.php?' + params;
+	return bmAppendSession('organizer.calendar.php?' + params);
 }
 
 function _calendarNavigateTop(url)

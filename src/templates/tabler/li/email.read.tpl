@@ -200,7 +200,7 @@
 	</div>
 
 	{if $attachments}
-	<form name="attachmentsForm" method="get" action="email.read.php" class="bm-mail-attachments-panel-form">
+	<form name="attachmentsForm" method="get" action="{$selfurl}email.read.php" class="bm-mail-attachments-panel-form">
 	<input type="hidden" name="id" value="{$mailID}" />
 	<input type="hidden" name="sid" value="{$sid}" />
 	{/if}
@@ -234,7 +234,7 @@
 							</dl>
 						</div>
 						<div class="col-12 col-md-auto d-flex flex-wrap gap-1">
-							<a class="btn btn-sm btn-primary" href="email.read.php?id={$mailID}&action=importVCF&attachment={$key}{$sessionUrlSuffix}">
+							<a class="btn btn-sm btn-primary" href="{$selfurl}email.read.php?id={$mailID}&action=importVCF&attachment={$key}{$sessionUrlSuffix}">
 								<i class="ti ti-upload icon" aria-hidden="true"></i>
 								{lng p="importvcf"}
 							</a>
@@ -300,7 +300,7 @@
 		</button>
 	</div>
 
-	<form method="post" action="email.read.php?id={$mailID}{$sessionUrlSuffix}" class="bm-mail-props-form">
+	<form method="post" action="{$selfurl}email.read.php?id={$mailID}{$sessionUrlSuffix}" class="bm-mail-props-form">
 		{csrffield}
 	<input type="hidden" name="do" value="saveMeta" />
 
