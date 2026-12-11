@@ -955,6 +955,7 @@ $lang_user['sendconfirmation'] = 'Bestätigung senden';
 $lang_user['senderconfirmto']  = 'Der Absender der E-Mail erbittet eine Lesebestätigung an';
 $lang_user['nomails']          = 'Keine E-Mails vorhanden.';
 $lang_user['mailsent']         = 'Die E-Mail wurde erfolgreich verschickt.';
+$lang_user['mailsenttitle']    = 'E-Mail verschickt';
 $lang_user['certmailinfo']     = 'Diese E-Mail ist ein Einschreiben. Wenn Sie die E-Mail löschen, ist das Einschreiben nicht mehr lesbar!';
 $lang_user['signed']           = 'Digital signiert';
 $lang_user['badsigned']        = 'Ungültige digitale Signatur';
