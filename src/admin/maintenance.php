@@ -76,6 +76,20 @@ $tabs[] = array(
 );
 
 /**
+ * IDs of the groups chosen in the form (checkboxes groups[<id>]), as integers.
+ * The keys go into SQL, so they must never be used as they come.
+ *
+ * @return int[]
+ */
+function MaintenanceGroupIDs()
+{
+	if(!isset($_REQUEST['groups']) || !is_array($_REQUEST['groups']))
+		return array();
+
+	return array_values(array_unique(array_map('intval', array_keys($_REQUEST['groups']))));
+}
+
+/**
  * inactive users
  */
 if($_REQUEST['action'] == 'inactive')
@@ -103,12 +117,10 @@ if($_REQUEST['action'] == 'inactive')
 			$condition[] = sprintf('((lastlogin!=0 AND lastlogin<%d AND last_pop3<%d AND last_imap<%d AND last_smtp<%d) OR (lastlogin=0 AND last_pop3=0 AND last_imap=0 AND last_smtp=0 AND reg_date!=0 AND reg_date<%d))',
 				$timeDiff, $timeDiff, $timeDiff, $timeDiff, $timeDiff);
 		}
-		if(isset($_REQUEST['queryTypeGroups'])
-			&& isset($_REQUEST['groups'])
-			&& is_array($_REQUEST['groups'])
-			&& count($_REQUEST['groups']) > 0)
+		$groupIDs = MaintenanceGroupIDs();
+		if(isset($_REQUEST['queryTypeGroups']) && count($groupIDs) > 0)
 		{
-			$condition[] = '(gruppe IN (' . implode(',', array_keys($_REQUEST['groups'])) . '))';
+			$condition[] = '(gruppe IN (' . implode(',', $groupIDs) . '))';
 		}
 
 		// conditions given?
@@ -285,6 +297,12 @@ if($_REQUEST['action'] == 'inactive')
 		}
 		else
 		{
+			// the mass actions change many accounts at once: only from the form (POST with token), never by a link
+			if(!AdminRequestIsPost())
+			{
+				SessionRedirect(AdminSessionUrl('maintenance.php', [], false));
+			}
+
 			if($action == 'lock')
 			{
 				$db->Query('UPDATE {pre}users SET gesperrt=? ' . $condition,
@@ -334,8 +352,8 @@ else if($_REQUEST['action'] == 'trash')
 	//
 	else if($_REQUEST['do'] == 'exec')
 	{
-		if(!isset($_REQUEST['groups']) || !is_array($_REQUEST['groups'])
-			|| count($_REQUEST['groups']) < 1)
+		$groupIDs = MaintenanceGroupIDs();
+		if(count($groupIDs) < 1)
 		{
 			die('DONE');
 		}
@@ -343,7 +361,7 @@ else if($_REQUEST['action'] == 'trash')
 		$perPage = max(isset($_REQUEST['perpage']) ? (int)$_REQUEST['perpage'] : 50, 1);
 		$pos = (int)$_REQUEST['pos'];
 
-		$res = $db->Query('SELECT COUNT(*) FROM {pre}users WHERE gruppe IN(' . implode(',', array_keys($_REQUEST['groups'])) . ')');
+		$res = $db->Query('SELECT COUNT(*) FROM {pre}users WHERE gruppe IN(' . implode(',', $groupIDs) . ')');
 		list($count) = $res->FetchArray(MYSQLI_NUM);
 		$res->Free();
 
@@ -354,7 +372,7 @@ else if($_REQUEST['action'] == 'trash')
 		else
 		{
 			$mails = $mailSizes = 0;
-			$res = $db->Query('SELECT id,email FROM {pre}users WHERE gruppe IN(' . implode(',', array_keys($_REQUEST['groups'])) . ') ORDER BY id ASC LIMIT '
+			$res = $db->Query('SELECT id,email FROM {pre}users WHERE gruppe IN(' . implode(',', $groupIDs) . ') ORDER BY id ASC LIMIT '
 				. (int)$pos . ',' . (int)$perPage);
 			while($row = $res->FetchArray(MYSQLI_ASSOC))
 			{
