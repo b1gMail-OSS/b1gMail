@@ -1180,7 +1180,10 @@ else if($_REQUEST['action'] == 'sendMail'
 		}
 	}
 
-	$tpl->assign('pageTitle', $lang_user['sendmail']);
+	// the confirmation after sending has its own title, the error pages keep the one of the compose page
+	$tpl->assign('pageTitle', $tpl->getTemplateVars('pageContent') == 'li/email.sent.tpl'
+		? $lang_user['mailsenttitle']
+		: $lang_user['sendmail']);
 	$tpl->display('li/index.tpl');
 }
 

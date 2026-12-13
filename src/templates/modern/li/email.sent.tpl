@@ -3,7 +3,7 @@
 	<tr>
 		<td valign="top" width="64" align="center"><i class="fa fa-info-circle fa-4x" aria-hidden="true"></i></td>
 		<td valign="top">
-			<b>{lng p="sendmail"}</b>
+			<b>{lng p="mailsenttitle"}</b>
 			<br /><br />{lng p="mailsent"}
 			<br /><br />
 			<input type="button" value="&laquo; {lng p="back"}" class="primary" onclick="document.location.href='{sessionurl file='email.php'}';" />

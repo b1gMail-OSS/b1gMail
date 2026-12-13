@@ -1128,6 +1128,7 @@ $lang_user['sendconfirmation'] = 'Send confirmation';
 $lang_user['senderconfirmto']  = 'The sender has requested a receiving confirmation.';
 $lang_user['nomails']          = 'No messages.';
 $lang_user['mailsent']         = 'The messages has been sent successfully.';
+$lang_user['mailsenttitle']    = 'Email sent';
 $lang_user['certmailinfo']     = 'This is a certified message. If you delete it, the certified message will no longer be legible!';
 $lang_user['signed']           = 'Digitally signed';
 $lang_user['badsigned']        = 'Invalid digital signature';

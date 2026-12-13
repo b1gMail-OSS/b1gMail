@@ -1013,6 +1013,7 @@ $lang_user['sendconfirmation'] = 'Envoyer une confirmation';
 $lang_user['senderconfirmto']  = 'L\'expéditeur a demandé une confirmation de réception.';
 $lang_user['nomails']          = 'Pas de messages.';
 $lang_user['mailsent']         = 'Messages envoyés avec succès.';
+$lang_user['mailsenttitle']    = 'E-mail envoyé';
 $lang_user['certmailinfo']     = 'C\'est un message certifié. Si vous le supprimez, il ne sera plus lisible!';
 $lang_user['signed']           = 'Signé numériquement';
 $lang_user['badsigned']        = 'Signature numérique non valide';
