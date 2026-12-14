@@ -22,9 +22,9 @@
 						<option value="0"{if ($milter.flags&1)==0} selected="selected"{/if}>{lng p="bms_tcp"}</option>
 						<option value="1"{if ($milter.flags&1)} selected="selected"{/if}>{lng p="bms_local"}</option>
 					</select></td>
-				<td><input class="form-control" type="text" name="milters[{$milterID}][hostname]" value="{text value=$milter.hostname allowEmpty=true}" size="32" />
+				<td><input class="form-control w-auto" type="text" name="milters[{$milterID}][hostname]" value="{text value=$milter.hostname allowEmpty=true}" size="24" />
 				<td><input class="form-control" type="text" name="milters[{$milterID}][port]" value="{text value=$milter.port allowEmpty=true}" size="6" />
-				<td><select class="form-select" name="milters[{$milterID}][default_action]">
+				<td><select class="form-select w-auto" name="milters[{$milterID}][default_action]">
 						<option value="116"{if $milter.default_action==116} selected="selected"{/if}>{lng p="bms_milter_tempfail"}</option>
 						<option value="97"{if $milter.default_action==97} selected="selected"{/if}>{lng p="bms_milter_accept"}</option>
 						<option value="114"{if $milter.default_action==114} selected="selected"{/if}>{lng p="bms_milter_reject"}</option>
@@ -43,9 +43,9 @@
 						<option value="0">{lng p="bms_tcp"}</option>
 						<option value="1">{lng p="bms_local"}</option>
 					</select></td>
-				<td><input class="form-control" type="text" name="milters[0][hostname]" value="" size="32" />
+				<td><input class="form-control w-auto" type="text" name="milters[0][hostname]" value="" size="24" />
 				<td><input class="form-control" type="text" name="milters[0][port]" value="0" size="6" />
-				<td><select class="form-select" name="milters[0][default_action]">
+				<td><select class="form-select w-auto" name="milters[0][default_action]">
 						<option value="116">{lng p="bms_milter_tempfail"}</option>
 						<option value="97">{lng p="bms_milter_accept"}</option>
 						<option value="114">{lng p="bms_milter_reject"}</option>
