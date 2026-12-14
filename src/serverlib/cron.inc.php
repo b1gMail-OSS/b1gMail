@@ -429,8 +429,8 @@ function StoreTimeCron()
 {
 	global $db, $cacheManager;
 
-	// user folders
-	$res = $db->Query('SELECT GROUP_CONCAT({pre}mails.`id` SEPARATOR ?) AS mailIDs,GROUP_CONCAT({pre}mails.`blobstorage` SEPARATOR ?) AS blobStorages,SUM({pre}mails.`size`) AS mailSizes,{pre}mails.`userid` AS userID FROM {pre}mails,{pre}folders '
+	// user folders: read folders first, only few have a store time (avoids scanning all mails)
+	$res = $db->Query('SELECT STRAIGHT_JOIN GROUP_CONCAT({pre}mails.`id` SEPARATOR ?) AS mailIDs,GROUP_CONCAT({pre}mails.`blobstorage` SEPARATOR ?) AS blobStorages,SUM({pre}mails.`size`) AS mailSizes,{pre}mails.`userid` AS userID FROM {pre}folders,{pre}mails '
 		. 'WHERE {pre}mails.folder>0 '
 		. 'AND {pre}folders.id={pre}mails.folder '
 		. 'AND {pre}folders.storetime>0 '
