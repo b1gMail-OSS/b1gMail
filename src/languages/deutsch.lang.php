@@ -120,7 +120,7 @@ $lang_custom['ap_autolock_text']         = 'Der Benutzer %%email%% (#%%id%%) wur
                                          . '%%points%%' . "\n"
                                          . '------------------------------------------------------------------------' . "\n\n"
                                          . 'Details: %%link%%';
-$lang_custom['ap_automove_sub']          = 'Benutzer %%email%% wegen Missbrauchs-Verdacht in Gruppe verschoben';
+$lang_custom['ap_automove_sub']          = 'Benutzer %%email%% wegen Missbrauchs-Verdacht in Gruppe "%%group%%" verschoben';
 $lang_custom['ap_automove_text']         = 'Der Benutzer %%email%% (#%%id%%) wurde soeben wegen Überschreitung des Missbrauchs-Schutz-Punktelimits automatisch in die Gruppe "%%group%%" verschoben.' . "\n\n"
                                          . 'E-Mail: %%email%% (#%%id%%)' . "\n"
                                          . 'Punkte: %%pointsum%%' . "\n"
