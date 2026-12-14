@@ -265,7 +265,7 @@ $lang_custom['ap_autolock_text']         = 'The user %%email%% (#%%id%%) has bee
                                          . '%%points%%' . "\n"
                                          . '------------------------------------------------------------------------' . "\n\n"
                                          . 'Details: %%link%%';
-$lang_custom['ap_automove_sub']          = 'User %%email%% moved to a group because of suspicious activity';
+$lang_custom['ap_automove_sub']          = 'User %%email%% moved to group "%%group%%" because of suspicious activity';
 $lang_custom['ap_automove_text']         = 'The user %%email%% (#%%id%%) has been moved automatically to the group "%%group%%" because the abuse protect point limit has been exceeded.' . "\n\n"
                                          . 'Email: %%email%% (#%%id%%)' . "\n"
                                          . 'Points: %%pointsum%%' . "\n"

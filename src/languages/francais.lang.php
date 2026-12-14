@@ -283,7 +283,7 @@ $lang_custom['ap_autolock_text']         = 'L\'utilisateur de %%email%% (#%%id%%
                                          . '%%points%%' . "\n"
                                          . '------------------------------------------------------------------------' . "\n\n"
                                          . 'Details: %%link%%';
-$lang_custom['ap_automove_sub']          = 'L\'utilisateur %%email%% a été déplacé vers un groupe en raison d\'une activité suspecte';
+$lang_custom['ap_automove_sub']          = 'L\'utilisateur %%email%% a été déplacé vers le groupe "%%group%%" en raison d\'une activité suspecte';
 $lang_custom['ap_automove_text']         = 'L\'utilisateur %%email%% (#%%id%%) a été déplacé automatiquement vers le groupe "%%group%%" car la limite de points de la protection anti-abus a été dépassée.' . "\n\n"
                                          . 'E-mail: %%email%% (#%%id%%)' . "\n"
                                          . 'Points: %%pointsum%%' . "\n"
