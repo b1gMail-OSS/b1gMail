@@ -6362,6 +6362,14 @@
 				""
 			],
 			[
+				"lock_deleted_addresses",
+				"enum('yes','no')",
+				"NO",
+				"",
+				"yes",
+				""
+			],
+			[
 				"min_pass_length",
 				"tinyint(4)",
 				"NO",

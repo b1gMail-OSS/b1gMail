@@ -96,6 +96,15 @@
 						</div>
 					</div>
 				</div>
+				<div class="mb-3 row">
+					<label class="col-sm-4 col-form-check-label">{lng p="lockdeletedaddresses"}</label>
+					<div class="col-sm-8">
+						<label class="form-check">
+							<input class="form-check-input" type="checkbox" name="lock_deleted_addresses"{if $bm_prefs.lock_deleted_addresses=='yes'} checked="checked"{/if}>
+						</label>
+						<small>{lng p="lockdeletedaddresses_desc"}</small>
+					</div>
+				</div>
 			</fieldset>
 		</div>
 		<div class="col-md-6">

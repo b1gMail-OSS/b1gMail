@@ -474,7 +474,10 @@ class BMUser
 
 		$userm = strtolower($userm);
 		$locked = false;
-		$res = $db->Query('SELECT * FROM {pre}locked');
+		// entries of type "gleich" only matter if they are equal, there can be many (addresses of deleted users)
+		$res = $db->Query('SELECT * FROM {pre}locked WHERE `typ`!=? OR LOWER(`benutzername`)=?',
+			'gleich',
+			$userm);
 		while($row = $res->FetchObject())
 		{
 			$laenge = strlen($row->benutzername);
@@ -531,7 +534,46 @@ class BMUser
 		list($wgCount) = $res->FetchArray(MYSQLI_NUM);
 		$res->Free();
 
-		return($wgCount == 0);
+		if($wgCount > 0)
+			return(false);
+
+		// whole address in the blocked user names (e.g. address of a deleted user)
+		$res = $db->Query('SELECT COUNT(*) FROM {pre}locked WHERE `typ`=? AND LOWER(`benutzername`)=?',
+			'gleich',
+			strtolower(trim($address)));
+		list($lockedCount) = $res->FetchArray(MYSQLI_NUM);
+		$res->Free();
+
+		return($lockedCount == 0);
+	}
+
+	/**
+	 * block a whole address for new registrations and aliases
+	 * (entry of type "gleich" in the blocked user names, see AddressAvailable())
+	 *
+	 * @param string $address
+	 * @return bool
+	 */
+	public static function LockAddress($address)
+	{
+		global $db;
+
+		$address = strtolower(trim($address));
+		if(strpos($address, '@') === false)
+			return(false);
+
+		$res = $db->Query('SELECT COUNT(*) FROM {pre}locked WHERE `typ`=? AND LOWER(`benutzername`)=?',
+			'gleich',
+			$address);
+		list($count) = $res->FetchArray(MYSQLI_NUM);
+		$res->Free();
+
+		if($count == 0)
+			$db->Query('INSERT INTO {pre}locked(`typ`,`benutzername`) VALUES(?,?)',
+				'gleich',
+				$address);
+
+		return(true);
 	}
 
 	/**

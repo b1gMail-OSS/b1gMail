@@ -438,7 +438,7 @@ else if($_REQUEST['action'] == 'signup')
 				unset($dnsblArray[$key]);
 		$signupDNSBL = implode(':', $dnsblArray);
 
-		$db->Query('UPDATE {pre}prefs SET regenabled=?, usr_status=?, std_gruppe=?, minuserlength=?, min_pass_length=?, notify_mail=?, welcome_mail=?, notify_to=?, f_strasse=?, f_telefon=?, f_fax=?, f_alternativ=?, f_mail2sms_nummer=?, f_safecode=?, reg_iplock=?, plz_check=?, alt_check=?, user_count_limit=?, reg_validation=?, reg_validation_max_resend_times=?, reg_validation_min_resend_interval=?, check_double_altmail=?, check_double_cellphone=?, f_anrede=?, locked_altmail=?, signup_dnsbl_enable=?, signup_dnsbl=?, signup_dnsbl_action=?, signup_suggestions=?, `nosignup_autodel`=?, `nosignup_autodel_days`=?',
+		$db->Query('UPDATE {pre}prefs SET regenabled=?, usr_status=?, std_gruppe=?, minuserlength=?, min_pass_length=?, notify_mail=?, welcome_mail=?, notify_to=?, f_strasse=?, f_telefon=?, f_fax=?, f_alternativ=?, f_mail2sms_nummer=?, f_safecode=?, reg_iplock=?, plz_check=?, alt_check=?, user_count_limit=?, reg_validation=?, reg_validation_max_resend_times=?, reg_validation_min_resend_interval=?, check_double_altmail=?, check_double_cellphone=?, f_anrede=?, locked_altmail=?, signup_dnsbl_enable=?, signup_dnsbl=?, signup_dnsbl_action=?, signup_suggestions=?, `nosignup_autodel`=?, `nosignup_autodel_days`=?, `lock_deleted_addresses`=?',
 			isset($_REQUEST['regenabled']) ? 'yes' : 'no',
 			$_REQUEST['usr_status'],
 			$_REQUEST['std_gruppe'],
@@ -469,7 +469,8 @@ else if($_REQUEST['action'] == 'signup')
 			$_REQUEST['signup_dnsbl_action'],
 			isset($_REQUEST['signup_suggestions']) ? 'yes' : 'no',
 			isset($_REQUEST['nosignup_autodel']) ? 'yes' : 'no',
-			max(1, $_REQUEST['nosignup_autodel_days']));
+			max(1, $_REQUEST['nosignup_autodel_days']),
+			isset($_REQUEST['lock_deleted_addresses']) ? 'yes' : 'no');
 		ReadConfig();
 	}
 
