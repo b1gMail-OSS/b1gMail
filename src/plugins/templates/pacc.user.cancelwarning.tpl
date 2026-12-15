@@ -51,7 +51,7 @@
 
 		<div class="mt-3 d-flex flex-wrap gap-2">
 			<button type="button" class="btn btn-outline-secondary" onclick="history.back();">&laquo; {lng p="back"}</button>
-			<button type="button" class="btn btn-primary" onclick="document.location.href='prefs.php?action=membership&do=cancelAccount&paccContinue=true{$sessionUrlSuffixHtml}';" disabled="disabled" id="cancelButton">
+			<button type="button" class="btn btn-primary" onclick="document.location.href='{$selfurl}prefs.php?action=membership&do=cancelAccount&paccContinue=true{$sessionUrlSuffixHtml}';" disabled="disabled" id="cancelButton">
 				{lng p="pacc_next"} (30)
 			</button>
 		</div>

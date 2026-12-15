@@ -65,7 +65,7 @@
 			{hook id="webdisk.sidebar.tpl:actions.details"}
 		</div>
 		{if $clipboard && !$webdiskReadonly|default:false}
-			<a id="pasteLink" href="webdisk.php?action=pasteHere&folder={$folderID}{$sessionUrlSuffix}"><i class="ti ti-clipboard icon icon-sm me-1" aria-hidden="true"></i>{lng p="paste"}</a><br />
+			<a id="pasteLink" href="{$selfurl}webdisk.php?action=pasteHere&folder={$folderID}{$sessionUrlSuffix}"><i class="ti ti-clipboard icon icon-sm me-1" aria-hidden="true"></i>{lng p="paste"}</a><br />
 		{/if}
 		{hook id="webdisk.sidebar.tpl:actions"}
 	</div>

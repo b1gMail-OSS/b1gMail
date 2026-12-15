@@ -63,7 +63,7 @@
 	<div class="modal-footer bm-calendar-showdate-footer">
 		<div class="bm-calendar-showdate-footer-start">
 			{if $attendees}
-			<button type="button" class="btn btn-ghost-primary" onclick="parent.document.location.href='email.compose.php?to={$mailTo}&subject={$mailSubject}{$sessionUrlSuffix}';">
+			<button type="button" class="btn btn-ghost-primary" onclick="parent.document.location.href='{$selfurl}email.compose.php?to={$mailTo}&subject={$mailSubject}{$sessionUrlSuffix}';">
 				<i class="ti ti-mail icon" aria-hidden="true"></i>
 				{lng p="mailattendees"}
 			</button>

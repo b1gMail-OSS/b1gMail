@@ -9,7 +9,7 @@
 {if isset($shareError) && $shareError != ''}
 <div class="mailWarning" style="margin-bottom:10px;">{$shareError}</div>
 {/if}
-<form action="webdisk.php?action=saveShareSettings&folder={$folderID}&id={$id}{$sessionUrlSuffix}" method="post">
+<form action="{$selfurl}webdisk.php?action=saveShareSettings&folder={$folderID}&id={$id}{$sessionUrlSuffix}" method="post">
 	{csrffield}
 	<table class="listTable">
 		<tr>

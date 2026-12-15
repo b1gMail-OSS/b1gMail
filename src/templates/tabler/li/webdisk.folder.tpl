@@ -30,7 +30,7 @@
 			</form>
 			{/if}
 
-			<form enctype="multipart/form-data" action="webdisk.php?folder={$folderID}{$sessionUrlSuffix}" method="post" name="f1" onsubmit="transferSelectedWebdiskItems();" class="bm-webdisk-form">
+			<form enctype="multipart/form-data" action="{$selfurl}webdisk.php?folder={$folderID}{$sessionUrlSuffix}" method="post" name="f1" onsubmit="transferSelectedWebdiskItems();" class="bm-webdisk-form">
 				{csrffield}
 				<input type="hidden" name="" value="" id="wdAction" />
 				<input type="hidden" name="massAction" value="" id="wdMassAction" />
@@ -79,7 +79,7 @@
 								title="{text value=$item.title}"{if $item.type==2 && $item.viewable} data-viewable="1"{/if}>
 								<span class="bm-webdisk-item-icon-wrap{if !empty($item.thumbnail)} bm-webdisk-item-icon-wrap--thumb{/if}">
 									{if !empty($item.thumbnail)}
-									<img class="bm-webdisk-thumb" src="webdisk.php?action=thumbnail&amp;id={$item.id}&amp;m={$item.modified}{$sessionUrlSuffixHtml}" alt="" loading="eager" draggable="false" />
+									<img class="bm-webdisk-thumb" src="{$selfurl}webdisk.php?action=thumbnail&amp;id={$item.id}&amp;m={$item.modified}{$sessionUrlSuffixHtml}" alt="" loading="eager" draggable="false" />
 									{else}
 									{assign var='wdicons_size_class' value='bm-webdisk-icon-lg' scope='global'}
 									{assign var='wdicons_additionalparam' value='draggable="true"' scope='global'}
@@ -110,7 +110,7 @@
 							<tr id="wli_{$item.type}_{$item.id}"{if $item.type==2 && $item.viewable} data-viewable="1"{/if}>
 								<td class="text-center">
 									{if !empty($item.thumbnail)}
-									<img class="bm-webdisk-thumb bm-webdisk-thumb--list" src="webdisk.php?action=thumbnail&amp;id={$item.id}&amp;m={$item.modified}{$sessionUrlSuffixHtml}" alt="" loading="eager" draggable="false" width="32" height="32" />
+									<img class="bm-webdisk-thumb bm-webdisk-thumb--list" src="{$selfurl}webdisk.php?action=thumbnail&amp;id={$item.id}&amp;m={$item.modified}{$sessionUrlSuffixHtml}" alt="" loading="eager" draggable="false" width="32" height="32" />
 									{else}
 									{assign var='wdicons_size_class' value='bm-webdisk-icon-sm' scope='global'}
 									{assign var='wdicons_additionalparam' value='draggable="true"' scope='global'}

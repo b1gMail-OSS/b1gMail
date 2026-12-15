@@ -4,7 +4,7 @@
 	<meta http-equiv="content-type" content="text/html; charset={$charset}" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>{$service_title}: {lng p="session_locked"}</title>
-	<link rel="shortcut icon" type="image/png" href="res/favicon.png" />
+	<link rel="shortcut icon" type="image/png" href="{$selfurl}res/favicon.png" />
 	<link href="{$tpldir}bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<link href="{$tpldir}style/loggedin.css?{fileDateSig file="style/loggedin.css"}" rel="stylesheet" type="text/css" />
 </head>

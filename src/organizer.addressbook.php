@@ -671,7 +671,7 @@ else if($_REQUEST['action'] == 'sendSelfComplete'
 		$tpl->assign('pageContent', 'li/msg.tpl');
 	}
 
-	$tpl->assign('backLink', 'organizer.addressbook.php?action=editContact&id=' . (int)$_REQUEST['id']);
+	$tpl->assign('backLink', SessionUrl('organizer.addressbook.php?action=editContact&id=' . (int)$_REQUEST['id']));
 	$tpl->display('li/index.tpl');
 }
 
@@ -1406,7 +1406,7 @@ else if($_REQUEST['action'] == 'importDialogSubmit'
 
 	if($fileOK)
 	{
-		echo 'parent.document.location.href = \'organizer.addressbook.php?action=importFile&type=' . addslashes($_REQUEST['type']) . '&encoding=' . $encoding . '&tempID=' . $tempID . '&importBook=' . (isset($_REQUEST['importBook']) ? (int)$_REQUEST['importBook'] : (int)$currentAddressbookID) . '\';';
+		echo 'parent.document.location.href = \'' . BMMailInstallRootUrl() . 'organizer.addressbook.php?action=importFile&type=' . addslashes($_REQUEST['type']) . '&encoding=' . $encoding . '&tempID=' . $tempID . '&importBook=' . (isset($_REQUEST['importBook']) ? (int)$_REQUEST['importBook'] : (int)$currentAddressbookID) . '\';';
 	}
 	else
 	{
@@ -1604,7 +1604,7 @@ else if($_REQUEST['action'] == 'importCSV'
 	$tpl->assign('pageTitle', $lang_user['import']);
 	$tpl->assign('title', $lang_user['import']);
 	$tpl->assign('msg', sprintf($lang_user['importdone'], $importedDatasets));
-	$tpl->assign('backLink', 'organizer.addressbook.php');
+	$tpl->assign('backLink', SessionUrl('organizer.addressbook.php'));
 	$tpl->assign('pageContent', 'li/msg.tpl');
 	$tpl->display('li/index.tpl');
 

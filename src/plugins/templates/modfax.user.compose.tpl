@@ -15,7 +15,7 @@
 
 <div class="note" style="margin-bottom:1em;display:none;" id="faxError"></div>
 
-<form name="f0" id="faxFormStep1" method="post" action="start.php?action=faxPlugin&do2=prepareSend{$sessionUrlSuffixHtml}" target="faxFormPrepareSendIFrame" style="display:;" onsubmit="EBID('step1SubmitButton').disabled=true;">
+<form name="f0" id="faxFormStep1" method="post" action="{$selfurl}start.php?action=faxPlugin&do2=prepareSend{$sessionUrlSuffixHtml}" target="faxFormPrepareSendIFrame" style="display:;" onsubmit="EBID('step1SubmitButton').disabled=true;">
 	{csrffield}
 	<table class="listTable">
 		<tbody id="faxFormHeadline">
@@ -90,7 +90,7 @@
 	</table>
 </form>
 
-<form name="f1" id="faxFormStep2" method="post" action="start.php?action=faxPlugin&do2=send{$sessionUrlSuffixHtml}" style="display:none;" onsubmit="EBID('step2BackButton').disabled=true;EBID('step2SubmitButton').disabled=true;">
+<form name="f1" id="faxFormStep2" method="post" action="{$selfurl}start.php?action=faxPlugin&do2=send{$sessionUrlSuffixHtml}" style="display:none;" onsubmit="EBID('step2BackButton').disabled=true;EBID('step2SubmitButton').disabled=true;">
 	{csrffield}
 	<input type="hidden" name="fileID" id="previewFileID" value="0" />
 	<input type="hidden" name="fromname" id="previewFromName" value="" />
@@ -139,7 +139,7 @@
 			<td class="listTableRight">
 				<table cellpadding="0">
 					<tr>
-						<td><img src="index.php?action=codegen&id={$codeID}" border="0" alt="" style="cursor:pointer;" onclick="this.src='index.php?action=codegen&id={$codeID}&rand='+parseInt(Math.random()*10000);" /></td>
+						<td><img src="{$selfurl}index.php?action=codegen&id={$codeID}" border="0" alt="" style="cursor:pointer;" onclick="this.src='{$selfurl}index.php?action=codegen&id={$codeID}&rand='+parseInt(Math.random()*10000);" /></td>
 						<td width="120"><small>{lng p="notreadable"}</small></td>
 					</tr>
 				</table>

@@ -233,10 +233,11 @@ if($_REQUEST['action'] == 'folder')
 			// forward
 			else if($_REQUEST['massAction'] == 'forward')
 			{
-				$url = 'email.compose.php';
+				$forward = array();
 				foreach($mailIDs as $mailKey=>$mailID)
-					$url .= '&forward[' . $mailKey . ']=' . $mailID;
-				header('Location: ' . $url);
+					$forward[] = 'forward[' . $mailKey . ']=' . $mailID;
+				// absolute: the list sits below /mail/...; SessionUrl() would drop the forward[] array
+				header('Location: ' . BMMailInstallRootUrl() . 'email.compose.php?' . implode('&', $forward));
 				exit();
 			}
 

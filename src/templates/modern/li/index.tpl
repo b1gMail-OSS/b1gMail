@@ -186,7 +186,7 @@
 		</div>
 
 		<div id="mainStatusBar">
-			powered by <a target="_blank" href="deref.php?https://www.b1gmail.eu/" rel="noreferrer">b1gMail.eu</a>
+			powered by <a target="_blank" href="{$selfurl}deref.php?https://www.b1gmail.eu/" rel="noreferrer">b1gMail.eu</a>
 		</div>
 
 	    {comment text="search popup"}

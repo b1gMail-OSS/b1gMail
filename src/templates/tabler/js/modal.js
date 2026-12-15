@@ -177,6 +177,10 @@ function overlayDocument()
 
 function openOverlay(url, name, w, h, clean, noClickHide)
 {
+	// like clientlib/overlay.js: a relative URL would resolve against the nested pretty URL of the page
+	if(typeof bmAppendSession === 'function')
+		url = bmAppendSession(url);
+
 	if(typeof(top) != 'undefined' && top != window && typeof(top.openOverlay) == 'function')
 		return top.openOverlay(url, name, w, h, clean, noClickHide);
 

@@ -7,8 +7,8 @@
 	<meta http-equiv="content-type" content="text/html; charset={$charset}" />
 	<link rel="shortcut icon" type="image/png" href="{$tpldir}res/favicon.png" />
 	<link href="{$tpldir}style/dialog.css" rel="stylesheet" type="text/css" />
-	<link href="clientlib/fontawesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-	<script src="clientlang.php"></script>
+	<link href="{$selfurl}clientlib/fontawesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+	<script src="{$selfurl}clientlang.php"></script>
 	<script src="{$tpldir}clientlib/overlay.js"></script>
 	<script src="{$tpldir}js/common.js"></script>
 	<script src="{$tpldir}js/loggedin.js"></script>
@@ -146,7 +146,7 @@
 					<input type="button" onclick="if(typeof parent.hideOverlay==='function')parent.hideOverlay();" value="{lng p="cancel"}" />
 				</td>
 				<td align="right">
-					<a href="email.read.php?id={$mailID}&action=downloadAttachment&attachment={$attachment|escape:'url'}" target="_blank" rel="noopener">
+					<a href="{$selfurl}email.read.php?id={$mailID}&action=downloadAttachment&attachment={$attachment|escape:'url'}" target="_blank" rel="noopener">
 						<i class="fa fa-download" aria-hidden="true"></i> {lng p="download"}
 					</a>
 					{if $openKind == 'vcf'}
@@ -166,7 +166,7 @@
 <!--
 function mailAttachmentImportContact(mailId, attachment, sid)
 {
-	var url = 'email.read.php?id=' + encodeURIComponent(mailId)
+	var url = '{$selfurl}email.read.php?id=' + encodeURIComponent(mailId)
 		+ '&action=importVCF&attachment=' + encodeURIComponent(attachment)
 		+ '&sid=' + encodeURIComponent(sid);
 
@@ -191,7 +191,7 @@ function mailAttachmentImportCalendar(mailId, attachment, sid)
 	if(btn)
 		btn.disabled = true;
 
-	url = 'email.read.php?id=' + encodeURIComponent(mailId)
+	url = '{$selfurl}email.read.php?id=' + encodeURIComponent(mailId)
 		+ '&action=importICS&attachment=' + encodeURIComponent(attachment)
 		+ '&ajax=1&sid=' + encodeURIComponent(sid);
 

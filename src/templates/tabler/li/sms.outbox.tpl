@@ -17,15 +17,15 @@
 	<tr>
 		<th class="bm-sms-col-check"><label class="form-check mb-0"><input type="checkbox" class="form-check-input m-0" id="allChecker" onclick="checkAll(this.checked, document.forms.f1, 'sms');" aria-label="{lng p="selaction"}" /></label></th>
 		<th>
-			<a href="sms.php?action=outbox&sort=from&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="from"}</a>
+			<a href="{$selfurl}sms.php?action=outbox&sort=from&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="from"}</a>
 			{if $sortColumn=='from'}<i class="ti ti-arrow-{if $sortOrder=='fa-arrow-down'}down{else}up{/if} icon icon-sm ms-1 text-primary" aria-hidden="true"></i>{/if}
 		</th>
 		<th>
-			<a href="sms.php?action=outbox&sort=to&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="to"}</a>
+			<a href="{$selfurl}sms.php?action=outbox&sort=to&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="to"}</a>
 			{if $sortColumn=='to'}<i class="ti ti-arrow-{if $sortOrder=='fa-arrow-down'}down{else}up{/if} icon icon-sm ms-1 text-primary" aria-hidden="true"></i>{/if}
 		</th>
 		<th class="bm-sms-col-date">
-			<a href="sms.php?action=outbox&sort=date&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="date"}</a>
+			<a href="{$selfurl}sms.php?action=outbox&sort=date&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="date"}</a>
 			{if $sortColumn=='date'}<i class="ti ti-arrow-{if $sortOrder=='fa-arrow-down'}down{else}up{/if} icon icon-sm ms-1 text-primary" aria-hidden="true"></i>{/if}
 		</th>
 		<th class="bm-sms-col-actions">&nbsp;</th>
@@ -43,11 +43,11 @@
 			</button>
 			<span class="bm-sms-party">{text value=$sms.from}</span>
 		</td>
-		<td class="{if $sortColumn=='to'}listTableTDActive{else}{$class}{/if} bm-sms-col-party"><a class="bm-sms-party" href="sms.php?to={text value=$sms.to}{$sessionUrlSuffix}">{text value=$sms.to}</a></td>
+		<td class="{if $sortColumn=='to'}listTableTDActive{else}{$class}{/if} bm-sms-col-party"><a class="bm-sms-party" href="{$selfurl}sms.php?to={text value=$sms.to}{$sessionUrlSuffix}">{text value=$sms.to}</a></td>
 		<td class="{if $sortColumn=='date'}listTableTDActive{else}{$class}{/if} bm-sms-col-date">{date timestamp=$sms.date nice=true}</td>
 		<td class="{$class} bm-sms-col-actions text-end">
 			<div class="btn-group btn-group-sm bm-sms-row-actions" role="group" aria-label="{lng p="actions"}">
-				<a onclick="return confirm('{lng p="realdel"}');" href="sms.php?action=outbox&do=delete&id={$sms.id}{$sessionUrlSuffix}&csrf_token={$csrfToken}" class="btn btn-outline-secondary btn-icon text-danger" title="{lng p="delete"}" aria-label="{lng p="delete"}"><i class="ti ti-trash icon" aria-hidden="true"></i></a>
+				<a onclick="return confirm('{lng p="realdel"}');" href="{$selfurl}sms.php?action=outbox&do=delete&id={$sms.id}{$sessionUrlSuffix}&csrf_token={$csrfToken}" class="btn btn-outline-secondary btn-icon text-danger" title="{lng p="delete"}" aria-label="{lng p="delete"}"><i class="ti ti-trash icon" aria-hidden="true"></i></a>
 			</div>
 		</td>
 	</tr>

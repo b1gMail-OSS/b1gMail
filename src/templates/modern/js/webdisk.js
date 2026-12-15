@@ -247,7 +247,7 @@ function initWDSel()
 		if(itemID[0] == 1)
 			switchWebdiskFolder(itemID[1]);
 		else
-			document.location.href = 'webdisk.php?action=downloadFile&id='+itemID[1]+'&sid='+currentSID;
+			document.location.href = bmAppendSession('webdisk.php?action=downloadFile&id='+itemID[1]+'&sid='+currentSID);
 	}
 	sel.cbStyleRow = function(element, selected)
 	{
@@ -370,7 +370,7 @@ function webdiskDownloadCurrent()
 		}
 		if(itemID[0] == '2')
 		{
-			document.location.href = 'webdisk.php?action=downloadFile&id=' + itemID[1] + '&sid=' + currentSID;
+			document.location.href = bmAppendSession('webdisk.php?action=downloadFile&id=' + itemID[1] + '&sid=' + currentSID);
 			return;
 		}
 	}
@@ -378,7 +378,7 @@ function webdiskDownloadCurrent()
 	if(currentType == 1 && currentID > 0)
 		webdiskMassDownload();
 	else if(currentType == 2 && currentID > 0)
-		document.location.href = 'webdisk.php?action=downloadFile&id=' + currentID + '&sid=' + currentSID;
+		document.location.href = bmAppendSession('webdisk.php?action=downloadFile&id=' + currentID + '&sid=' + currentSID);
 }
 
 function showWebdiskItemDetails(type, id)
@@ -627,7 +627,7 @@ function updateWebdiskViewMode(c, folder, sid)
 		fld = '&folder=' + currentWebdiskFolderID;
 	else if(folder != '')
 		fld = '&folder=' + folder;
-	document.location.href = 'webdisk.php?sid=' + sid + fld + '&do=changeViewMode&viewmode=' + c.value;
+	document.location.href = bmAppendSession('webdisk.php?sid=' + sid + fld + '&do=changeViewMode&viewmode=' + c.value);
 }
 function webdiskClearInfo()
 {
@@ -702,9 +702,9 @@ function webdiskStopFileShare()
 	if(!confirm(lang['stopsharing_confirm']))
 		return;
 
-	document.location.href = bmAppendCsrf('webdisk.php?action=stopFileShare&id=' + currentID
+	document.location.href = bmAppendCsrf(bmAppendSession('webdisk.php?action=stopFileShare&id=' + currentID
 		+ '&folder=' + currentWebdiskFolderID
-		+ '&sid=' + currentSID);
+		+ '&sid=' + currentSID));
 }
 function webdiskClipboardAction(action)
 {

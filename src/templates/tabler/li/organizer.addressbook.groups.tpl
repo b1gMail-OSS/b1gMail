@@ -46,9 +46,9 @@
 							&nbsp;
 							&nbsp;
 							
-							<a title="{lng p="sendmail"}" target="_top" href="email.compose.php?toGroup={$groupID}{$sessionUrlSuffix}"><i class="fa fa-envelope-open-o" aria-hidden="true"></i></a>
-							<a title="{lng p="export"}" target="_top" href="organizer.addressbook.php?action=groups&do=export&id={$groupID}{$sessionUrlSuffix}"><i class="fa fa-address-card-o" aria-hidden="true"></i></a>
-							<a title="{lng p="delete"}" onclick="return(confirm('{lng p="realdel"}'))" href="organizer.addressbook.php?action=groups&do=delete&id={$groupID}{$sessionUrlSuffix}&csrf_token={$csrfToken}"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+							<a title="{lng p="sendmail"}" target="_top" href="{$selfurl}email.compose.php?toGroup={$groupID}{$sessionUrlSuffix}"><i class="fa fa-envelope-open-o" aria-hidden="true"></i></a>
+							<a title="{lng p="export"}" target="_top" href="{$selfurl}organizer.addressbook.php?action=groups&do=export&id={$groupID}{$sessionUrlSuffix}"><i class="fa fa-address-card-o" aria-hidden="true"></i></a>
+							<a title="{lng p="delete"}" onclick="return(confirm('{lng p="realdel"}'))" href="{$selfurl}organizer.addressbook.php?action=groups&do=delete&id={$groupID}{$sessionUrlSuffix}&csrf_token={$csrfToken}"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
 						</div>
 					</div>
 				{/foreach}

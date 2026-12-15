@@ -47,22 +47,22 @@
 		<th width="50"><i class="fa fa-envelope"></i></th>
 		<th width="20%">
 		{if $folderID!=-2}
-			<a href="email.php?folder={$folderID}&sort=von&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="from"}</a>
+			<a href="{$selfurl}email.php?folder={$folderID}&sort=von&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="from"}</a>
 			{if $sortColumn=='von'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		{else}
-			<a href="email.php?folder={$folderID}&sort=an&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="to"}</a>
+			<a href="{$selfurl}email.php?folder={$folderID}&sort=an&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="to"}</a>
 			{if $sortColumn=='an'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		{/if}</th>
 		<th>
-			<a href="email.php?folder={$folderID}&sort=betreff&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="subject"}</a>
+			<a href="{$selfurl}email.php?folder={$folderID}&sort=betreff&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="subject"}</a>
 			{if $sortColumn=='betreff'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		</th>
 		<th width="130">
-			<a href="email.php?folder={$folderID}&sort=fetched&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="date"}</a>
+			<a href="{$selfurl}email.php?folder={$folderID}&sort=fetched&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="date"}</a>
 			{if $sortColumn=='fetched'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		</th>
 		<th width="65">
-			<a href="email.php?folder={$folderID}&sort=size&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="size"}</a>
+			<a href="{$selfurl}email.php?folder={$folderID}&sort=size&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="size"}</a>
 			{if $sortColumn=='size'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		</th>
 		<th width="70">&nbsp;</th>
@@ -131,7 +131,7 @@
 		<td class="bm-mail-col-actions" nowrap="nowrap">
 			<a href="{sessionurl file='email.read.php' params="id={$mailID}"}"><i class="fa fa-envelope-open-o" aria-hidden="true"></i></a>
 			<a href="javascript:void(0);" onclick="currentSID='{$sid}';currentID={$mailID};currentSortColumn='{$sortColumn}';showMailMenu(event);"><i class="fa fa-bars" aria-hidden="true"></i></a>
-			<a href="email.php?do=deleteMail&id={$mailID}&{$folderString}{$sessionUrlSuffix}&csrf_token={$csrfToken}"{if $folderID==-5} onclick="return(confirm('{lng p="realdel"}'));"{/if}><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+			<a href="{$selfurl}email.php?do=deleteMail&id={$mailID}&{$folderString}{$sessionUrlSuffix}&csrf_token={$csrfToken}"{if $folderID==-5} onclick="return(confirm('{lng p="realdel"}'));"{/if}><i class="fa fa-trash-o" aria-hidden="true"></i></a>
 		</td>
 	</tr>
 	{/if}

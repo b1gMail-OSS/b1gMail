@@ -9,7 +9,7 @@
 	<meta http-equiv="content-type" content="text/html; charset={$charset}" />
 
 	<!-- links -->
-	<link rel="shortcut icon" type="image/png" href="res/favicon.png" />
+	<link rel="shortcut icon" type="image/png" href="{$selfurl}res/favicon.png" />
 	<link href="{$tpldir}style/loggedin.css" rel="stylesheet" type="text/css" />
 	<link href="{$tpldir}style/dtree.css" rel="stylesheet" type="text/css" />
 
@@ -22,9 +22,9 @@
 	<script src="{sessionurl file='clientlang.php'}" type="text/javascript"></script>
 	<script src="{$tpldir}js/common.js" type="text/javascript"></script>
 	<script src="{$tpldir}js/loggedin.js" type="text/javascript"></script>
-	<script src="clientlib/dtree.js" type="text/javascript"></script>
-	<script src="clientlib/overlay.js" type="text/javascript"></script>
-	<script src="clientlib/autocomplete.js" type="text/javascript"></script>
+	<script src="{$selfurl}clientlib/dtree.js" type="text/javascript"></script>
+	<script src="{$selfurl}clientlib/overlay.js" type="text/javascript"></script>
+	<script src="{$selfurl}clientlib/autocomplete.js" type="text/javascript"></script>
 
 	<base target="_top" />
 </head>
@@ -43,13 +43,13 @@
 		<tr>
 			{if !$mail.id}
 			<td class="{if $mailID==$mail.id}listTableTDActiveH{else}{$class}{/if}" colspan="3">
-				<img src="res/dummy.gif" border="0" width="{$mail.level*16}" height="1" alt="" />
+				<img src="{$selfurl}res/dummy.gif" border="0" width="{$mail.level*16}" height="1" alt="" />
 				<img src="{$tpldir}images/li/mail_markunread.png" width="16" height="16" border="0" alt="" align="absmiddle" />
 				<span style="color:#666666;">{lng p="unknownmessage"}</font>
 			</td>
 			{else}
 			<td class="{if $mailID==$mail.id}listTableTDActiveH{else}{$class}{/if}" nowrap="nowrap" style="text-overflow:ellipsis;overflow:hidden;">
-				<img src="res/dummy.gif" border="0" width="{$mail.level*16}" height="1" alt="" />
+				<img src="{$selfurl}res/dummy.gif" border="0" width="{$mail.level*16}" height="1" alt="" />
 				{if $mail.id!=$mailID}<a href="{sessionurl file='email.read.php' params="id={$mail.id}&openConversationView=true"}">{/if}
 					<img src="{$tpldir}images/li/mail_mark{if $mail.id!=$mailID}un{/if}read.png" width="16" height="16" border="0" alt="" align="absmiddle" />
 					{text value=$mail.subject}

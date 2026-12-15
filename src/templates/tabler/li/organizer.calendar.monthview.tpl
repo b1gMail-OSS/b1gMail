@@ -30,7 +30,7 @@
 			<tr class="bm-organizer-month-week">
 				{assign var=i value=0}{foreach from=$days item=day key=dayKey}{if !$day}<td class="bm-organizer-month-cell bm-organizer-month-cell-empty"></td>{else}
 				<td valign="top" class="monthCell{if $day.today}Today{/if} bm-organizer-month-cell" data-day-timestamp="{$day.dayStart}">
-					<div class="monthCellDay bm-organizer-month-day" style="{if $day.today}font-weight:bold;{/if}" onclick="document.location.href='organizer.calendar.php?view=day&date={$day.dayStart}{$sessionUrlSuffix}';">{$day.day}</div>
+					<div class="monthCellDay bm-organizer-month-day" style="{if $day.today}font-weight:bold;{/if}" onclick="document.location.href='{$selfurl}organizer.calendar.php?view=day&date={$day.dayStart}{$sessionUrlSuffix}';">{$day.day}</div>
 					{foreach from=$day.dates item=date}
 					<div class="monthDate_{$date.displayColor} bm-organizer-month-event" onclick="showCalendarDate({$date.id}, {$date.startdate}, {$date.enddate}, false)">
 						{if $date.startdate<$day.dayStart}&lt;{/if}

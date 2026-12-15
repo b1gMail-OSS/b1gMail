@@ -812,6 +812,9 @@ function bmMailOverlayParentRedirect($url)
 {
     global $currentCharset;
 
+    // the parent page may sit below a nested pretty URL
+    $url = SessionUrl($url);
+
     header('Content-Type: text/html; charset=' . $currentCharset);
     echo '<!DOCTYPE html><html><head><meta charset="' . htmlspecialchars($currentCharset, ENT_QUOTES, 'UTF-8') . '"></head><body><script>' . "\n";
     echo 'var u=' . json_encode($url) . ';' . "\n";
