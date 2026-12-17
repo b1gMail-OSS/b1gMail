@@ -370,13 +370,46 @@ function LoadTbxConfigDescriptors()
 }
 
 /**
+ * block the address of a user and its aliases on own domains for new registrations.
+ *
+ * @param int    $userID
+ * @param string $userMail
+ */
+function LockUserAddresses($userID, $userMail)
+{
+    global $db;
+
+    if (!class_exists('BMUser')) {
+        include_once B1GMAIL_DIR.'serverlib/user.class.php';
+    }
+
+    $addresses = [$userMail];
+    $domains   = array_map('strtolower', GetDomainList());
+    // only confirmed recipient aliases belong to the user, sender aliases may name other addresses
+    $res = $db->Query('SELECT `email` FROM {pre}aliase WHERE `user`=? AND (`type`&?)!=0 AND (`type`&?)=0',
+        $userID,
+        ALIAS_RECIPIENT,
+        ALIAS_PENDING);
+    while ($row = $res->FetchArray(MYSQLI_NUM)) {
+        if (in_array(strtolower(substr(strrchr($row[0], '@'), 1)), $domains)) {
+            $addresses[] = $row[0];
+        }
+    }
+    $res->Free();
+
+    foreach ($addresses as $address) {
+        BMUser::LockAddress($address);
+    }
+}
+
+/**
  * delete an user and associated data.
  *
  * @param int $userID
  */
 function DeleteUser($userID, $qAddAND = '')
 {
-    global $db;
+    global $db, $bm_prefs;
 
     if ($userID <= 0) {
         return false;
@@ -390,6 +423,11 @@ function DeleteUser($userID, $qAddAND = '')
     }
     list($userMail) = $res->FetchArray(MYSQLI_NUM);
     $res->Free();
+
+    // nobody may register the address or an alias of the user again
+    if (($bm_prefs['lock_deleted_addresses'] ?? 'no') == 'yes') {
+        LockUserAddresses($userID, $userMail);
+    }
 
     // module handler
     ModuleFunction('OnDeleteUser', [$userID]);
