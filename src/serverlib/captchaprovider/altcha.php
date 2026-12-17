@@ -18,6 +18,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  *
  * Widget: ALTCHA 3.2.2 (MIT), src/clientlib/altcha/altcha.js
+ * Translations from the same package: src/clientlib/altcha/i18n/
  * https://altcha.org/
  */
 
@@ -27,7 +28,8 @@ if(!defined('B1GMAIL_INIT'))
 class BMCaptchaProvider_ALTCHA extends BMAbstractCaptchaProvider
 {
 	const CHALLENGE_TTL = 600;
-	const WIDGET_JS = 'clientlib/altcha/altcha.js';
+	const WIDGET_JS     = 'clientlib/altcha/altcha.js';
+	const I18N_DIR      = 'clientlib/altcha/i18n/';
 
 	public function isAvailable()
 	{
@@ -96,13 +98,20 @@ class BMCaptchaProvider_ALTCHA extends BMAbstractCaptchaProvider
 		$langMap = array(
 			'deutsch'	=> 'de',
 			'english'	=> 'en',
-			'francais'	=> 'fr',
+			'francais'	=> 'fr-fr',
 		);
 		$lang = 'en';
 		if(isset($currentLanguage) && isset($langMap[$currentLanguage]))
 			$lang = $langMap[$currentLanguage];
 
+		// the widget itself only knows English, other languages are loaded after it
+		$i18nJs   = '';
+		$i18nFile = B1GMAIL_DIR . self::I18N_DIR . $lang . '.js';
+		if($lang !== 'en' && is_file($i18nFile))
+			$i18nJs = '<script type="module" src="' . HTMLFormat($base . '/' . self::I18N_DIR . $lang . '.js?' . filemtime($i18nFile)) . '"></script>';
+
 		return '<script type="module" src="' . HTMLFormat($jsUrl) . '"></script>'
+			. $i18nJs
 			. '<altcha-widget'
 			. ' challenge="' . HTMLFormat($challenge) . '"'
 			. ' language="' . HTMLFormat($lang) . '"'
