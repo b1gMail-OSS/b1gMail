@@ -276,6 +276,15 @@ class BMMailProcessor
 		if($this->disableBounces)
 			return;
 
+		// a blocked mail is dropped without notice: its sender is mostly forged,
+		// a notification would go to an uninvolved address (backscatter)
+		foreach($recipientErrors as $recipientAddress=>$recipientResult)
+			if($recipientResult == RECEIVE_RESULT_BLOCKED)
+				unset($recipientErrors[$recipientAddress]);
+		if($storeResult == RECEIVE_RESULT_BLOCKED
+			|| ($storeResult == STORE_RESULT_OK && count($recipientErrors) == 0))
+			return;
+
 		$errorTable = array(
 			STORE_RESULT_OK
 				=> 'The message was not delivered to one or more recipients.',
