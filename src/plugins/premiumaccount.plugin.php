@@ -2932,7 +2932,7 @@ class PremiumAccountPlugin extends BMPlugin
 	// smarty callbacks
 	//
 	//
-	private function _smartyPaccFormatField($params, &$smarty)
+	public function _smartyPaccFormatField($params, &$smarty)
 	{
 		global $lang_user, $bm_prefs, $plugins, $userRow;
 
