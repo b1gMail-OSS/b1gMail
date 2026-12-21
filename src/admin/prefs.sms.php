@@ -132,14 +132,15 @@ else if($_REQUEST['action'] == 'gateways')
 		}
 
 		// add?
-		if(isset($_REQUEST['add']))
+		if(isset($_REQUEST['add']) && IsPOSTRequest())
 		{
+			// Input Validation - trim all string parameters
 			$db->Query('INSERT INTO {pre}smsgateways(titel,getstring,success,`user`,`pass`) VALUES(?,?,?,?,?)',
-				$_REQUEST['titel'],
-				$_REQUEST['getstring'],
-				$_REQUEST['success'],
-				$_REQUEST['user'],
-				$_REQUEST['pass']);
+				trim($_REQUEST['titel'] ?? ''),
+				trim($_REQUEST['getstring'] ?? ''),
+				trim($_REQUEST['success'] ?? ''),
+				trim($_REQUEST['user'] ?? ''),
+				trim($_REQUEST['pass'] ?? ''));
 		}
 
 		// fetch
@@ -167,20 +168,21 @@ else if($_REQUEST['action'] == 'gateways')
 		// save?
 		if(isset($_REQUEST['save']))
 		{
+			// Input Validation
 			$db->Query('UPDATE {pre}smsgateways SET titel=?, getstring=?, success=?, `user`=?, `pass`=? WHERE id=?',
-				$_REQUEST['titel'],
-				$_REQUEST['getstring'],
-				$_REQUEST['success'],
-				$_REQUEST['user'],
-				$_REQUEST['pass'],
-				$_REQUEST['id']);
+				trim($_REQUEST['titel'] ?? ''),
+				trim($_REQUEST['getstring'] ?? ''),
+				trim($_REQUEST['success'] ?? ''),
+				trim($_REQUEST['user'] ?? ''),
+				trim($_REQUEST['pass'] ?? ''),
+				(int) $_REQUEST['id']);
 			header('Location: prefs.sms.php?action=gateways&sid=' . session_id());
 			exit();
 		}
 
 		// fetch
 		$res = $db->Query('SELECT id,titel,getstring,success,`user`,`pass` FROM {pre}smsgateways WHERE id=?',
-			$_REQUEST['id']);
+			(int) $_REQUEST['id']);
 		$gateway = $res->FetchArray(MYSQLI_ASSOC);
 		$res->Free();
 
@@ -244,20 +246,21 @@ else if($_REQUEST['action'] == 'types')
 		}
 
 		// add?
-		if(isset($_REQUEST['add']))
+		if(isset($_REQUEST['add']) && IsPOSTRequest())
 		{
 			$res = $db->Query('SELECT COUNT(*) FROM {pre}smstypen WHERE std=1');
 			list($stdCount) = $res->FetchArray();
 			$res->Free();
 
+			// Input Validation
 			$db->Query('INSERT INTO {pre}smstypen(titel,typ,price,gateway,std,flags,maxlength) VALUES(?,?,?,?,?,?,?)',
-				$_REQUEST['titel'],
-				$_REQUEST['typ'],
-				$_REQUEST['price'],
-				$_REQUEST['gateway'],
+				trim($_REQUEST['titel'] ?? ''),
+				trim($_REQUEST['typ'] ?? ''),
+				(int) $_REQUEST['price'],
+				(int)($_REQUEST['gateway'] ?? 0),
 				$stdCount == 0 ? 1 : 0,
 				isset($_REQUEST['flags']) ? array_sum(array_keys($_REQUEST['flags'])) : 0,
-				(int)$_REQUEST['maxlength']);
+				max(0, (int)($_REQUEST['maxlength'] ?? 160)));
 		}
 
 		// fetch
@@ -282,23 +285,24 @@ else if($_REQUEST['action'] == 'types')
 			&& isset($_REQUEST['id']))
 	{
 		// save?
-		if(isset($_REQUEST['save']))
+		if(isset($_REQUEST['save']) && IsPOSTRequest())
 		{
+			// Input Validation
 			$db->Query('UPDATE {pre}smstypen SET titel=?, typ=?, price=?, gateway=?, flags=?, maxlength=? WHERE id=?',
-				$_REQUEST['titel'],
-				$_REQUEST['typ'],
-				$_REQUEST['price'],
-				$_REQUEST['gateway'],
+				trim($_REQUEST['titel'] ?? ''),
+				trim($_REQUEST['typ'] ?? ''),
+				(int) $_REQUEST['price'],
+				(int)($_REQUEST['gateway'] ?? 0),
 				isset($_REQUEST['flags']) ? array_sum(array_keys($_REQUEST['flags'])) : 0,
-				(int)$_REQUEST['maxlength'],
-				$_REQUEST['id']);
+				max(0, (int)($_REQUEST['maxlength'] ?? 160)),
+				(int) $_REQUEST['id']);
 			header('Location: prefs.sms.php?action=types&sid=' . session_id());
 			exit();
 		}
 
 		// fetch
 		$res = $db->Query('SELECT id,titel,typ,std,price,gateway,flags,maxlength FROM {pre}smstypen WHERE id=?',
-			$_REQUEST['id']);
+			(int) $_REQUEST['id']);
 		$type = $res->FetchArray(MYSQLI_ASSOC);
 		$res->Free();
 
