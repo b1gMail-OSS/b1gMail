@@ -1023,7 +1023,7 @@ else if($_REQUEST['action'] == 'readCertMail'
 		if(isset($textParts['html']))
 		{
 			$textMode = 'html';
-			$text = $textParts['html'];
+			$text = formatEMailHTMLText($textParts['html'], false);
 		}
 		else if(isset($textParts['text']))
 		{
@@ -1088,8 +1088,8 @@ else if($_REQUEST['action'] == 'readCertMail'
 		$tpl->assign('flags', 				$mail->flags);
 		$tpl->assign('date',				$mail->date);
 		$tpl->assign('priority', 			(int)$mail->priority);
-		$tpl->assign('text', 				$text);
-		$tpl->assign('textMode', 			$textMode);
+		$tpl->assign('text', 				$text);  // TODO: Check, maybe never used?
+		$tpl->assign('textMode', 			$textMode);  // TODO: Check, maybe never used?
 		$tpl->assign('attachments', 		$attachments);
 		$tpl->assign('page', 				'nli/certmail.read.tpl');
 	}

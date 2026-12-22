@@ -498,7 +498,7 @@ else if($_REQUEST['action'] == 'attachedMail'
 				&& ($userRow['soforthtml'] == 'yes' || isset($_REQUEST['htmlView'])))
 			{
 				$textMode = 'html';
-				$text = $textParts['html'];
+				formatEMailHTMLText($textParts['html'], false);
 			}
 			else if(isset($textParts['text']))
 			{
@@ -508,7 +508,7 @@ else if($_REQUEST['action'] == 'attachedMail'
 			else if(isset($textParts['html']) && $userRow['soforthtml'] == 'no')
 			{
 				$textMode = 'text';
-				$text = htmlToText($textParts['html']);
+				$text = formatEMailText(htmlToText($textParts['html']));
 			}
 			else
 			{
