@@ -66,6 +66,7 @@
 							<input class="form-check-input" type="checkbox" name="perms[{$permName}]" value="1" id="perm_{$permName}"{if isset($admin.perms.$permName) &&  $admin.perms.$permName} checked="checked"{/if}>
 							<span class="form-check-label">{$permTitle}</span>
 						</label>
+					{/foreach}
 				</div>
 			</div>
 			<div class="col-md-6">
