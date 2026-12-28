@@ -133,6 +133,22 @@ if($_REQUEST['action'] == 'compose')
 		$reference = $action . ':' . $sourceID;
 		$sourceMail	= $mailbox->GetMail($sourceID);
 
+		// source mail gone? (each auto-save replaces the draft, so a reload of the compose page asks for the old one)
+		if($sourceMail === false)
+		{
+			if($action == 'redirect')
+				$tpl->assign('otherButton', array(
+					'caption'	=> $lang_user['drafts'],
+					'href'		=> SessionUrl('email.php?folder=' . FOLDER_DRAFTS)
+				));
+			$tpl->assign('msg', $lang_user[$action == 'redirect' ? 'draftgone' : 'sourcemailgone']);
+			$tpl->assign('backLink', SessionUrl('email.php'));
+			$tpl->assign('pageTitle', $lang_user['sendmail']);
+			$tpl->assign('pageContent', 'li/error.tpl');
+			$tpl->display('li/index.tpl');
+			exit();
+		}
+
 		// get text part
 		$textParts = $sourceMail->GetTextParts();
 		if(isset($textParts['html'])
