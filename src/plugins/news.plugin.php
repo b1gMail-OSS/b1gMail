@@ -41,7 +41,7 @@ class NewsPlugin extends BMPlugin
 
         $this->admin_pages = true;
         $this->admin_page_title = 'News';
-        $this->admin_page_icon = 'news_icon.png';
+        $this->admin_page_icon = 'ti-news';
     }
 
     public function RegisterRoutes()

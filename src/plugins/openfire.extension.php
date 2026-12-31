@@ -36,7 +36,7 @@ class modopenfire extends BMPlugin
 
 		$this->admin_pages		= true;
 		$this->admin_page_title	= 'Openfire-Integration';
-		$this->admin_page_icon	= 'openfire_icon.png';
+		$this->admin_page_icon	= 'ti-message-2';
 	}
 
 	public function Install()

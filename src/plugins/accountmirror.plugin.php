@@ -42,7 +42,7 @@ class AccountMirror extends BMPlugin
 
 		$this->admin_pages			= true;
 		$this->admin_page_title		= 'Account Mirror';
-		$this->admin_page_icon		= 'accountmirror_logo.png';
+		$this->admin_page_icon		= 'ti-user-share';
 	}
 
 	function OnReadLang(&$lang_user, &$lang_client, &$lang_custom, &$lang_admin, $lang)

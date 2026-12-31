@@ -67,7 +67,7 @@ class PremiumAccountPlugin extends BMPlugin
 		// admin pages
 		$this->admin_pages			= true;
 		$this->admin_page_title		= 'PremiumAccount';
-		$this->admin_page_icon		= 'pacc_logo16.png';
+		$this->admin_page_icon		= 'ti-crown';
 		$this->admin_route_slug		= 'premiumaccount';
 	}
 

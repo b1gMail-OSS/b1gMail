@@ -46,7 +46,7 @@ class B1GMailSearchProvider extends BMPlugin
 		// admin pages
 		$this->admin_pages			= true;
 		$this->admin_page_title		= $lang_admin['searchprovider'];
-		$this->admin_page_icon		= 'search32.png';
+		$this->admin_page_icon		= 'ti-search';
 		$this->admin_route_slug		= 'searchprovider';
 	}
 

@@ -198,7 +198,7 @@ class FaxPlugin extends BMPlugin
 		// admin pages
 		$this->admin_pages			= true;
 		$this->admin_page_title		= 'Fax';
-		$this->admin_page_icon		= 'modfax_logo.png';
+		$this->admin_page_icon		= 'ti-printer';
 
 		// group option
 		$this->RegisterGroupOption('fax', FIELD_CHECKBOX, 'Fax?', '', false);
