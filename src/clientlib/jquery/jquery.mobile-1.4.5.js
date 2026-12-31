@@ -13928,13 +13928,14 @@ $.widget( "mobile.table", $.mobile.table, {
 	},
 
 	_addLabels: function( cells, label, contents ) {
+		var safeContents = contents;
 		if ( contents.length === 1 && contents[ 0 ].nodeName.toLowerCase() === "abbr" ) {
-			contents = contents.eq( 0 ).attr( "title" );
+			safeContents = document.createTextNode( contents.eq( 0 ).attr( "title" ) || "" );
 		}
 		// .not fixes #6006
 		cells
 			.not( ":has(b." + label + ")" )
-				.prepend( $( "<b class='" + label + "'></b>" ).append( contents ) );
+				.prepend( $( "<b class='" + label + "'></b>" ).append( safeContents ) );
 	}
 });
 
