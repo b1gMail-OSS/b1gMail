@@ -831,6 +831,31 @@ function webdiskCloseUploadModal()
 	window.setTimeout(webdiskCleanupModalBackdrops, 50);
 }
 
+// switchWebdiskFolder() drops the dialog instance: a dialog still open then could no longer be closed
+function webdiskCloseUploadModalThen(callback)
+{
+	var el   = EBID('webdiskUploadModal');
+	var done = false;
+	var run  = function()
+	{
+		if(done)
+			return;
+		done = true;
+		callback();
+	};
+
+	if(!el || !el.classList.contains('show'))
+	{
+		webdiskCleanupModalBackdrops();
+		run();
+		return;
+	}
+
+	el.addEventListener('hidden.bs.modal', run, { once: true });
+	window.setTimeout(run, 1000);
+	webdiskCloseUploadModal();
+}
+
 function webdiskBindUploadModalClose(modalEl)
 {
 	var closeBtn = EBID('webdiskUploadClose') || (modalEl && modalEl.querySelector('.modal-header .btn-close'));
@@ -965,17 +990,21 @@ function webdiskInitUploadModalDnD()
 {
 	var zone = EBID('wdUploadModalDnD');
 
-	if(!zone || _webdiskUploadModalDnDInited)
+	// once per element: the dialog survives a folder switch, a second init would upload every file twice
+	if(!zone || zone.dataset.wdDnDBound)
 		return;
 
+	zone.dataset.wdDnDBound      = '1';
 	_webdiskUploadModalDnDInited = true;
 
 	initDnDUpload(zone,
 		'webdisk.php?action=dndUpload',
 		function()
 		{
-			webdiskCleanupModalBackdrops();
-			switchWebdiskFolder(currentWebdiskFolderID);
+			webdiskCloseUploadModalThen(function()
+			{
+				switchWebdiskFolder(currentWebdiskFolderID);
+			});
 		},
 		webdiskDnDFileDone,
 		function()
@@ -1266,7 +1295,9 @@ function reloadWebdiskFolderList()
 			{
 				if(http.readyState == 4 && http.responseText.length > 10 && http.responseText.indexOf('var') >= 0)
 				{
-					eval(http.responseText);
+					// global eval: a direct eval would declare webdisk_d and the tree functions
+					// inside this callback only, and the tree would be built from the old list
+					(0, eval)(http.responseText);
 					initWebdiskFolderTree();
 				}
 			});
