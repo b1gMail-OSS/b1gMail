@@ -406,6 +406,8 @@ $lang_user['sharedfolders']            = 'Dossiers partagés';
 $lang_user['years']                    = 'année(s)';
 $lang_user['loaddraft']                = 'Charger le brouillon';
 $lang_user['drafttext']                = 'Voulez-vous charger le brouillon enregistré automatiquement de votre dernier courrier électronique?';
+$lang_user['draftgone']                = 'Cette version de votre brouillon n\'existe plus. Veuillez vérifier si une version plus récente se trouve dans le dossier "Brouillons".';
+$lang_user['sourcemailgone']           = 'L\'e-mail auquel vous souhaitez répondre ou que vous souhaitez transférer n\'existe plus.';
 $lang_user['exceededsendlimit']        = 'L\'envoi de cet email dépasserait votre limite de %d email(s) tous les %d minute(s). Votre email n\'a pas pu être envoyé.';
 $lang_user['bynotify']                 = 'par notification';
 

@@ -394,6 +394,8 @@ $lang_user['sharedfolders']                 = 'Shared folders';
 $lang_user['years']                         = 'year(s)';
 $lang_user['loaddraft']                     = 'Load draft';
 $lang_user['drafttext']                     = 'Do you want to load the auto-saved draft of your last email?';
+$lang_user['draftgone']                     = 'This version of your draft no longer exists. Please check the "Drafts" folder for a newer one.';
+$lang_user['sourcemailgone']                = 'The email you want to reply to or forward no longer exists.';
 $lang_user['exceededsendlimit']             = 'Sending this email would exceed your limit of %d email(s) in %d minute(s). Your email could not be sent.';
 $lang_user['bynotify']                      = 'by notification';
 
