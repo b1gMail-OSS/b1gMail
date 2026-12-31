@@ -645,13 +645,42 @@ function invertSelection2(form, prefix, suffix)
     }
 }
 
+function _isSafeNavigationURL(url)
+{
+    if(!url || url.length < 1)
+        return false;
+
+    var trimmed = url.replace(/^\s+|\s+$/g, '');
+    if(trimmed.length < 1)
+        return false;
+
+    // Allow relative URLs and anchors/query targets.
+    if(trimmed.charAt(0) == '/' || trimmed.charAt(0) == '?' || trimmed.charAt(0) == '#')
+        return true;
+
+    // If a scheme is present, allow only http/https.
+    if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed))
+    {
+        var a = document.createElement('a');
+        a.href = trimmed;
+        return a.protocol == 'http:' || a.protocol == 'https:';
+    }
+
+    // Other non-schemed relative paths are allowed.
+    return true;
+}
+
 function executeAction(f)
 {
     var url = EBID(f).value;
     if(url && url.length>1)
         if(url.substring(0, 6) == 'popup;')
-            window.open(url.substring(6));
-        else
+        {
+            var popupUrl = url.substring(6);
+            if(_isSafeNavigationURL(popupUrl))
+                window.open(popupUrl);
+        }
+        else if(_isSafeNavigationURL(url))
             document.location.href = url;
 }
 
