@@ -65,7 +65,6 @@ function htmlEditor(textareaID)
         textVersion = textVersion.replace(/\<br\/\>/gi, "\n");
         textVersion = textVersion.replace(/\<br \/\>/gi, "\n");
         textVersion = textVersion.replace(/\<\/div\>/gi, "\n");
-        textVersion = textVersion.replace(/\&amp\;/gi, "&");
         textVersion = textVersion.replace(/\&quot\;/gi, "\"");
         textVersion = textVersion.replace(/\&uuml\;/gi, "ue");
         textVersion = textVersion.replace(/\&ouml\;/gi, "oe");
@@ -108,6 +107,7 @@ function htmlEditor(textareaID)
 
         textVersion = textVersion.replace(/\&lt\;/gi, "<");
         textVersion = textVersion.replace(/\&gt\;/gi, ">");
+        textVersion = textVersion.replace(/\&amp\;/gi, "&");
 
         return(textVersion);
 	}
