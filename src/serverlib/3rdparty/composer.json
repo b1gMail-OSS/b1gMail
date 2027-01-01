@@ -1,6 +1,5 @@
 {
   "require": {
-    "setasign/fpdf": "^1.9",
     "setasign/fpdi": "^2.6",
     "smarty/smarty": "^5.9",
     "mnsami/composer-custom-directory-installer": "^2.1"
