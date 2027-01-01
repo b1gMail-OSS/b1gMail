@@ -366,7 +366,7 @@ function generateAddressString(addresses)
 	{
 		var addr = addresses[i];
 		if(addr != null && addr[0] != '' && addr[0] != ' - ')
-			ret += ', "' + addr[0].replace('"', '') + '" <' + (addr[1] == ' - ' ? addr[2] : addr[1]) + '>';
+			ret += ', "' + addr[0].replace(/"/g, '') + '" <' + (addr[1] == ' - ' ? addr[2] : addr[1]) + '>';
 		else if(addr != null)
 			ret += ', <' + (addr[1] == ' - ' ? addr[2] : addr[1]) + '>';
 	}
