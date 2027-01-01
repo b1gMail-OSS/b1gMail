@@ -3,5 +3,8 @@
     "setasign/fpdi": "^2.6",
     "setasign/fpdf": "^1.8",
     "smarty/smarty": "^5.9"
+  },
+  "config": {
+    "vendor-dir": "."
   }
 }
