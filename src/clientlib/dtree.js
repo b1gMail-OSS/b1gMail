@@ -73,23 +73,26 @@ function dTree(objName) {
 
 	}
 
+	// images in res/ of the installation: a plain relative path breaks below pretty URLs like /mail/inbox
+	var resDir = (typeof tplDir != 'undefined' ? tplDir + '../../' : '') + 'res/';
+
 	this.icon = {
 
-		root				: 'res/empty.gif',
+		root				: resDir + 'empty.gif',
 
-		folder			: 'res/folder.gif',
+		folder			: resDir + 'folder.gif',
 
-		folderOpen	: 'res/folderopen.gif',
+		folderOpen	: resDir + 'folderopen.gif',
 
-		node				: 'res/page.gif',
+		node				: resDir + 'page.gif',
 
-		empty				: 'res/empty.gif',
+		empty				: resDir + 'empty.gif',
 
-		line				: 'res/empty.gif',
+		line				: resDir + 'empty.gif',
 
-		join				: 'res/empty.gif',
+		join				: resDir + 'empty.gif',
 
-		joinBottom	: 'res/empty.gif',
+		joinBottom	: resDir + 'empty.gif',
 
 		plus				: 'fa fa-caret-right',
 

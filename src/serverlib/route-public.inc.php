@@ -816,6 +816,29 @@ function RouteMatchLiPath(array $segments)
 }
 
 /**
+ * A relative link like "email.compose.php?to=..." on a nested pretty URL
+ * (/email/read/123) arrives as /email/read/email.compose.php. Run the named
+ * script instead of the script of the section; it is reachable directly anyway.
+ *
+ * @param array<int, string> $segments
+ * @return array{script: string, params: array<string, string>}|null
+ */
+function RouteMatchNestedScript(array $segments)
+{
+	if(count($segments) < 2)
+		return null;
+
+	$script = $segments[count($segments) - 1];
+	if(!preg_match('/^[a-z0-9_-]+(\.[a-z0-9_-]+)*\.php$/', $script) || $script === 'app.php')
+		return null;
+
+	if(!is_file(RouteRootDir() . $script))
+		return null;
+
+	return array('script' => $script, 'params' => array());
+}
+
+/**
  * @param array<int, string> $segments
  * @return array{script: string, params: array<string, string>}|null
  */
@@ -908,6 +931,10 @@ function RouteMatchPublicPath($publicPath)
 		return $nli[$publicPath];
 
 	$match = RouteRunMatchers($segments);
+	if($match !== null)
+		return $match;
+
+	$match = RouteMatchNestedScript($segments);
 	if($match !== null)
 		return $match;
 

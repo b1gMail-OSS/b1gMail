@@ -2,7 +2,7 @@
 
 {if !$webdiskReadonly|default:false}
 <div class="sidebarHeading">{lng p="createfolder"}</div>
-<form action="webdisk.php?action=createFolder&folder={$folderID}{$sessionUrlSuffix}&csrf_token={$csrfToken}" method="post" onsubmit="return webdiskCreateFolder();" class="bm-webdisk-create-folder-form">
+<form action="{$selfurl}webdisk.php?action=createFolder&folder={$folderID}{$sessionUrlSuffix}&csrf_token={$csrfToken}" method="post" onsubmit="return webdiskCreateFolder();" class="bm-webdisk-create-folder-form">
 	{csrffield}
 	<div class="input-group input-group-sm">
 		<span class="input-group-text"><i class="ti ti-folder-plus icon icon-sm" aria-hidden="true"></i></span>

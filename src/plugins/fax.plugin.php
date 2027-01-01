@@ -1416,7 +1416,7 @@ class FaxPlugin extends BMPlugin
 					$tpl->assign('accBalance', 	$thisUser->GetBalance());
 					$tpl->assign('title', 		$lang_user['modfax_send']);
 					$tpl->assign('msg', 		$lang_user['modfax_sent']);
-					$tpl->assign('backLink', 	'start.php?action=faxPlugin');
+					$tpl->assign('backLink', 	SessionUrl('start.php?action=faxPlugin'));
 					$tpl->assign('pageContent', 'li/msg.tpl');
 				}
 				else
@@ -1461,7 +1461,7 @@ class FaxPlugin extends BMPlugin
 		{
 			$tpl->assign('title', 		$lang_user['modfax_browsepdf']);
 			$tpl->assign('text', 		$lang_user['modfax_browsetext']);
-			$tpl->assign('formAction', 	'start.php?action=faxPlugin&do2=uploadPDFFile&blockID=' . (int)$_REQUEST['blockID'] . '');
+			$tpl->assign('formAction', 	SessionUrl('start.php?action=faxPlugin&do2=uploadPDFFile&blockID=' . (int)$_REQUEST['blockID']));
 			$tpl->assign('fieldName', 	'pdfFile');
 			$tpl->display('li/dialog.openfile.tpl');
 		}

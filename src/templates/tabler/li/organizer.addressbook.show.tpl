@@ -27,7 +27,7 @@
 		{if $contact.email}
 		<tr>
 			<th>{lng p="email"}</th>
-			<td><a href="email.compose.php?to={$privEmailTo}{$sessionUrlSuffix}">{text value=$contact.email}</a></td>
+			<td><a href="{$selfurl}email.compose.php?to={$privEmailTo}{$sessionUrlSuffix}">{text value=$contact.email}</a></td>
 		</tr>
 		{/if}
 		{if $contact.tel}
@@ -62,7 +62,7 @@
 		{if $contact.work_email}
 		<tr class="bm-organizer-address-detail-section">
 			<th>{lng p="email"}</th>
-			<td><a href="email.compose.php?to={$workEmailTo}{$sessionUrlSuffix}">{text value=$contact.work_email}</a></td>
+			<td><a href="{$selfurl}email.compose.php?to={$workEmailTo}{$sessionUrlSuffix}">{text value=$contact.work_email}</a></td>
 		</tr>
 		{/if}
 		{if $contact.work_tel}

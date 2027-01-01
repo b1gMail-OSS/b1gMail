@@ -23,11 +23,11 @@
 	<tr>
 		<th class="listTableHead" width="20"><label class="form-check mb-0"><input type="checkbox" class="form-check-input" id="allChecker" onclick="checkAll(this.checked, document.forms.f1, 'group');" /></label></th>
 		<th class="listTableHead">
-			<a href="organizer.calendar.php?action=groups&sort=title&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="title"}</a>
+			<a href="{$selfurl}organizer.calendar.php?action=groups&sort=title&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="title"}</a>
 			{if $sortColumn=='title'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		</th>
 		<th class="listTableHead" width="120">
-			<a href="organizer.calendar.php?action=groups&sort=color&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="color"}</a>
+			<a href="{$selfurl}organizer.calendar.php?action=groups&sort=color&order={$sortOrderInv}{$sessionUrlSuffix}">{lng p="color"}</a>
 			{if $sortColumn=='color'}<i class="fa {$sortOrder}" aria-hidden="true"></i>{/if}
 		</th>
 		<th class="listTableHead" width="55">&nbsp;</th>
@@ -43,8 +43,8 @@
 		<td nowrap="nowrap" class="{if $sortColumn=='title'}listTableTDActive{else}{$class}{/if}">&nbsp;<a href="organizer.calendar.php?switchGroup={$groupID}{$sessionUrlSuffix}"><i class="fa fa-calendar-o" aria-hidden="true"></i> {text value=$group.title}</a></td>
 		<td class="{if $sortColumn=='color'}listTableTDActive{else}{$class}{/if}"><div class="calendarDate_{$group.color}" style="padding:0px;margin:0px;margin-left:5px;width:12px;height:12px;"></div></td>
 		<td class="{$class}" nowrap="nowrap">
-			<a href="organizer.calendar.php?action=groups&do=edit&id={$groupID}{$sessionUrlSuffix}"><i class="fa fa-pencil" aria-hidden="true"></i></a>
-			<a onclick="return confirm('{lng p="realdel"}');" href="organizer.calendar.php?action=groups&do=delete&id={$groupID}{$sessionUrlSuffix}&csrf_token={$csrfToken}"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
+			<a href="{$selfurl}organizer.calendar.php?action=groups&do=edit&id={$groupID}{$sessionUrlSuffix}"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+			<a onclick="return confirm('{lng p="realdel"}');" href="{$selfurl}organizer.calendar.php?action=groups&do=delete&id={$groupID}{$sessionUrlSuffix}&csrf_token={$csrfToken}"><i class="fa fa-trash-o" aria-hidden="true"></i></a>
 		</td>
 	</tr>
 	{/if}

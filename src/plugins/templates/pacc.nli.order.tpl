@@ -1,4 +1,4 @@
-<form action="index.php?action=paccPlaceOrder&id={$package.id}{$sessionUrlSuffixHtml}" method="post" onsubmit="submitSignupForm()">
+<form action="{$selfurl}index.php?action=paccPlaceOrder&id={$package.id}{$sessionUrlSuffixHtml}" method="post" onsubmit="submitSignupForm()">
 	{csrffield}
 <input type="hidden" name="userID" value="{$userID}" />
 <input type="hidden" name="userToken" value="{$userToken}" />

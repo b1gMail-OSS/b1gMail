@@ -186,7 +186,7 @@ else if($_REQUEST['action'] == 'sendSMS'
 			$tpl->assign('accBalance', $thisUser->GetBalance());
 			$tpl->assign('title', $lang_user['sendsms']);
 			$tpl->assign('msg', $lang_user['smssent']);
-			$tpl->assign('backLink', 'sms.php');
+			$tpl->assign('backLink', SessionUrl('sms.php'));
 			$tpl->assign('pageContent', 'li/msg.tpl');
 		}
 		else

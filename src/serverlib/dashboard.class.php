@@ -155,9 +155,9 @@ class BMDashboard
 
         if (in_array($widgetName, $allWidgets)
            && $plugins->getParam('widgetPrefs', $widgetName)) {
-            $tpl->assign('widgetPrefsURL', sprintf('start.php?action=showWidgetPrefs&name=%s&sid=%s',
+            $tpl->assign('widgetPrefsURL', SessionUrl(sprintf('start.php?action=showWidgetPrefs&name=%s&sid=%s',
                                                    $widgetName,
-                                                   session_id()));
+                                                   session_id())));
             $plugins->callFunction('renderWidgetPrefs', $widgetName);
         }
     }

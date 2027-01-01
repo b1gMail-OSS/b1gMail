@@ -150,7 +150,7 @@
 <!--
 function mailAttachmentImportContact(mailId, attachment, sid)
 {
-	var url = 'email.read.php?id=' + encodeURIComponent(mailId)
+	var url = '{$selfurl}email.read.php?id=' + encodeURIComponent(mailId)
 		+ '&action=importVCF&attachment=' + encodeURIComponent(attachment)
 		+ '&sid=' + encodeURIComponent(sid);
 
@@ -175,7 +175,7 @@ function mailAttachmentImportCalendar(mailId, attachment, sid)
 	if(btn)
 		btn.disabled = true;
 
-	url = 'email.read.php?id=' + encodeURIComponent(mailId)
+	url = '{$selfurl}email.read.php?id=' + encodeURIComponent(mailId)
 		+ '&action=importICS&attachment=' + encodeURIComponent(attachment)
 		+ '&ajax=1&sid=' + encodeURIComponent(sid);
 

@@ -2313,7 +2313,7 @@ class PremiumAccountPlugin extends BMPlugin
 		if($nli)
 		{
 			$token = isset($_REQUEST['userToken']) ? (string)$_REQUEST['userToken'] : '';
-			$url = 'index.php?action=paccCoupon&userID=' . (int)$userID . '&userToken=' . rawurlencode($token);
+			$url = BMMailInstallRootUrl() . 'index.php?action=paccCoupon&userID=' . (int)$userID . '&userToken=' . rawurlencode($token);
 		}
 		else
 			$url = SessionUrl('prefs.php?action=pacc_mod&do=couponQuote');

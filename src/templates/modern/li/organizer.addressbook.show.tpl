@@ -88,7 +88,7 @@
 		</tr>{/if}
 		{if $contact.web}<tr>
 			<th>{lng p="web"}</th>
-			<td><a target="_blank" href="deref.php?{text value=$contact.web}">{text value=$contact.web}</a></td>
+			<td><a target="_blank" href="{$selfurl}deref.php?{text value=$contact.web}">{text value=$contact.web}</a></td>
 		</tr>{/if}
 		{if $contact.kommentar}<tr>
 			<th>{lng p="notes"}</th>

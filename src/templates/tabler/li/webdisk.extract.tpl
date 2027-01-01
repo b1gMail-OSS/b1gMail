@@ -6,7 +6,7 @@
 </div>
 
 <div class="scrollContainer"><div class="pad">
-<form action="webdisk.php?action=doExtractFile&folder={$folder}&id={$id}{$sessionUrlSuffix}" method="post">
+<form action="{$selfurl}webdisk.php?action=doExtractFile&folder={$folder}&id={$id}{$sessionUrlSuffix}" method="post">
 	{csrffield}
 	<table class="listTable">
 		<tr>
@@ -20,7 +20,7 @@
 		<tr>
 			<td class="listTableLeft">{lng p="targetfolder"}:</td>
 			<td class="listTableRight">&nbsp;<i class="fa fa-folder-open-o" aria-hidden="true"></i>
-										&nbsp;<a href="webdisk.php?folder={$folder}{$sessionUrlSuffix}">{text value=$folderName}</a></td>
+										&nbsp;<a href="{$selfurl}webdisk.php?folder={$folder}{$sessionUrlSuffix}">{text value=$folderName}</a></td>
 		</tr>
 		<tr>
 			<td class="listTableLeft">{lng p="existingfiles"}:</td>

@@ -7,7 +7,7 @@
 
 <div class="scrollContainer"><div class="pad">
 
-<form name="f2" method="post" action="organizer.calendar.php?action=groups&do={if $group}save&id={$group.id}{else}add{/if}{$sessionUrlSuffix}" onsubmit="return(checkCalendarGroupForm(this));">
+<form name="f2" method="post" action="{$selfurl}organizer.calendar.php?action=groups&do={if $group}save&id={$group.id}{else}add{/if}{$sessionUrlSuffix}" onsubmit="return(checkCalendarGroupForm(this));">
 	{csrffield}
 	<table class="listTable">
 		<tr>

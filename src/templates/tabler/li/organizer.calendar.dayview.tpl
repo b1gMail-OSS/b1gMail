@@ -35,7 +35,7 @@
 			</tr>
 			</table>
 		</div>
-		<iframe class="calendarDayBody bm-organizer-calendar-frame" id="calendarDayBody" src="organizer.calendar.php?action=dayView&date={$theDate}{$sessionUrlSuffix}" frameborder="0" border="0"></iframe>
+		<iframe class="calendarDayBody bm-organizer-calendar-frame" id="calendarDayBody" src="{$selfurl}organizer.calendar.php?action=dayView&date={$theDate}{$sessionUrlSuffix}" frameborder="0" border="0"></iframe>
 	</div>
 
 	<script>

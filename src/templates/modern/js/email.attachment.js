@@ -153,7 +153,7 @@ function mailCalendarRsvp(partstat, card)
 	if(calEl && calEl.value)
 		url += '&calendar=' + encodeURIComponent(calEl.value);
 
-	xhr.open('GET', url, true);
+	xhr.open('GET', bmAppendSession(url), true);
 	xhr.onreadystatechange = function()
 	{
 		var data;

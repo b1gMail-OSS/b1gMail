@@ -133,7 +133,7 @@ class LogoutHinweis extends BMPlugin
 				$tpl->assign('title', $lang_user['logouthinweis_title']);
 				$tpl->assign('pageTitle', $lang_user['logouthinweis_title']);
 				$tpl->assign('msg', nl2br($lang_custom['loginhinweis_text']));
-				$tpl->assign('backLink', 'start.php');
+				$tpl->assign('backLink', SessionUrl('start.php'));
 				$tpl->assign('page', $this->_templatePath('logouthinweis.plugin.tpl'));
 				$tpl->display('nli/index.tpl');
 				exit();

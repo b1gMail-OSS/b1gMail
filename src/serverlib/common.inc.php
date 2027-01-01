@@ -2182,7 +2182,7 @@ function formatEMailText($in, $html = true)
 			function($matches)
 			{
 				$match = HTMLEntities($matches[0]);
-				return('<a target="_top" href="email.compose.php?to='.$match.'">'.$match.'</a>');
+				return('<a target="_top" href="'.BMMailInstallRootUrl().'email.compose.php?to='.$match.'">'.$match.'</a>');
 			},
 			$in);
 

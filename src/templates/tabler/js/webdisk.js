@@ -804,7 +804,7 @@ function webdiskSyncUploadModalTargetFolder()
 		? currentWebdiskFolderID
 		: 0;
 
-	form.action = 'webdisk.php?folder=' + folderId ;
+	form.action = bmAppendSession('webdisk.php?folder=' + folderId);
 }
 
 function webdiskCloseUploadModal()
