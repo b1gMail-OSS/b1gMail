@@ -346,7 +346,13 @@ function NL2BR(s)
 
 function stripTags(s)
 {
-	s = s.replace(/<\/?[^>]+>/gi, "");
+	var prev;
+	do
+	{
+		prev = s;
+		s = s.replace(/<\/?[^>]+>/gi, "");
+	}
+	while(s !== prev);
 	return(s);
 }
 
