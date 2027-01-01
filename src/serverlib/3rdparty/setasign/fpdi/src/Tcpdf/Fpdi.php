@@ -46,7 +46,7 @@ class Fpdi extends \TCPDF
      *
      * @string
      */
-    const VERSION = '2.6.10';
+    const VERSION = '2.6.12';
 
     /**
      * A counter for template ids.
