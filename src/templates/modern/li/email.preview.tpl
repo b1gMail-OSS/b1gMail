@@ -108,7 +108,7 @@
 						{else}
 						<a href="email.read.php?id={$mailID}&action=downloadAttachment&attachment={$attID}{if $attachment.viewable}&view=true{/if}&sid={$sid}" target="_blank">
 						{/if}
-							{text value=$attachment.filename cut=45}
+							{text value=$attachment.filename cut=45 escape=true}
 							({size bytes=$attachment.size})</a>
 						&nbsp;
 						{/foreach}

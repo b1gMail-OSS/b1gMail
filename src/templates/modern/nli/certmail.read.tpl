@@ -51,7 +51,7 @@
 			{foreach from=$attachments item=attachment key=attID}
 			<li class="list-group-item">
 				<img src="{$tpldir}images/main/attachment.gif" alt="" />
-				<a href="index.php?action=readCertMail&amp;id={$mailID}&amp;key={$key}&amp;downloadAttachment=true&amp;attachment={$attID}">{text value=$attachment.filename cut=45}</a>
+				<a href="index.php?action=readCertMail&amp;id={$mailID}&amp;key={$key}&amp;downloadAttachment=true&amp;attachment={$attID}">{text value=$attachment.filename cut=45 escape=true}</a>
 			</li>
 			{/foreach}
 		</ul>
