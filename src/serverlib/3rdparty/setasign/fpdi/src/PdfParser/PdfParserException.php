@@ -46,4 +46,14 @@ class PdfParserException extends FpdiException
      * @var int
      */
     const INVALID_DATA_SIZE = 0x0006;
+
+    /**
+     * @var int
+     */
+    const MAX_NESTED_OBJECT_COUNT_REACHED = 0x0007;
+
+    /**
+     * @var int
+     */
+    const MAX_NESTED_OBJECT_LEVEL_REACHED = 0x0008;
 }

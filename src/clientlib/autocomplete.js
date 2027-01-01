@@ -146,9 +146,9 @@ function Autocomplete()
 			}
 
 			text = trim(text);
-			text = text.replace('"', '');
-			text = text.replace('<', '');
-			text = text.replace('>', '');
+			text = text.replace(/"/g, '');
+			text = text.replace(/</g, '');
+			text = text.replace(/>/g, '');
 
 			if(text.length >= 1)
 			{

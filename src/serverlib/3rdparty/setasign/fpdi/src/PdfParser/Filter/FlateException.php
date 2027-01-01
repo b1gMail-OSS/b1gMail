@@ -11,12 +11,22 @@
 namespace setasign\Fpdi\PdfParser\Filter;
 
 /**
- * Exception for LZW filter class
+ * Exception for flate filter class
  */
-class LzwException extends FilterException
+class FlateException extends FilterException
 {
     /**
      * @var integer
      */
-    const LZW_FLAVOUR_NOT_SUPPORTED = 0x0501;
+    const NO_ZLIB = 0x0401;
+
+    /**
+     * @var integer
+     */
+    const DECOMPRESS_ERROR = 0x0402;
+
+    /**
+     * @var integer
+     */
+    const DECODED_SIZE_EXCEEDED = 0x0403;
 }

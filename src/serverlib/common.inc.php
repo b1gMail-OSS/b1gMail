@@ -379,7 +379,30 @@ function CheckDateValidity($date, $ruleExpression)
 		break;
 	};
 
-	return(eval(sprintf('return %d %s %d;', time() - $date, $op, $timeOffset)));
+	// Removed eval() - Direct comparison instead
+	$timeDiff = time() - $date;
+	$result = false;
+	switch ($op) {
+		case '<':
+			$result = $timeDiff < $timeOffset;
+			break;
+		case '<=':
+			$result = $timeDiff <= $timeOffset;
+			break;
+		case '>':
+			$result = $timeDiff > $timeOffset;
+			break;
+		case '>=':
+			$result = $timeDiff >= $timeOffset;
+			break;
+		case '==':
+			$result = $timeDiff == $timeOffset;
+			break;
+		case '!=':
+			$result = $timeDiff != $timeOffset;
+			break;
+	}
+	return $result;
 }
 
 /**
