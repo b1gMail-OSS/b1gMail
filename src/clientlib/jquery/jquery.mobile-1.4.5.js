@@ -13712,15 +13712,20 @@ $.widget( "mobile.table", $.mobile.table, {
 				// Make sure the (new?) checkbox is associated with its header via .jqmData() and
 				// that, vice versa, the header is also associated with the checkbox
 				input = ( keep ? inputs.eq( checkboxIndex++ ) :
-					$("<label><input type='checkbox' checked />" +
-						( header.children( "abbr" ).first().attr( "title" ) ||
-							header.text() ) +
-						"</label>" )
-						.appendTo( container )
-						.children( 0 )
-						.checkboxradio( {
+					(function() {
+						var labelText = header.children( "abbr" ).first().attr( "title" ) ||
+								header.text(),
+							label = $( "<label>" ),
+							checkbox = $( "<input type='checkbox' checked />" );
+
+						label.append( checkbox );
+						label.append( document.createTextNode( labelText ) );
+						label.appendTo( container );
+
+						return label.children( 0 ).checkboxradio( {
 							theme: opts.columnPopupTheme
-						}) )
+						});
+					}()) )
 
 						// Associate the header with the checkbox
 						.jqmData( "header", header )
