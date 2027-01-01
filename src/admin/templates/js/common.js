@@ -645,29 +645,32 @@ function invertSelection2(form, prefix, suffix)
     }
 }
 
-function _isSafeNavigationURL(url)
+function _getSafeNavigationURL(url)
 {
     if(!url || url.length < 1)
-        return false;
+        return null;
 
     var trimmed = url.replace(/^\s+|\s+$/g, '');
     if(trimmed.length < 1)
-        return false;
+        return null;
 
     // Allow relative URLs and anchors/query targets.
     if(trimmed.charAt(0) == '/' || trimmed.charAt(0) == '?' || trimmed.charAt(0) == '#')
-        return true;
+        return trimmed;
 
     // If a scheme is present, allow only http/https.
     if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed))
     {
         var a = document.createElement('a');
         a.href = trimmed;
-        return a.protocol == 'http:' || a.protocol == 'https:';
+        if(a.protocol == 'http:' || a.protocol == 'https:')
+            return a.href;
+
+        return null;
     }
 
     // Other non-schemed relative paths are allowed.
-    return true;
+    return trimmed;
 }
 
 function executeAction(f)
@@ -676,12 +679,16 @@ function executeAction(f)
     if(url && url.length>1)
         if(url.substring(0, 6) == 'popup;')
         {
-            var popupUrl = url.substring(6);
-            if(_isSafeNavigationURL(popupUrl))
+            var popupUrl = _getSafeNavigationURL(url.substring(6));
+            if(popupUrl)
                 window.open(popupUrl);
         }
-        else if(_isSafeNavigationURL(url))
-            document.location.href = url;
+        else
+        {
+            var safeUrl = _getSafeNavigationURL(url);
+            if(safeUrl)
+                document.location.href = safeUrl;
+        }
 }
 
 function _fetchPOP3(e)
