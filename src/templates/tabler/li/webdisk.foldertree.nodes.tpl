@@ -9,7 +9,7 @@
 {assign var=wdIcon value="ti-folder"}
 {assign var=wdIconOpen value="ti-folder-open"}
 {/if}
-{$treeName}.add({$folder.i}, {$folder.parent}, '<span class="bm-folder-label">{text value=$folder.text escape=true noentities=true}</span>', 'javascript:switchWebdiskFolder({$folder.id});', '{text value=$folder.text escape=true noentities=true}', '', 'ti {$wdIcon}', 'ti {$wdIconOpen}');
+{$treeName}.add({$folder.i}, {$folder.parent}, '<span class="bm-folder-label">{$folder.text|escape:'html'|escape:'javascript'}</span>', 'javascript:switchWebdiskFolder({$folder.id});', '{$folder.text|escape:'html'|escape:'javascript'}', '', 'ti {$wdIcon}', 'ti {$wdIconOpen}');
 {* Alte Share-Only-Action nur für Ordner, die keine kombinierten Row-Actions bekommen (also nicht eigene Unterordner). *}
 {if !empty($folder.canShare) && !($folder.parent != -1 && empty($folder.shareOwner))}webdiskFolderShareActions[{$folder.id}] = 'folder';
 {/if}
