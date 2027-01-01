@@ -179,7 +179,7 @@ function Overlay(noClickHide)
 	}
 	this.setCaption = function(caption)
 	{
-		this.olCaption.innerHTML = caption;
+		this.olCaption.textContent = caption;
 	}
 	this.setPage = function(url, clean)
 	{
