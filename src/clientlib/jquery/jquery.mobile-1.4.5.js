@@ -2717,7 +2717,7 @@ if ( !$.support.boxShadow ) {
 				if ( hasHash ) {
 					hash = hash.substring( 1 );
 				}
-				return ( hasHash ? "#" : "" ) + hash.replace( /([!"#$%&'()*+,./:;<=>?@[\]^`{|}~])/g, "\\$1" );
+				return ( hasHash ? "#" : "" ) + hash.replace( /([!"#$%&'()*+,./:;<=>?@[\]^`{|}~\\])/g, "\\$1" );
 			},
 
 			// return the substring of a filepath before the dialogHashKey, for making a server
