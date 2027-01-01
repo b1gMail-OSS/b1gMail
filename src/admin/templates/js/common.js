@@ -654,16 +654,28 @@ function _getSafeNavigationURL(url)
     if(trimmed.length < 1)
         return null;
 
-    // Allow relative URLs and anchors/query targets.
-    if(trimmed.charAt(0) == '/' || trimmed.charAt(0) == '?' || trimmed.charAt(0) == '#')
+    // Reject control characters.
+    if(/[\u0000-\u001F\u007F]/.test(trimmed))
+        return null;
+
+    // Allow anchors/query targets.
+    if(trimmed.charAt(0) == '?' || trimmed.charAt(0) == '#')
         return trimmed;
 
-    // If a scheme is present, allow only http/https.
+    // Allow root-relative paths, but reject protocol-relative URLs ("//...").
+    if(trimmed.charAt(0) == '/')
+    {
+        if(trimmed.length > 1 && trimmed.charAt(1) == '/')
+            return null;
+        return trimmed;
+    }
+
+    // If a scheme is present, allow only same-origin http/https URLs.
     if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed))
     {
         var a = document.createElement('a');
         a.href = trimmed;
-        if(a.protocol == 'http:' || a.protocol == 'https:')
+        if((a.protocol == 'http:' || a.protocol == 'https:') && a.host == window.location.host)
             return a.href;
 
         return null;
