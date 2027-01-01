@@ -473,7 +473,9 @@ function reloadFolderList(data)
 		if(data.length > 10 && data.indexOf('var') >= 0)
 		{
 			EBID('folderList').innerHTML = '';
-			eval(data);
+			// global eval: a direct eval would declare d and bmEmailFolderTreesHtml() inside this
+			// function only, and bmRenderEmailFolderList() would render the old list
+			(0, eval)(data);
 			if(typeof bmRenderEmailFolderList == 'function')
 				bmRenderEmailFolderList();
 			else
