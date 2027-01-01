@@ -1,7 +1,7 @@
 <?php
 /*
  * b1gMail
- * Copyright (c) 2002-2025 Patrick Schlangen et al, All Rights Reserved
+ * Copyright (c) 2002-2021 Patrick Schlangen et al, 2022-2027 b1gMail Project
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
