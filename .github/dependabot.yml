@@ -11,5 +11,5 @@ updates:
       interval: "daily"
     allow:
       - dependency-name: "setasign/fpdi"
-      - dependency-name: "smarty/smarty"
+      - dependency-name: "setasign/fpdf"
       - dependency-name: "smarty/smarty"
