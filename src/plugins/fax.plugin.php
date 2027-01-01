@@ -1,7 +1,7 @@
 <?php
 /*
  * b1gMail fax plugin
- * (c) 2021 Patrick Schlangen et al
+ * (c) 2021 Patrick Schlangen et al, 2022-2027 b1gMail.eu Project
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -71,78 +71,6 @@ if(!class_exists('BMHTTP'))
 	include(B1GMAIL_DIR . 'serverlib/http.class.php');
 
 /**
- * POST capable HTTP class
- *
- */
-class BMHTTP_POST extends BMHTTP
-{
-	/**
-	 * constructor
-	 *
-	 * @param string $url URL
-	 * @return BMHTTP_POST
-	 */
-	function __construct($url)
-	{
-		BMHTTP::BMHTTP($url);
-	}
-
-	/**
-	 * make post request and return response
-	 *
-	 * @param string $postData Data to post to the URL
-	 * @param string $contentType Data content type
-	 * @return string
-	 */
-	function DownloadToString_POST($postData, $contentType = 'application/x-www-form-urlencoded', &$headers = NULL)
-	{
-		$crlf = "\r\n";
-
-		// generate request
-		$req = 'POST ' . $this->_uri . ' HTTP/1.0' . $crlf
-			.	'Host: ' . $this->_host . $crlf
-			.	'Content-Type: ' . $contentType . $crlf
-			.	'Content-Length: ' . strlen($postData) . $crlf
-			.	$crlf;
-
-		// fetch
-		$this->_fp = fsockopen(($this->_protocol == 'https' ? 'ssl://' : '') . $this->_host, $this->_port,
-			$errNo, $errStr, SOCKET_TIMEOUT);
-		fwrite($this->_fp, $req);
-		fwrite($this->_fp, $postData);
-		$response = '';
-		while(is_resource($this->_fp) && $this->_fp && !feof($this->_fp))
-			$response .= fread($this->_fp, 1024);
-		fclose($this->_fp);
-
-		// split header and body
-		$pos = strpos($response, $crlf . $crlf);
-		if($pos === false)
-			return($response);
-		$header = substr($response, 0, $pos);
-		$body = substr($response, $pos + 2 * strlen($crlf));
-
-		// parse headers
-		$headers = array();
-		$lines = explode($crlf, $header);
-		foreach($lines as $line)
-			if(($pos = strpos($line, ':')) !== false)
-				$headers[strtolower(trim(substr($line, 0, $pos)))] = trim(substr($line, $pos+1));
-
-		// redirection?
-		if(isset($headers['location']))
-		{
-			$http = new BMHTTP_POST($headers['location']);
-			return($http->DownloadToString_POST($postData, $contentType));
-		}
-		else
-		{
-			return($body);
-		}
-	}
-}
-
-/**
  * fax plugin
  *
  */
@@ -184,13 +112,14 @@ class FaxPlugin extends BMPlugin
 	function __construct()
 	{
 		// fpdf dir
-		$this->_fpdfDir				= B1GMAIL_DIR . 'serverlib/3rdparty/fpdf/';
+		$this->_fpdfDir				= B1GMAIL_DIR . 'serverlib/3rdparty/setasign/fpdf/';
+		$this->_fpdiDir				= B1GMAIL_DIR . 'serverlib/3rdparty/setasign/fpdi/';
 
 		// plugin info
 		$this->type					= BMPLUGIN_DEFAULT;
 		$this->name					= 'b1gMail Fax PlugIn';
 		$this->author				= 'b1gMail Project';
-		$this->version				= '1.46';
+		$this->version				= '1.47';
 		$this->update_url			= 'https://service.b1gmail.org/plugin_updates/';
 		$this->website				= 'https://www.b1gmail.org/';
 
@@ -226,124 +155,116 @@ class FaxPlugin extends BMPlugin
 		global $db;
 
 		// db struct
-		$databaseStructure =
-			  'YTo2OntzOjIwOiJibTYwX21vZGZheF9nYXRld2F5cyI7YToyOntzOjY6ImZpZWxkcyI7YTo5Ont'
-			. 'pOjA7YTo2OntpOjA7czo5OiJmYXhnYXRlaWQiO2k6MTtzOjc6ImludCgxMSkiO2k6MjtzOjI6Ik'
-			. '5PIjtpOjM7czozOiJQUkkiO2k6NDtOO2k6NTtzOjE0OiJhdXRvX2luY3JlbWVudCI7fWk6MTthO'
-			. 'jY6e2k6MDtzOjU6InRpdGxlIjtpOjE7czoxMjoidmFyY2hhcigxMjgpIjtpOjI7czoyOiJOTyI7'
-			. 'aTozO3M6MDoiIjtpOjQ7czowOiIiO2k6NTtzOjA6IiI7fWk6MjthOjY6e2k6MDtzOjEzOiJudW1'
-			. 'iZXJfZm9ybWF0IjtpOjE7czoxMDoidGlueWludCg0KSI7aToyO3M6MjoiTk8iO2k6MztzOjA6Ii'
-			. 'I7aTo0O3M6MToiMSI7aTo1O3M6MDoiIjt9aTozO2E6Njp7aTowO3M6ODoicHJvdG9jb2wiO2k6M'
-			. 'TtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIwIjtp'
-			. 'OjU7czowOiIiO31pOjQ7YTo2OntpOjA7czo1OiJwcmVmcyI7aToxO3M6NDoidGV4dCI7aToyO3M'
-			. '6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MDoiIjtpOjU7czowOiIiO31pOjU7YTo2OntpOjA7cz'
-			. 'oxMToic3RhdHVzX21vZGUiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aTozO'
-			. '3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO31pOjY7YTo2OntpOjA7czoxMjoic3RhdHVz'
-			. 'X3ByZWZzIjtpOjE7czo0OiJ0ZXh0IjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czowOiI'
-			. 'iO2k6NTtzOjA6IiI7fWk6NzthOjY6e2k6MDtzOjQ6InVzZXIiO2k6MTtzOjExOiJ2YXJjaGFyKD'
-			. 'Y0KSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MDoiIjtpOjU7czowOiIiO31pOjg7Y'
-			. 'To2OntpOjA7czo0OiJwYXNzIjtpOjE7czoxMToidmFyY2hhcig2NCkiO2k6MjtzOjI6Ik5PIjtp'
-			. 'OjM7czowOiIiO2k6NDtzOjA6IiI7aTo1O3M6MDoiIjt9fXM6NzoiaW5kZXhlcyI7YToxOntzOjc'
-			. '6IlBSSU1BUlkiO2E6MTp7aTowO3M6OToiZmF4Z2F0ZWlkIjt9fX1zOjE4OiJibTYwX21vZGZheF'
-			. '9vdXRib3giO2E6Mjp7czo2OiJmaWVsZHMiO2E6MTQ6e2k6MDthOjY6e2k6MDtzOjU6ImZheGlkI'
-			. 'jtpOjE7czo3OiJpbnQoMTEpIjtpOjI7czoyOiJOTyI7aTozO3M6MzoiUFJJIjtpOjQ7TjtpOjU7'
-			. 'czoxNDoiYXV0b19pbmNyZW1lbnQiO31pOjE7YTo2OntpOjA7czo2OiJ1c2VyaWQiO2k6MTtzOjc'
-			. '6ImludCgxMSkiO2k6MjtzOjI6Ik5PIjtpOjM7czozOiJNVUwiO2k6NDtzOjE6IjAiO2k6NTtzOj'
-			. 'A6IiI7fWk6MjthOjY6e2k6MDtzOjk6ImZheGdhdGVpZCI7aToxO3M6NzoiaW50KDExKSI7aToyO'
-			. '3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MToiMCI7aTo1O3M6MDoiIjt9aTozO2E6Njp7aTow'
-			. 'O3M6ODoiZnJvbW5hbWUiO2k6MTtzOjExOiJ2YXJjaGFyKDY0KSI7aToyO3M6MjoiTk8iO2k6Mzt'
-			. 'zOjA6IiI7aTo0O3M6MDoiIjtpOjU7czowOiIiO31pOjQ7YTo2OntpOjA7czo2OiJmcm9tbm8iO2'
-			. 'k6MTtzOjExOiJ2YXJjaGFyKDY0KSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MDoiI'
-			. 'jtpOjU7czowOiIiO31pOjU7YTo2OntpOjA7czo0OiJ0b25vIjtpOjE7czoxMToidmFyY2hhcig2'
-			. 'NCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjA6IiI7aTo1O3M6MDoiIjt9aTo2O2E'
-			. '6Njp7aTowO3M6NToicGFnZXMiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aT'
-			. 'ozO3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO31pOjc7YTo2OntpOjA7czo0OiJkYXRlI'
-			. 'jtpOjE7czo3OiJpbnQoMTEpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIwIjtp'
-			. 'OjU7czowOiIiO31pOjg7YTo2OntpOjA7czoxMDoiZGlza2ZpbGVpZCI7aToxO3M6NzoiaW50KDE'
-			. 'xKSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MToiMCI7aTo1O3M6MDoiIjt9aTo5O2'
-			. 'E6Njp7aTowO3M6ODoib3V0Ym94aWQiO2k6MTtzOjc6ImludCgxMSkiO2k6MjtzOjI6Ik5PIjtpO'
-			. 'jM7czowOiIiO2k6NDtzOjE6IjAiO2k6NTtzOjA6IiI7fWk6MTA7YTo2OntpOjA7czo1OiJwcmlj'
-			. 'ZSI7aToxO3M6MTA6InRpbnlpbnQoNCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE'
-			. '6IjAiO2k6NTtzOjA6IiI7fWk6MTE7YTo2OntpOjA7czo4OiJyZWZ1bmRlZCI7aToxO3M6MTA6In'
-			. 'RpbnlpbnQoNCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjAiO2k6NTtzOjA6I'
-			. 'iI7fWk6MTI7YTo2OntpOjA7czoxMDoic3RhdHVzY29kZSI7aToxO3M6MTE6InZhcmNoYXIoMzIp'
-			. 'IjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czowOiIiO2k6NTtzOjA6IiI7fWk6MTM7YTo'
-			. '2OntpOjA7czo2OiJzdGF0dXMiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aT'
-			. 'ozO3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO319czo3OiJpbmRleGVzIjthOjI6e3M6N'
-			. 'zoiUFJJTUFSWSI7YToxOntpOjA7czo1OiJmYXhpZCI7fXM6NjoidXNlcmlkIjthOjE6e2k6MDtz'
-			. 'OjY6InVzZXJpZCI7fX19czoyMDoiYm02MF9tb2RmYXhfcHJlZml4ZXMiO2E6Mjp7czo2OiJmaWV'
-			. 'sZHMiO2E6Njp7aTowO2E6Njp7aTowO3M6ODoicHJlZml4aWQiO2k6MTtzOjc6ImludCgxMSkiO2'
-			. 'k6MjtzOjI6Ik5PIjtpOjM7czozOiJQUkkiO2k6NDtOO2k6NTtzOjE0OiJhdXRvX2luY3JlbWVud'
-			. 'CI7fWk6MTthOjY6e2k6MDtzOjE0OiJjb3VudHJ5X3ByZWZpeCI7aToxO3M6MTA6InZhcmNoYXIo'
-			. 'NikiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjI6IjQ5IjtpOjU7czowOiIiO31pOjI'
-			. '7YTo2OntpOjA7czo2OiJwcmVmaXgiO2k6MTtzOjEwOiJ2YXJjaGFyKDYpIjtpOjI7czoyOiJOTy'
-			. 'I7aTozO3M6MDoiIjtpOjQ7czowOiIiO2k6NTtzOjA6IiI7fWk6MzthOjY6e2k6MDtzOjk6ImZhe'
-			. 'GdhdGVpZCI7aToxO3M6NzoiaW50KDExKSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6'
-			. 'MToiMCI7aTo1O3M6MDoiIjt9aTo0O2E6Njp7aTowO3M6MTU6InByaWNlX2ZpcnN0cGFnZSI7aTo'
-			. 'xO3M6MTA6InRpbnlpbnQoNCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjMiO2'
-			. 'k6NTtzOjA6IiI7fWk6NTthOjY6e2k6MDtzOjE1OiJwcmljZV9uZXh0cGFnZXMiO2k6MTtzOjEwO'
-			. 'iJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIyIjtpOjU7czow'
-			. 'OiIiO319czo3OiJpbmRleGVzIjthOjE6e3M6NzoiUFJJTUFSWSI7YToxOntpOjA7czo4OiJwcmV'
-			. 'maXhpZCI7fX19czoxNzoiYm02MF9tb2RmYXhfcHJlZnMiO2E6Mjp7czo2OiJmaWVsZHMiO2E6MT'
-			. 'A6e2k6MDthOjY6e2k6MDtzOjEzOiJhbGxvd19vd25uYW1lIjtpOjE7czoxMDoidGlueWludCg0K'
-			. 'SI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MToiMSI7aTo1O3M6MDoiIjt9aToxO2E6'
-			. 'Njp7aTowO3M6MTE6ImFsbG93X293bm5vIjtpOjE7czoxMDoidGlueWludCg0KSI7aToyO3M6Mjo'
-			. 'iTk8iO2k6MztzOjA6IiI7aTo0O3M6MToiMSI7aTo1O3M6MDoiIjt9aToyO2E6Njp7aTowO3M6OT'
-			. 'oiYWxsb3dfcGRmIjtpOjE7czoxMDoidGlueWludCg0KSI7aToyO3M6MjoiTk8iO2k6MztzOjA6I'
-			. 'iI7aTo0O3M6MToiMSI7aTo1O3M6MDoiIjt9aTozO2E6Njp7aTowO3M6MTI6ImRlZmF1bHRfbmFt'
-			. 'ZSI7aToxO3M6MTE6InZhcmNoYXIoNjQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czo'
-			. 'wOiIiO2k6NTtzOjA6IiI7fWk6NDthOjY6e2k6MDtzOjEwOiJkZWZhdWx0X25vIjtpOjE7czoxMT'
-			. 'oidmFyY2hhcig2NCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjA6IiI7aTo1O3M6M'
-			. 'DoiIjt9aTo1O2E6Njp7aTowO3M6MTM6InNlbmRfc2FmZWNvZGUiO2k6MTtzOjEwOiJ0aW55aW50'
-			. 'KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO31pOjY'
-			. '7YTo2OntpOjA7czoyMjoiZGVmYXVsdF9jb3VudHJ5X3ByZWZpeCI7aToxO3M6MTA6InZhcmNoYX'
-			. 'IoNikiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjI6IjQ5IjtpOjU7czowOiIiO31pO'
-			. 'jc7YTo2OntpOjA7czoxNzoiZGVmYXVsdF9mYXhnYXRlaWQiO2k6MTtzOjc6ImludCgxMSkiO2k6'
-			. 'MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjAiO2k6NTtzOjA6IiI7fWk6ODthOjY6e2k'
-			. '6MDtzOjE1OiJyZWZ1bmRfb25fZXJyb3IiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOi'
-			. 'JOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIxIjtpOjU7czowOiIiO31pOjk7YTo2OntpOjA7czoxN'
-			. 'joiZGVmYXVsdF90ZW1wbGF0ZSI7aToxO3M6MTI6InZhcmNoYXIoMjU1KSI7aToyO3M6MjoiTk8i'
-			. 'O2k6MztzOjA6IiI7aTo0O3M6MTg6ImE6MTp7aTowO3M6MToiMCI7fSI7aTo1O3M6MDoiIjt9fXM'
-			. '6NzoiaW5kZXhlcyI7YTowOnt9fXM6MjI6ImJtNjBfbW9kZmF4X3NpZ25hdHVyZXMiO2E6Mjp7cz'
-			. 'o2OiJmaWVsZHMiO2E6MTI6e2k6MDthOjY6e2k6MDtzOjExOiJzaWduYXR1cmVpZCI7aToxO3M6N'
-			. 'zoiaW50KDExKSI7aToyO3M6MjoiTk8iO2k6MztzOjM6IlBSSSI7aTo0O047aTo1O3M6MTQ6ImF1'
-			. 'dG9faW5jcmVtZW50Ijt9aToxO2E6Njp7aTowO3M6NjoiZ3JvdXBzIjtpOjE7czoxMjoidmFyY2h'
-			. 'hcigxMjgpIjtpOjI7czoyOiJOTyI7aTozO3M6MzoiTVVMIjtpOjQ7czoxOiIqIjtpOjU7czowOi'
-			. 'IiO31pOjI7YTo2OntpOjA7czo2OiJwYXVzZWQiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7c'
-			. 'zoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO31pOjM7YTo2OntpOjA7'
-			. 'czo2OiJ3ZWlnaHQiO2k6MTtzOjEwOiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDo'
-			. 'iIjtpOjQ7czozOiIxMDAiO2k6NTtzOjA6IiI7fWk6NDthOjY6e2k6MDtzOjc6ImNvdW50ZXIiO2'
-			. 'k6MTtzOjc6ImludCgxMSkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjAiO2k6N'
-			. 'TtzOjA6IiI7fWk6NTthOjY6e2k6MDtzOjg6ImZvbnRuYW1lIjtpOjE7czoxMToidmFyY2hhcigz'
-			. 'MikiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjU6ImFyaWFsIjtpOjU7czowOiIiO31'
-			. 'pOjY7YTo2OntpOjA7czo4OiJmb250c2l6ZSI7aToxO3M6MTA6InRpbnlpbnQoNCkiO2k6MjtzOj'
-			. 'I6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjI6IjExIjtpOjU7czowOiIiO31pOjc7YTo2OntpOjA7c'
-			. 'zo1OiJhbGlnbiI7aToxO3M6NzoiY2hhcigxKSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0'
-			. 'O3M6MToiTCI7aTo1O3M6MDoiIjt9aTo4O2E6Njp7aTowO3M6NToic3R5bGUiO2k6MTtzOjc6Iml'
-			. 'udCgxMSkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjEiO2k6NTtzOjA6IiI7fW'
-			. 'k6OTthOjY6e2k6MDtzOjQ6InRleHQiO2k6MTtzOjQ6InRleHQiO2k6MjtzOjI6Ik5PIjtpOjM7c'
-			. 'zowOiIiO2k6NDtzOjA6IiI7aTo1O3M6MDoiIjt9aToxMDthOjY6e2k6MDtzOjY6InNob3dvbiI7'
-			. 'aToxO3M6MTA6InRpbnlpbnQoNCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6Ijc'
-			. 'iO2k6NTtzOjA6IiI7fWk6MTE7YTo2OntpOjA7czo2OiJtYXJnaW4iO2k6MTtzOjEwOiJ0aW55aW'
-			. '50KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoyOiIyMCI7aTo1O3M6MDoiIjt9f'
-			. 'XM6NzoiaW5kZXhlcyI7YToyOntzOjc6IlBSSU1BUlkiO2E6MTp7aTowO3M6MTE6InNpZ25hdHVy'
-			. 'ZWlkIjt9czo2OiJncm91cHMiO2E6MTp7aTowO3M6NjoiZ3JvdXBzIjt9fX1zOjE3OiJibTYwX21'
-			. 'vZGZheF9zdGF0cyI7YToyOntzOjY6ImZpZWxkcyI7YTo2OntpOjA7YTo2OntpOjA7czo2OiJzdG'
-			. 'F0aWQiO2k6MTtzOjc6ImludCgxMSkiO2k6MjtzOjI6Ik5PIjtpOjM7czozOiJQUkkiO2k6NDtOO'
-			. '2k6NTtzOjE0OiJhdXRvX2luY3JlbWVudCI7fWk6MTthOjY6e2k6MDtzOjE6ImQiO2k6MTtzOjEw'
-			. 'OiJ0aW55aW50KDQpIjtpOjI7czoyOiJOTyI7aTozO3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czo'
-			. 'wOiIiO31pOjI7YTo2OntpOjA7czoxOiJtIjtpOjE7czoxMDoidGlueWludCg0KSI7aToyO3M6Mj'
-			. 'oiTk8iO2k6MztzOjA6IiI7aTo0O3M6MToiMCI7aTo1O3M6MDoiIjt9aTozO2E6Njp7aTowO3M6M'
-			. 'ToieSI7aToxO3M6NzoiaW50KDExKSI7aToyO3M6MjoiTk8iO2k6MztzOjA6IiI7aTo0O3M6MToi'
-			. 'MCI7aTo1O3M6MDoiIjt9aTo0O2E6Njp7aTowO3M6NDoidHlwZSI7aToxO3M6MTA6InRpbnlpbnQ'
-			. 'oNCkiO2k6MjtzOjI6Ik5PIjtpOjM7czowOiIiO2k6NDtzOjE6IjAiO2k6NTtzOjA6IiI7fWk6NT'
-			. 'thOjY6e2k6MDtzOjU6ImNvdW50IjtpOjE7czo3OiJpbnQoMTEpIjtpOjI7czoyOiJOTyI7aTozO'
-			. '3M6MDoiIjtpOjQ7czoxOiIwIjtpOjU7czowOiIiO319czo3OiJpbmRleGVzIjthOjE6e3M6Nzoi'
-			. 'UFJJTUFSWSI7YToxOntpOjA7czo2OiJzdGF0aWQiO319fX0=';
-		$databaseStructure = unserialize(base64_decode($databaseStructure));
+		$databaseStructure = [
+			'{pre}modfax_gateways' => [
+				'fields' => [
+					['faxgateid', 'int(11)', 'NO', 'PRI', NULL, 'auto_increment'],
+					['title', 'varchar(128)', 'NO', '', '', ''],
+					['number_format', 'tinyint(4)', 'NO', '', '1', ''],
+					['protocol', 'tinyint(4)', 'NO', '', '0', ''],
+					['prefs', 'text', 'NO', '', '', ''],
+					['status_mode', 'tinyint(4)', 'NO', '', '0', ''],
+					['status_prefs', 'text', 'NO', '', '', ''],
+					['user', 'varchar(64)', 'NO', '', '', ''],
+					['pass', 'varchar(64)', 'NO', '', '', ''],
+				],
+				'indexes' => [
+					'PRIMARY' => ['faxgateid'],
+				],
+			],
+
+			'{pre}modfax_outbox' => [
+				'fields' => [
+					['faxid', 'int(11)', 'NO', 'PRI', NULL, 'auto_increment'],
+					['userid', 'int(11)', 'NO', 'MUL', '0', ''],
+					['faxgateid', 'int(11)', 'NO', '', '0', ''],
+					['fromname', 'varchar(64)', 'NO', '', '', ''],
+					['fromno', 'varchar(64)', 'NO', '', '', ''],
+					['tono', 'varchar(64)', 'NO', '', '', ''],
+					['pages', 'tinyint(4)', 'NO', '', '0', ''],
+					['date', 'int(11)', 'NO', '', '0', ''],
+					['diskfileid', 'int(11)', 'NO', '', '0', ''],
+					['outboxid', 'int(11)', 'NO', '', '0', ''],
+					['price', 'tinyint(4)', 'NO', '', '0', ''],
+					['refunded', 'tinyint(4)', 'NO', '', '0', ''],
+					['statuscode', 'varchar(32)', 'NO', '', '', ''],
+					['status', 'tinyint(4)', 'NO', '', '0', ''],
+				],
+				'indexes' => [
+					'PRIMARY' => ['faxid'],
+					'userid' => ['userid'],
+				],
+			],
+
+			'{pre}modfax_prefixes' => [
+				'fields' => [
+					['prefixid', 'int(11)', 'NO', 'PRI', NULL, 'auto_increment'],
+					['country_prefix', 'varchar(6)', 'NO', '', '49', ''],
+					['prefix', 'varchar(6)', 'NO', '', '', ''],
+					['faxgateid', 'int(11)', 'NO', '', '0', ''],
+					['price_firstpage', 'tinyint(4)', 'NO', '', '3', ''],
+					['price_nextpages', 'tinyint(4)', 'NO', '', '2', ''],
+				],
+				'indexes' => [
+					'PRIMARY' => ['prefixid'],
+				],
+			],
+
+			'{pre}modfax_prefs' => [
+				'fields' => [
+					['allow_ownname', 'tinyint(4)', 'NO', '', '1', ''],
+					['allow_ownno', 'tinyint(4)', 'NO', '', '1', ''],
+					['allow_pdf', 'tinyint(4)', 'NO', '', '1', ''],
+					['default_name', 'varchar(64)', 'NO', '', '', ''],
+					['default_no', 'varchar(64)', 'NO', '', '', ''],
+					['send_safecode', 'tinyint(4)', 'NO', '', '0', ''],
+					['default_country_prefix', 'varchar(6)', 'NO', '', '49', ''],
+					['default_faxgateid', 'int(11)', 'NO', '', '0', ''],
+					['refund_on_error', 'tinyint(4)', 'NO', '', '1', ''],
+					['default_template', 'varchar(255)', 'NO', '', 'a:1:{i:0;s:1:"0";}', ''],
+				],
+				'indexes' => [],
+			],
+
+			'{pre}modfax_signatures' => [
+				'fields' => [
+					['signatureid', 'int(11)', 'NO', 'PRI', NULL, 'auto_increment'],
+					['groups', 'varchar(128)', 'NO', 'MUL', '*', ''],
+					['paused', 'tinyint(4)', 'NO', '', '0', ''],
+					['weight', 'tinyint(4)', 'NO', '', '100', ''],
+					['counter', 'int(11)', 'NO', '', '0', ''],
+					['fontname', 'varchar(32)', 'NO', '', 'arial', ''],
+					['fontsize', 'tinyint(4)', 'NO', '', '11', ''],
+					['align', 'char(1)', 'NO', '', 'L', ''],
+					['style', 'int(11)', 'NO', '', '1', ''],
+					['text', 'text', 'NO', '', '', ''],
+					['showon', 'tinyint(4)', 'NO', '', '7', ''],
+					['margin', 'tinyint(4)', 'NO', '', '20', ''],
+				],
+				'indexes' => [
+					'PRIMARY' => ['signatureid'],
+					'groups' => ['groups'],
+				],
+			],
+
+			'{pre}modfax_stats' => [
+				'fields' => [
+					['statid', 'int(11)', 'NO', 'PRI', NULL, 'auto_increment'],
+					['d', 'tinyint(4)', 'NO', '', '0', ''],
+					['m', 'tinyint(4)', 'NO', '', '0', ''],
+					['y', 'int(11)', 'NO', '', '0', ''],
+					['type', 'tinyint(4)', 'NO', '', '0', ''],
+					['count', 'int(11)', 'NO', '', '0', ''],
+				],
+				'indexes' => [
+					'PRIMARY' => ['statid'],
+				],
+			],
+		];
 
 		// sync struct
 		SyncDBStruct($databaseStructure);
+
 
 		// existing config?
 		$res = $db->Query('SELECT COUNT(*) FROM {pre}modfax_prefs');
@@ -355,8 +276,7 @@ class FaxPlugin extends BMPlugin
 		{
 			$db->Query('INSERT INTO {pre}modfax_gateways(`faxgateid`,`title`,`number_format`,`protocol`,`prefs`,`status_mode`,`status_prefs`,`user`,`pass`) VALUES(\'1\',\'SMSKaufen (E-Mail)\',\'1\',\'1\',\'a:5:{s:4:\"from\";s:12:\"%%usermail%%\";s:2:\"to\";s:20:\"faximo@smskaufen.com\";s:7:\"subject\";s:66:\"%%user%%#%%pass%%#%%to%%#%%from_name%%#%%from_no%%#%%status_code%%\";s:4:\"text\";s:0:\"\";s:7:\"pdffile\";s:7:\"fax.pdf\";}\',\'2\',\'a:3:{s:10:\"code_param\";s:7:\"pers_id\";s:12:\"result_param\";s:6:\"status\";s:12:\"result_regex\";s:13:\"^Kein Fehler$\";}\',\'\',\'\')');
 			$db->Query('INSERT INTO {pre}modfax_gateways(`faxgateid`,`title`,`number_format`,`protocol`,`prefs`,`status_mode`,`status_prefs`,`user`,`pass`) VALUES(\'2\',\'SMSKaufen (HTTP)\',\'1\',\'2\',\'a:3:{s:3:\"url\";s:47:\"http://www.smskaufen.com/sms/faxtmp/inbound.php\";s:7:\"request\";s:114:\"id=%%user%%&pw=%%pass%%&empfaenger=%%to%%&abs_nr=%%from_no%%&abs_name=%%from_name%%&datei=%%pdf_data_base64%%&aw=0\";s:11:\"returnvalue\";s:3:\"100\";}\',\'2\',\'a:3:{s:10:\"code_param\";s:2:\"id\";s:12:\"result_param\";s:6:\"status\";s:12:\"result_regex\";s:13:\"^Kein Fehler$\";}\',\'\',\'\')');
-			$db->Query('INSERT INTO {pre}modfax_gateways(`faxgateid`,`title`,`number_format`,`protocol`,`prefs`,`status_mode`,`status_prefs`,`user`,`pass`) VALUES(\'3\',\'XaraNet\',\'1\',\'1\',\'a:5:{s:4:\"from\";s:16:\"%%answer_email%%\";s:2:\"to\";s:27:\"mail2fax-body@faxstation.de\";s:7:\"subject\";s:19:\"Fax %%status_code%%\";s:4:\"text\";s:294:\"<request>\r\n<auth>\r\n  <account>%%user%%</account>\r\n  <password>%%pass%%</password>\r\n</auth>\r\n<fax>\r\n  <fax-id>%%status_code%%</fax-id>\r\n  <to>%%to%%</to>\r\n  <from>%%from_no%%</from>\r\n  <station-id>%%from_no%%</station-id>\r\n  <retry>3</retry>\r\n  <header>%%from_name%%</header>\r\n</fax>\r\n</request>\";s:7:\"pdffile\";s:7:\"fax.pdf\";}\',\'1\',\'a:7:{s:9:\"emailfrom\";s:27:\"faxversand@faxstation.de\";s:7:\"emailto\";s:16:\"%%answer_email%%\";s:12:\"emailsubject\";s:31:\"^Fax Status Report ID ([0-9]*)$\";s:10:\"code_field\";s:7:\"subject\";s:13:\"success_field\";s:4:\"text\";s:10:\"code_regex\";s:31:\"^Fax Status Report ID ([0-9]*)$\";s:13:\"success_regex\";s:20:\"Status: SEND-SUCCESS\";}\',\'\',\'\')');
-			$db->Query('INSERT INTO {pre}modfax_gateways(`faxgateid`,`title`,`number_format`,`protocol`,`prefs`,`status_mode`,`status_prefs`,`user`,`pass`) VALUES(\'4\',\'CompuTron GNetX\',\'2\',\'1\',\'a:5:{s:4:\"from\";s:16:\"%%answer_email%%\";s:2:\"to\";s:20:\"%%to%%@fax.gnetx.com\";s:7:\"subject\";s:24:\"%%pass%%:%%status_code%%\";s:4:\"text\";s:0:\"\";s:7:\"pdffile\";s:7:\"fax.pdf\";}\',\'1\',\'a:7:{s:9:\"emailfrom\";s:13:\"fax@gnetx.com\";s:7:\"emailto\";s:16:\"%%answer_email%%\";s:12:\"emailsubject\";s:27:\"^Sendebericht TNR:([0-9]*)$\";s:10:\"code_field\";s:7:\"subject\";s:13:\"success_field\";s:4:\"text\";s:10:\"code_regex\";s:27:\"^Sendebericht TNR:([0-9]*)$\";s:13:\"success_regex\";s:8:\"status:0\";}\',\'\',\'\')');
+			$db->Query('INSERT INTO {pre}modfax_gateways(`faxgateid`,`title`,`number_format`,`protocol`,`prefs`,`status_mode`,`status_prefs`,`user`,`pass`) VALUES(\'3\',\'CompuTron GNetX\',\'2\',\'1\',\'a:5:{s:4:\"from\";s:16:\"%%answer_email%%\";s:2:\"to\";s:20:\"%%to%%@fax.gnetx.com\";s:7:\"subject\";s:24:\"%%pass%%:%%status_code%%\";s:4:\"text\";s:0:\"\";s:7:\"pdffile\";s:7:\"fax.pdf\";}\',\'1\',\'a:7:{s:9:\"emailfrom\";s:13:\"fax@gnetx.com\";s:7:\"emailto\";s:16:\"%%answer_email%%\";s:12:\"emailsubject\";s:27:\"^Sendebericht TNR:([0-9]*)$\";s:10:\"code_field\";s:7:\"subject\";s:13:\"success_field\";s:4:\"text\";s:10:\"code_regex\";s:27:\"^Sendebericht TNR:([0-9]*)$\";s:13:\"success_regex\";s:8:\"status:0\";}\',\'\',\'\')');
 			$db->Query('INSERT INTO {pre}modfax_prefixes(`prefixid`,`country_prefix`,`prefix`,`faxgateid`,`price_firstpage`,`price_nextpages`) VALUES(\'1\',\'49\',\'*\',\'0\',\'3\',\'2\')');
 			$db->Query('INSERT INTO {pre}modfax_prefixes(`prefixid`,`country_prefix`,`prefix`,`faxgateid`,`price_firstpage`,`price_nextpages`) VALUES(\'2\',\'49\',\'18\',\'0\',\'10\',\'9\')');
 			$db->Query('INSERT INTO {pre}modfax_prefixes(`prefixid`,`country_prefix`,`prefix`,`faxgateid`,`price_firstpage`,`price_nextpages`) VALUES(\'3\',\'49\',\'90\',\'-1\',\'0\',\'0\')');
@@ -1516,7 +1436,7 @@ class FaxPlugin extends BMPlugin
 		$result = array();
 		if(!file_exists($this->_fpdfDir)
 			|| !file_exists($this->_fpdfDir . 'fpdf.php')
-			|| !file_exists($this->_fpdfDir . 'fpdi/src/autoload.php'))
+			|| !file_exists($this->_fpdiDir . 'src/autoload.php'))
 		{
 			$result[] = array(
 				'type'	=> 'error',
@@ -2658,7 +2578,7 @@ class FaxPlugin extends BMPlugin
 							$request);
 
 		// perform request
-		$http 			= new BMHTTP_POST($gateway['prefs']['url']);
+		$http 			= new BMHTTP($gateway['prefs']['url']);
 		$response		= $http->DownloadToString_POST($request);
 
 		// ok?
@@ -3351,17 +3271,17 @@ class FaxPlugin extends BMPlugin
 
 		if(!class_exists('Fpdi'))
         {
-            if(!@include($this->_fpdfDir . 'fpdi/src/autoload.php'))
+            if(!@include($this->_fpdiDir . 'src/autoload.php'))
             {
                 PutLog(sprintf('Fax plugin: Cannot include FPDI file <%s> - ensure FPDI is installed properly',
-                    $this->_fpdfDir . 'fpdi/src/autoload.php'),
+                    $this->_fpdiDir . 'src/autoload.php'),
                     PRIO_ERROR,
                     __FILE__,
                     __LINE__);
                 DisplayError(0x255+2,
                     'Cannot load FPDI library',
                     'The b1gMail fax plugin could not load the FPDI library.',
-                    'File: ' . $this->_fpdfDir . 'fpdi/src/autoload.php',
+                    'File: ' . $this->_fpdiDir . 'src/autoload.php',
                     __FILE__,
                     __LINE__);
                 die(1);

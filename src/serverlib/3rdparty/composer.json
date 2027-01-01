@@ -1,19 +1,10 @@
 {
   "require": {
     "setasign/fpdi": "^2.6",
-    "smarty/smarty": "^5.9",
-    "mnsami/composer-custom-directory-installer": "^2.1"
+    "setasign/fpdf": "^1.9",
+    "smarty/smarty": "^5.9"
   },
   "config": {
-    "vendor-dir": ".",
-    "allow-plugins": {
-      "mnsami/composer-custom-directory-installer": true
-    }
-  },
-  "extra": {
-    "installer-paths": {
-      "fpdf/": ["setasign/fpdf"],
-      "fpdf/fpdi/": ["setasign/fpdi"]
-    }
+    "vendor-dir": "."
   }
 }
